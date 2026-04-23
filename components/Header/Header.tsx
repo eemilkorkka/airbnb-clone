@@ -6,7 +6,7 @@ import { HeaderSearch } from "./HeaderSearch/HeaderSearch";
 
 export const Header = () => {
     return (
-        <header className="sticky top-0 flex gap-4 px-12 py-7 bg-neutral-50 shadow-sm items-center justify-between">
+        <header className="sticky top-0 flex gap-4 px-12 py-7 bg-neutral-50 shadow-sm items-center justify-between z-30">
             <Logo />
             <HeaderSearch />
             <div className="flex gap-4 items-center">

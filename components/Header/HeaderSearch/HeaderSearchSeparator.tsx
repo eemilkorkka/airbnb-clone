@@ -4,14 +4,15 @@ import { cn } from "@/lib/utils";
 interface HeaderSearchSeparatorProps {
     showSeparator?: boolean;
     activeTab?: HTMLDivElement | null;
+    isMinimized?: boolean;
 }
 
-export const HeaderSearchSeparator = ({ showSeparator, activeTab }: HeaderSearchSeparatorProps) => {
+export const HeaderSearchSeparator = ({ showSeparator, activeTab, isMinimized = false }: HeaderSearchSeparatorProps) => {
     return (
         <>
             {showSeparator && (
                 <Separator
-                    className={cn("h-8 my-auto", activeTab !== null && "bg-neutral-300")}
+                    className={cn("my-auto", isMinimized ? "h-5" : "h-8", activeTab !== null && "bg-neutral-300")}
                     orientation="vertical"
                 />
             )}

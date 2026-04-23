@@ -7,11 +7,14 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ActiveIndicator } from "./ActiveIndicator";
 import { HeaderSearchSeparator } from "./HeaderSearchSeparator";
+import Image from "next/image";
+import HouseIcon from "../../../public/house.avif";
+import { createPortal } from "react-dom";
 
 export const HeaderSearch = () => {
-
     const [activeTab, setActiveTab] = useState<HTMLDivElement | null>(null);
-    const [minimized, setMinimized] = useState(false);
+    const [isMinimized, setIsMinimized] = useState(false);
+    const activeTabRef = useRef<HTMLDivElement | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const firstRef = useRef<HTMLDivElement>(null);
     const secondRef = useRef<HTMLDivElement>(null);
@@ -19,26 +22,30 @@ export const HeaderSearch = () => {
 
     const activeTabText = activeTab?.getElementsByTagName("p").item(0)?.textContent;
 
+    const handleOptionClick = (tab: HTMLDivElement | null) => {
+        activeTabRef.current = tab;
+        setActiveTab(tab);
+        setIsMinimized(false);
+    }
+
     useEffect(() => {
         const handleOutsideClick = (event: MouseEvent) => {
-            if (containerRef.current?.contains(event.target as Node)) {
-                return;
-            }
+            if (containerRef.current?.contains(event.target as Node)) return;
+
+            activeTabRef.current = null;
             setActiveTab(null);
+            setIsMinimized(window.scrollY > 0);
         }
 
         document.addEventListener("mousedown", handleOutsideClick);
-        return () => {
-            document.removeEventListener("mousedown", handleOutsideClick);
-        }
+        return () => document.removeEventListener("mousedown", handleOutsideClick);
     }, []);
 
     useEffect(() => {
         const handleScroll = () => {
-            const nextMinimized = window.scrollY > 0;
-            setMinimized(nextMinimized);
+            setIsMinimized(window.scrollY > 0 && !activeTabRef.current);
         }
-
+        
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
@@ -46,51 +53,88 @@ export const HeaderSearch = () => {
     return (
         <div
             ref={containerRef}
-            className={cn("flex w-full items-center rounded-full border relative transition-width duration-400 ease-in-out",
-                activeTab && "bg-neutral-200",
-                !activeTab && "shadow-md",
-                minimized ? "max-w-[400px]" : "max-w-3xl",
+            className={cn(
+                "hidden lg:flex w-full items-center rounded-full border relative transition-all duration-400 ease-in-out",
+                isMinimized ? "max-w-[400px]" : "max-w-3xl",
+                activeTab ? "bg-neutral-200" : "shadow-md",
             )}
         >
             <HeaderSearchOption
                 ref={firstRef}
-                title={minimized ? "Anywhere" : "Where"}
+                title={isMinimized ? "Anywhere" : "Where"}
                 activeTabText={activeTabText}
-                minimized={minimized}
-                onClick={() => setActiveTab(firstRef.current)}
+                isMinimized={isMinimized}
+                className={cn("flex-row-reverse items-center justify-center")}
+                titleClassName={cn(isMinimized && "ml-10")}
+                onClick={() => handleOptionClick(firstRef.current)}
             >
-                <input type="text" placeholder="Search destinations" className="w-full bg-transparent focus:outline-none placeholder:text-muted-foreground" />
+                <Image
+                    src={HouseIcon}
+                    width={50}
+                    height={50}
+                    alt="house"
+                    className={cn("absolute left-1 top-1/2 -translate-y-1/2", isMinimized ? "inline" : "hidden")}
+                />
+                <input
+                    type="text"
+                    placeholder="Search destinations"
+                    className={cn("w-full bg-transparent focus:outline-none placeholder:text-muted-foreground", isMinimized && "hidden")}
+                />
             </HeaderSearchOption>
 
-            <HeaderSearchSeparator activeTab={activeTab} showSeparator={activeTab !== firstRef.current && activeTab !== secondRef.current} />
+            <HeaderSearchSeparator
+                activeTab={activeTab}
+                isMinimized={isMinimized}
+                showSeparator={activeTab ? activeTab !== firstRef.current && activeTab !== secondRef.current : true}
+            />
 
             <HeaderSearchOption
                 ref={secondRef}
-                title={minimized ? "Anytime" : "When"}
+                title={isMinimized ? "Anytime" : "When"}
                 placeholder="Add dates"
                 activeTabText={activeTabText}
-                minimized={minimized}
-                onClick={() => setActiveTab(secondRef.current)}
+                isMinimized={isMinimized}
+                titleClassName={isMinimized ? "text-center" : ""}
+                onClick={() => handleOptionClick(secondRef.current)}
             />
 
-            <HeaderSearchSeparator activeTab={activeTab} showSeparator={activeTab !== thirdRef.current && activeTab !== secondRef.current} />
+            <HeaderSearchSeparator
+                activeTab={activeTab}
+                isMinimized={isMinimized}
+                showSeparator={activeTab ? activeTab !== thirdRef.current && activeTab !== secondRef.current : true}
+            />
 
             <HeaderSearchOption
                 ref={thirdRef}
-                title={minimized ? "Add guests" : "Who"}
+                title={isMinimized ? "Add guests" : "Who"}
                 placeholder="Add guests"
                 activeTabText={activeTabText}
-                minimized={minimized}
-                onClick={() => setActiveTab(thirdRef.current)}
+                isMinimized={isMinimized}
+                onClick={() => handleOptionClick(thirdRef.current)}
             >
-                <Link href="/" className={cn("text-white absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-rose-600 hover:bg-rose-500 p-3.5",
-                    minimized && "p-1.5 right-1.5"
+                <Link href="/" className={cn(
+                    "flex gap-2 items-center text-white absolute right-2 top-1/2 -translate-y-1/2",
+                    "rounded-full bg-rose-600 hover:bg-rose-500",
+                    "overflow-hidden transition-all duration-500 ease-in-out",
+                    isMinimized ? "p-1.5 max-w-11" : "p-3 max-w-40",
                 )}>
-                    <Search className={minimized ? "size-4" : "size-5"} />
+                    <Search className={cn(isMinimized ? "size-4" : "size-5")} />
+                    <span className={cn("font-semibold", (isMinimized || !activeTab) && "hidden")}>
+                        Search
+                    </span>
                 </Link>
             </HeaderSearchOption>
-            
+
             {activeTab && <ActiveIndicator activeTab={activeTab} />}
+
+            {activeTab && (
+                <div className="w-full h-full absolute top-19">
+                    {window.scrollY > 0 && createPortal(
+                        <div className="fixed inset-0 bg-black/20 z-20" />,
+                        document.body
+                    )}
+                </div>
+            )}
         </div>
     );
 }
