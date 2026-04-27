@@ -10,10 +10,13 @@ import { HeaderSearchSeparator } from "./HeaderSearchSeparator";
 import Image from "next/image";
 import HouseIcon from "../../../public/house.avif";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 
 export const HeaderSearch = () => {
     const [activeTab, setActiveTab] = useState<HTMLDivElement | null>(null);
     const [isMinimized, setIsMinimized] = useState(false);
+    const pathname = usePathname();
+
     const activeTabRef = useRef<HTMLDivElement | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const firstRef = useRef<HTMLDivElement>(null);
@@ -49,6 +52,8 @@ export const HeaderSearch = () => {
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    if (["/login", "/users/profile", "/users/profile/about", "/users/profile/past-trips"].includes(pathname)) return null;
 
     return (
         <div

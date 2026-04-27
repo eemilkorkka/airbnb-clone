@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
+import { Toaster } from "react-hot-toast";
+import { Providers } from "@/components/Providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,11 +33,14 @@ export default function RootLayout({
     >
       <body>
         <div className="app-container">
-          <Header />
-          <main className="w-full py-10 px-12">
-            {children}
-          </main>
-          <Footer />
+          <Providers>
+            <Header />
+            <main className="w-full">
+              {children}
+            </main>
+            <Footer />
+            <Toaster />
+          </Providers>
         </div>
       </body>
     </html>

@@ -31,7 +31,7 @@ export const Footer = () => {
                 </div>
                 <div className="flex items-center gap-1">
                     {icons.map((icon, index) => (
-                        <Button key={index} variant="ghost" size="icon-lg" className="rounded-full hover:cursor-pointer">
+                        <Button key={index} variant="ghost" size="icon-lg" className="rounded-full">
                             <Image
                                 src={icon}
                                 width={15}
