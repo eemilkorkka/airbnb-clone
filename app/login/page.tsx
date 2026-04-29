@@ -1,4 +1,4 @@
-import { LoginForm } from "@/components/LoginForm";
+import { LoginForm } from "@/components/Login/LoginForm";
 import { createClient } from "@/lib/supabase/server-client";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";

@@ -2,6 +2,7 @@ import {
     Avatar as ShadcnAvatar,
     AvatarFallback,
     AvatarImage,
+    AvatarSizes,
 } from "@/components/ui/avatar";
 import { User } from "@/types/User";
 import Link from "next/link";
@@ -9,12 +10,13 @@ import Link from "next/link";
 interface AvatarProps {
     href: string;
     user: User;
+    size: AvatarSizes;
 }
 
-export const Avatar = ({ href, user}: AvatarProps) => {
+export const Avatar = ({ href, user, size }: AvatarProps) => {
     return (
         <Link href={href}>
-            <ShadcnAvatar size="lg">
+            <ShadcnAvatar size={size}>
                 <AvatarImage
                     src={user.image}
                     alt={`${user.firstName} ${user.lastName}`}

@@ -4,16 +4,16 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/Input";
 import Image from "next/image";
-import AirbnbSymbol from "../public/Airbnb_Symbol_0.svg";
+import AirbnbSymbol from "../../public/Airbnb_Symbol_0.svg";
 import { useState } from "react";
 import { API_URL, EMAIL_REGEX } from "@/constants";
 import { Separator } from "@/components/ui/separator-with-text";
-import google from "../public/google.svg";
-import apple from "../public/apple.svg";
-import { SocialLoginIcon } from "./ui/social-login-icon";
+import google from "../../public/google.svg";
+import apple from "../../public/apple.svg";
+import { SocialLoginIcon } from "../ui/social-login-icon";
 import { createClient } from "@/lib/supabase/browser-client";
 import { OtpVerify } from "./OtpVerify";
-import { Spinner } from "./ui/spinner";
+import { Spinner } from "../ui/spinner";
 import { CreateAccountForm } from "./CreateAccount";
 import { cn } from "@/lib/utils";
 
@@ -75,6 +75,10 @@ export const LoginForm = () => {
         setIsLoading(false);
     }
 
+    const handleStepChange = (index: number) => {
+        setStep(index);
+    }
+
     return (
         <Card className={cn("justify-center item-center w-full max-w-lg h-fit mt-20 bg-white rounded-3xl ring-0",
             step === 2 && "mt-5"
@@ -104,7 +108,7 @@ export const LoginForm = () => {
                                 We'll send a confirmation code by email.
                             </p>
                         </div>
-                        <Button disabled={isLoading} type="submit" className="w-full py-5.5 bg-rose-500">
+                        <Button disabled={isLoading} type="submit" className="w-full py-5.5 bg-airbnb">
                             {isLoading ? (
                                 <Spinner className="w-5 h-5" />
                             ) : (
@@ -124,7 +128,7 @@ export const LoginForm = () => {
                 <OtpVerify
                     email={email}
                     accountExists={accountExists}
-                    setStep={setStep}
+                    onStepChange={handleStepChange}
                     onVerificationSuccess={(userId) => setAuthUserId(userId)}
                 />
             )}

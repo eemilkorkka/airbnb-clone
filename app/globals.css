@@ -6,6 +6,13 @@
 
 @theme {
   --breakpoint-lg: 68rem;
+  --color-gradient: linear-gradient(to right, #FF385C, #E61E4D, #BD1E59);
+}
+
+@layer utilities {
+  .bg-airbnb {
+    background: var(--color-gradient);
+  }
 }
 
 @theme inline {

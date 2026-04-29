@@ -1,12 +1,12 @@
 import { ProfileNavLink } from "@/components/Profile/ProfileNavLink";
 import { OwnAvatar } from "@/components/User/OwnAvatar";
 import Image from "next/image";
-import briefcase from "../../../public/briefcase.avif";
+import briefcase from "../../../../public/briefcase.avif";
 
 export default function OwnProfileLayout({ children }: { children: React.ReactNode }) {
     return (
         <div className="flex h-[90vh] pb-6">
-            <aside className="flex justify-center w-[45%] border-r px-12">
+            <aside className="hidden md:inline flex justify-center w-[45%] border-r px-12">
                 <nav className="py-9 space-y-6">
                     <h1 className="text-3xl font-semibold">Profile</h1>
                     <div>

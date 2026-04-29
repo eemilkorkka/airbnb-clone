@@ -1,21 +1,27 @@
+"use client";
+
 import { API_URL } from "@/constants";
-import { Input } from "./Input";
-import { PasswordInput } from "./PasswordInput";
-import { Button } from "./ui/button";
-import { CardHeader } from "./ui/card"
-import { Field, FieldLabel, FieldGroup } from "./ui/field";
 import React, { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { toastSuccess } from "@/lib/toast";
+import { toastError, toastSuccess } from "@/lib/toast";
 import { createClient } from "@/lib/supabase/browser-client";
-import { Spinner } from "./ui/spinner";
+import { Input } from "../Input";
+import { Spinner } from "../ui/spinner";
+import { CardHeader } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { PasswordInput } from "../PasswordInput";
+import { Field, FieldLabel, FieldGroup } from "@/components/ui/field"
+
 
 interface CreateAccountFormProps {
-    Id: string | undefined;
-    email: string;
+    Id?: string | undefined;
+    email?: string;
 }
 
 export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
+
+    const supabase = createClient();
+    const router = useRouter();
 
     const datePickerRef = useRef<HTMLInputElement | null>(null);
     const [firstName, setFirstName] = useState("");
@@ -24,23 +30,23 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
     const [password, setPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
-    const supabase = createClient();
-    const router = useRouter();
-
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         setIsLoading(true);
 
         try {
+            const { data: { session } } = await supabase.auth.getSession();
+
             const response = await fetch(`${API_URL}/users`, {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${session?.access_token}`
                 },
                 body: JSON.stringify({
-                    Id,
-                    email,
+                    id: Id ? Id : session?.user.id,
+                    email: email ? email : session?.user.email,
                     firstName,
                     lastName,
                     dateOfBirth,
@@ -49,17 +55,25 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
 
             if (response.ok) {
                 await supabase.auth.updateUser({
-                    password: password
+                    password: password,
+                    data: {
+                        has_onboarded: true
+                    }
                 });
 
                 toastSuccess("Account created successfully!");
                 router.push("/");
+                router.refresh();
             }
         } catch (error) {
-            console.error(error);
+            toastError("Something went wrong, try again later.");
         } finally {
             setIsLoading(false);
         }
+    }
+
+    const handlePasswordInputChange = (password: string) => {
+        setPassword(password);
     }
 
     return (
@@ -81,19 +95,19 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
                     </Field>
                 </FieldGroup>
                 <FieldGroup>
-                    <FieldLabel>Date of birth</FieldLabel>
                     <Field>
-                        <Input type="text" defaultValue={datePickerRef.current?.value} label="Select a date" onClick={() => datePickerRef.current?.showPicker()} />
-                        <input ref={datePickerRef} type="date" className="opacity-0 absolute" onChange={(e) => setDateOfBirth(e.target.value)} />
+                        <FieldLabel>Date of birth</FieldLabel>
+                        <Input type="text" value={dateOfBirth} label="Select a date" onClick={() => datePickerRef.current?.showPicker()} readOnly />
+                        <input ref={datePickerRef} value={dateOfBirth} type="date" className="opacity-0 absolute" onChange={(e) => setDateOfBirth(e.target.value)} />
                     </Field>
                 </FieldGroup>
                 <FieldGroup>
-                    <FieldLabel>Password</FieldLabel>
                     <Field>
-                        <PasswordInput password={password} setPassword={setPassword} />
+                        <FieldLabel>Password</FieldLabel>
+                        <PasswordInput password={password} onChange={handlePasswordInputChange} />
                     </Field>
                 </FieldGroup>
-                <Button type="submit" className="py-5.5 bg-rose-500 w-full">
+                <Button type="submit" className="py-5.5 bg-airbnb w-full">
                     {isLoading ? (
                         <Spinner className="w-5 h-5" />
                     ) : (

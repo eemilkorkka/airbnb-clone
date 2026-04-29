@@ -2,10 +2,10 @@ import { OwnProfileCard } from "@/components/Profile/OwnProfileCard";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
-export default function OwnProfilePage() {
+export const AboutMe = () => {
     return (
         <div className="space-y-6">
-            <div className="flex gap-4 items-center">
+            <div className="hidden md:flex gap-4 items-center">
                 <h1 className="text-3xl font-semibold">About me</h1>
                 <Link href="/users/profile/edit">
                     <Button variant="secondary" className="p-4.5">Edit</Button>
@@ -20,10 +20,10 @@ export default function OwnProfilePage() {
                         Complete yours to help other hosts and guests to get to know you.
                     </p>
                     <Link href="/users/profile/edit">
-                        <Button className="bg-rose-500 p-5">Get started</Button>
+                        <Button className="bg-airbnb p-5">Get started</Button>
                     </Link>
                 </div>
             </div>
         </div>
-    )
+    );
 }

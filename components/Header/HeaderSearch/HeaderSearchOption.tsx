@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { forwardRef } from "react";
+import React, { forwardRef } from "react";
 
 interface HeaderSearchOptionProps {
     title: string;
@@ -10,10 +10,21 @@ interface HeaderSearchOptionProps {
     className?: string;
     titleClassName?: string;
     onClick: () => void;
+    onHover: (ref: React.ForwardedRef<HTMLDivElement> | null) => void;
 }
 
 export const HeaderSearchOption = forwardRef<HTMLDivElement, HeaderSearchOptionProps>(
-    ({ title, placeholder, children, activeTabText, isMinimized, className, titleClassName, onClick }, ref) => {
+    ({
+        title,
+        placeholder,
+        children,
+        activeTabText,
+        isMinimized,
+        className,
+        titleClassName,
+        onClick,
+        onHover,
+    }, ref) => {
         return (
             <div
                 ref={ref}
@@ -24,6 +35,8 @@ export const HeaderSearchOption = forwardRef<HTMLDivElement, HeaderSearchOptionP
                     className
                 )}
                 onClick={onClick}
+                onMouseOver={() => onHover(ref)}
+                onMouseLeave={() => onHover(null)}
             >
                 <p className={cn("text-sm font-semibold text-nowrap", titleClassName)}>
                     {title}

@@ -1,4 +1,4 @@
-import { CardHeader } from "./ui/card";
+import { CardHeader } from "../ui/card";
 import { ArrowLeft } from 'lucide-react';
 
 import {
@@ -9,18 +9,18 @@ import {
 } from "@/components/ui/input-otp";
 
 import { useState } from "react";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import { createClient } from "@/lib/supabase/browser-client";
 import { useRouter } from "next/navigation";
 
 interface OtpVerifyProps {
     email: string;
     accountExists: boolean | null;
-    setStep: React.Dispatch<React.SetStateAction<number>>;
+    onStepChange: (index: number) => void;
     onVerificationSuccess?: (userId: string | undefined) => void;
 }
 
-export const OtpVerify = ({ email, accountExists, setStep, onVerificationSuccess }: OtpVerifyProps) => {
+export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSuccess }: OtpVerifyProps) => {
 
     const [verificationCode, setVerificationCode] = useState("");
     const [error, setError] = useState<string | null>(null);
@@ -40,14 +40,15 @@ export const OtpVerify = ({ email, accountExists, setStep, onVerificationSuccess
             setError(error.message);
         } else {
             onVerificationSuccess?.(data.user?.id);
-            accountExists ? router.push("/") : setStep(2);
+            accountExists ? router.push("/") : onStepChange(2);
+            accountExists && router.refresh();
         }
     }
 
     return (
         <>
             <CardHeader>
-                <ArrowLeft className="size-5 hover:cursor-pointer" onClick={() => setStep(0)} />
+                <ArrowLeft className="size-5 hover:cursor-pointer" onClick={() => onStepChange(0)} />
             </CardHeader>
             <form onSubmit={handleSubmit} className="flex flex-col gap-8 p-4 md:p-12 pt-14 pb-8 justify-center items-center">
                 <div className="space-y-2">

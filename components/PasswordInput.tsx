@@ -3,10 +3,10 @@ import { Input } from "./Input";
 
 interface PasswordInputProps {
     password: string;
-    setPassword: React.Dispatch<React.SetStateAction<string>>;
+    onChange: (password: string) => void;
 }
 
-export const PasswordInput = ({ password, setPassword }: PasswordInputProps) => {
+export const PasswordInput = ({ password, onChange }: PasswordInputProps) => {
 
     const [showText, setShowText] = useState(false);
 
@@ -16,7 +16,7 @@ export const PasswordInput = ({ password, setPassword }: PasswordInputProps) => 
                 type={showText ? "text" : "password"}
                 label="Password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => onChange(e.target.value)}
             />
             <p
                 className="absolute top-1/2 -translate-y-1/2 right-4 underline hover:cursor-pointer"

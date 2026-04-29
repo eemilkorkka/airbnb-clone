@@ -1,6 +1,6 @@
 import Image from "next/image";
-import logo from "../public/Logo.svg";
-import logoSmall from "../public/Airbnb_Symbol_0.svg";
+import logo from "../../public/Logo.svg";
+import logoSmall from "../../public/Airbnb_Symbol_0.svg";
 import Link from "next/link";
 
 export const Logo = () => {

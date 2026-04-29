@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Search } from 'lucide-react';
 import { HeaderSearchOption } from "./HeaderSearchOption";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ActiveIndicator } from "./ActiveIndicator";
 import { HeaderSearchSeparator } from "./HeaderSearchSeparator";
@@ -11,10 +11,12 @@ import Image from "next/image";
 import HouseIcon from "../../../public/house.avif";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
+import { SHOW_HEADER_PATHS } from "@/constants";
 
 export const HeaderSearch = () => {
     const [activeTab, setActiveTab] = useState<HTMLDivElement | null>(null);
     const [isMinimized, setIsMinimized] = useState(false);
+    const [hoveredOption, setHoveredOption] = useState<React.ForwardedRef<HTMLDivElement> | null>(null);
     const pathname = usePathname();
 
     const activeTabRef = useRef<HTMLDivElement | null>(null);
@@ -29,6 +31,10 @@ export const HeaderSearch = () => {
         activeTabRef.current = tab;
         setActiveTab(tab);
         setIsMinimized(false);
+    }
+
+    const handleOptionHover = (ref: React.ForwardedRef<HTMLDivElement>) => {
+        setHoveredOption(ref);
     }
 
     useEffect(() => {
@@ -48,12 +54,12 @@ export const HeaderSearch = () => {
         const handleScroll = () => {
             setIsMinimized(window.scrollY > 0 && !activeTabRef.current);
         }
-        
+
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    if (["/login", "/users/profile", "/users/profile/about", "/users/profile/past-trips"].includes(pathname)) return null;
+    if (!SHOW_HEADER_PATHS.includes(pathname)) return null;
 
     return (
         <div
@@ -72,6 +78,7 @@ export const HeaderSearch = () => {
                 className={cn("flex-row-reverse items-center justify-center")}
                 titleClassName={cn(isMinimized && "ml-10")}
                 onClick={() => handleOptionClick(firstRef.current)}
+                onHover={handleOptionHover}
             >
                 <Image
                     src={HouseIcon}
@@ -87,11 +94,13 @@ export const HeaderSearch = () => {
                 />
             </HeaderSearchOption>
 
-            <HeaderSearchSeparator
-                activeTab={activeTab}
-                isMinimized={isMinimized}
-                showSeparator={activeTab ? activeTab !== firstRef.current && activeTab !== secondRef.current : true}
-            />
+            {hoveredOption !== firstRef && hoveredOption != secondRef && (
+                <HeaderSearchSeparator
+                    activeTab={activeTab}
+                    isMinimized={isMinimized}
+                    showSeparator={activeTab ? activeTab !== firstRef.current && activeTab !== secondRef.current : true}
+                />
+            )}
 
             <HeaderSearchOption
                 ref={secondRef}
@@ -101,13 +110,16 @@ export const HeaderSearch = () => {
                 isMinimized={isMinimized}
                 titleClassName={isMinimized ? "text-center" : ""}
                 onClick={() => handleOptionClick(secondRef.current)}
+                onHover={handleOptionHover}
             />
 
-            <HeaderSearchSeparator
-                activeTab={activeTab}
-                isMinimized={isMinimized}
-                showSeparator={activeTab ? activeTab !== thirdRef.current && activeTab !== secondRef.current : true}
-            />
+            {hoveredOption !== thirdRef && hoveredOption != secondRef && (
+                <HeaderSearchSeparator
+                    activeTab={activeTab}
+                    isMinimized={isMinimized}
+                    showSeparator={activeTab ? activeTab !== thirdRef.current && activeTab !== secondRef.current : true}
+                />
+            )}
 
             <HeaderSearchOption
                 ref={thirdRef}
@@ -116,12 +128,14 @@ export const HeaderSearch = () => {
                 activeTabText={activeTabText}
                 isMinimized={isMinimized}
                 onClick={() => handleOptionClick(thirdRef.current)}
+                onHover={handleOptionHover}
             >
                 <Link href="/" className={cn(
                     "flex gap-2 items-center text-white absolute right-2 top-1/2 -translate-y-1/2",
                     "rounded-full bg-rose-600 hover:bg-rose-500",
                     "overflow-hidden transition-all duration-500 ease-in-out",
                     isMinimized ? "p-1.5 max-w-11" : "p-3 max-w-40",
+                    activeTab && "bg-airbnb"
                 )}>
                     <Search className={cn(isMinimized ? "size-4" : "size-5")} />
                     <span className={cn("font-semibold", (isMinimized || !activeTab) && "hidden")}>
