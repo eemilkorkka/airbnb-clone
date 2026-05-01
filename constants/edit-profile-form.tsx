@@ -27,7 +27,6 @@ import {
     Clapperboard,
     Wine,
 } from 'lucide-react';
-import { title } from 'process';
 
 
 export const DIALOG_ITEMS = [
