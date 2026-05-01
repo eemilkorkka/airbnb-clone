@@ -10,6 +10,10 @@ export default async function OwnProfilePage() {
         redirect("/login");
     }
 
+    if (!user.user_metadata.has_onboarded) {
+        redirect("/onboarding");
+    }
+
     return (
         <div>
             <div className="hidden md:inline">

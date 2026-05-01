@@ -16,7 +16,7 @@ export const Header = async () => {
         <header className="sticky top-0 flex gap-4 px-12 py-7 bg-neutral-50 shadow-sm items-center justify-between z-30">
             <Logo />
             <HeaderSearch />
-            <div className="flex gap-4 items-center">
+            <div className="flex gap-2 items-center">
                 <Link href="/login">
                     <Button variant="ghost" className="p-4 py-5 rounded-full">{user ? "Start hosting" : "Become a host"}</Button>
                 </Link>

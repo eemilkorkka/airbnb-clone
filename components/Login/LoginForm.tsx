@@ -17,6 +17,8 @@ import { Spinner } from "../ui/spinner";
 import { CreateAccountForm } from "./CreateAccount";
 import { cn } from "@/lib/utils";
 
+const supabase = createClient();
+
 export const LoginForm = () => {
 
     const [email, setEmail] = useState("");
@@ -25,7 +27,6 @@ export const LoginForm = () => {
     const [accountExists, setAccountExists] = useState<boolean | null>(null);
     const [authUserId, setAuthUserId] = useState<string | undefined>(undefined);
     const [step, setStep] = useState(0);
-    const supabase = createClient();
 
     const checkIfAccountExists = async (): Promise<boolean | null> => {
         if (!email) {

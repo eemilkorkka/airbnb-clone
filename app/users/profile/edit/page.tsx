@@ -9,8 +9,12 @@ export default async function EditProfilePage() {
         redirect("/login");
     }
 
+    if (!user.user_metadata.has_onboarded) {
+        redirect("/onboarding");
+    }
+
     return (
-        <div className="flex w-full">
+        <div className="flex w-full pb-30 px-8">
             <EditProfileForm />
         </div>
     );

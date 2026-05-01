@@ -20,12 +20,13 @@ interface OtpVerifyProps {
     onVerificationSuccess?: (userId: string | undefined) => void;
 }
 
+const supabase = createClient();
+
 export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSuccess }: OtpVerifyProps) => {
 
     const [verificationCode, setVerificationCode] = useState("");
     const [error, setError] = useState<string | null>(null);
     const router = useRouter();
-    const supabase = createClient();
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();

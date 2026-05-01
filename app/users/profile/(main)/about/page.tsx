@@ -8,6 +8,10 @@ export default async function AboutPage() {
     if (!user) {
         redirect("/login");
     }
+
+    if (!user.user_metadata.has_onboarded) {
+        redirect("/onboarding");
+    }
     
     return <AboutMe />;
 }

@@ -18,9 +18,9 @@ interface CreateAccountFormProps {
     email?: string;
 }
 
-export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
+const supabase = createClient();
 
-    const supabase = createClient();
+export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
     const router = useRouter();
 
     const datePickerRef = useRef<HTMLInputElement | null>(null);
@@ -77,7 +77,7 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
     }
 
     return (
-        <div className="overflow-y-scroll">
+        <div className="overflow-y-auto">
             <CardHeader className="mt-8">
                 <h1 className="text-2xl font-semibold text-center">Let's create your account</h1>
                 <p className="text-muted-foreground text-center text-base">
