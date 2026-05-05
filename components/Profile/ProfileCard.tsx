@@ -4,7 +4,7 @@ import { User } from "@/types/User";
 import Image from "next/image";
 
 interface ProfileCardProps {
-    user: User | undefined;
+    user: User | null | undefined;
 }
 
 export const ProfileCard = ({ user }: ProfileCardProps) => {

@@ -1,9 +1,7 @@
 import { Language } from "./Languages";
 
-type Guid = string & { readonly __brand: 'Guid' };
-
 export type User = {
-    id: Guid;
+    id: string;
     firstName: string;
     lastName: string;
     image: string;
@@ -13,9 +11,17 @@ export type User = {
     updatedAt: Date;
 }
 
+export type CreateUserDto = {
+    id: string | undefined;
+    email: string | undefined;
+    firstName: string;
+    lastName: string
+    dateOfBirth: Date;
+}
+
 export type OptionalUserInfo = {
-    id: Guid;
-    userId: Guid;
+    id: string;
+    userId: string;
     school: string | null;
     travel: string | null;
     work: string | null;

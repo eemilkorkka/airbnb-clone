@@ -1,13 +1,16 @@
-import { cn } from "@/lib/utils";
 import { InputHTMLAttributes, useState } from "react";
-import { CircleAlert } from 'lucide-react';
+import { CircleAlert } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Input as ShadcnInput } from "@/components/ui/input";
+import { FieldError } from "./ui/field";
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     label?: string;
     error?: string | null;
+    children?: React.ReactNode;
 }
 
-export const Input = ({ error, label, ...props }: InputProps) => {
+export const Input = ({ error, label, children, ...props }: InputProps) => {
 
     const [textLength, setTextLength] = useState(props.value?.toString().length || 0);
 
@@ -16,16 +19,20 @@ export const Input = ({ error, label, ...props }: InputProps) => {
             setTextLength(e.target.value.length);
         }
 
-        props.onChange?.(e);
+        props.onChange && props.onChange(e);
     }
 
     return (
         <>
             <div>
                 <div className="group relative">
-                    <input  {...props} className={cn("w-full border border-zinc-500 rounded-lg p-3 py-4 focus:outline-none text-base focus:border-black",
-                        error && "border-destructive bg-destructive/5 focus:ring-2 focus:ring-destructive/50",
-                    )}
+                    <ShadcnInput
+                        {...props}
+                        aria-invalid={Boolean(error)}
+                        className={cn(
+                            "border border-zinc-500 rounded-lg h-14 px-3.5 text-base focus-visible:ring-0 text-base focus-visible:border-black",
+                            error && "border-destructive bg-destructive/5 focus-visible:ring-destructive/20"
+                        )}
                         onChange={handleChange}
                     />
                     {label && (
@@ -37,6 +44,7 @@ export const Input = ({ error, label, ...props }: InputProps) => {
                             {label}
                         </label>
                     )}
+                    {children}
                 </div>
                 {props.maxLength && (
                     <p className="text-end text-muted-foreground text-sm p-2">
@@ -45,10 +53,10 @@ export const Input = ({ error, label, ...props }: InputProps) => {
                 )}
             </div>
             {error && (
-                <p className="flex items-center gap-1 text-destructive text-sm">
+                <FieldError className="flex items-center gap-1 text-destructive text-sm">
                     <CircleAlert className="size-4 stroke-white" fill="currentColor" />
                     {error}
-                </p>
+                </FieldError>
             )}
         </>
     );

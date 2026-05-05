@@ -1,21 +1,25 @@
 "use client";
 
-import { API_URL } from "@/constants";
 import React, { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toastError, toastSuccess } from "@/lib/toast";
 import { createClient } from "@/lib/supabase/browser-client";
-import { Input } from "../Input";
 import { Spinner } from "../ui/spinner";
 import { CardHeader } from "@/components/ui/card";
+import { Input } from "@/components/Input";
 import { Button } from "@/components/ui/button";
-import { PasswordInput } from "../PasswordInput";
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field"
-
+import { CreateUserDto } from "@/types/User";
+import { createUser } from "@/api/users/users";
+import * as z from "zod";
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Controller, useForm } from "react-hook-form"
+import { createAccountFormSchema } from "@/lib/schema";
+import { PasswordInput } from "../PasswordInput";
 
 interface CreateAccountFormProps {
     Id?: string | undefined;
-    email?: string;
+    email?: string | undefined;
 }
 
 const supabase = createClient();
@@ -24,56 +28,54 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
     const router = useRouter();
 
     const datePickerRef = useRef<HTMLInputElement | null>(null);
-    const [firstName, setFirstName] = useState("");
-    const [lastName, setLastName] = useState("");
-    const [dateOfBirth, setDateOfBirth] = useState("");
-    const [password, setPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
-    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-        e.preventDefault();
+    const form = useForm<z.infer<typeof createAccountFormSchema>>({
+        resolver: zodResolver(createAccountFormSchema),
+        defaultValues: {
+            firstName: "",
+            lastName: "",
+            dateOfBirth: "",
+            password: ""
+        }
+    });
 
+    const onSubmit = async (data: z.infer<typeof createAccountFormSchema>) => {
         setIsLoading(true);
 
-        try {
-            const { data: { session } } = await supabase.auth.getSession();
+        const { data: { session } } = await supabase.auth.getSession();
 
-            const response = await fetch(`${API_URL}/users`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${session?.access_token}`
-                },
-                body: JSON.stringify({
-                    id: Id ? Id : session?.user.id,
-                    email: email ? email : session?.user.email,
-                    firstName,
-                    lastName,
-                    dateOfBirth,
-                })
+        const user: CreateUserDto = {
+            id: Id ?? session?.user.id,
+            email: email ?? session?.user.email,
+            firstName: data.firstName,
+            lastName: data.lastName,
+            dateOfBirth: new Date(data.dateOfBirth)
+        }
+
+        const response = await createUser(session?.access_token, user);
+        const result = await response.json();
+
+        if (response.ok) {
+            const { error } = await supabase.auth.updateUser({
+                password: data.password,
+                data: {
+                    has_onboarded: true
+                }
             });
 
-            if (response.ok) {
-                await supabase.auth.updateUser({
-                    password: password,
-                    data: {
-                        has_onboarded: true
-                    }
-                });
-
+            if (error) {
+                toastError(error.message || "An error occurred while updating your account. Please try again.");
+            } else {
                 toastSuccess("Account created successfully!");
                 router.push("/");
                 router.refresh();
             }
-        } catch (error) {
-            toastError("Something went wrong, try again later.");
-        } finally {
-            setIsLoading(false);
+        } else {
+            toastError(result.message || "An error occurred while creating your account. Please try again.");
         }
-    }
 
-    const handlePasswordInputChange = (password: string) => {
-        setPassword(password);
+        setIsLoading(false);
     }
 
     return (
@@ -84,30 +86,85 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
                     This information is required to book or host.
                 </p>
             </CardHeader>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-8 p-4 md:px-12 justify-center items-center">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-8 p-4 md:px-12 justify-center items-center">
                 <FieldGroup>
                     <FieldLabel>Name</FieldLabel>
-                    <Field>
-                        <Input label="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
-                    </Field>
-                    <Field>
-                        <Input label="Last name" value={lastName} onChange={(e) => setLastName(e.target.value)} />
-                    </Field>
+                    <Controller
+                        control={form.control}
+                        name="firstName"
+                        render={({ field, fieldState }) => (
+                            <Field>
+                                <Input
+                                    {...field}
+                                    id="firstName"
+                                    label="First name"
+                                    aria-invalid={fieldState.invalid}
+                                    autoComplete="off"
+                                    error={fieldState.error?.message}
+                                />
+                            </Field>
+                        )}
+                    />
+                    <Controller
+                        control={form.control}
+                        name="lastName"
+                        render={({ field, fieldState }) => (
+                            <Field>
+                                <Input
+                                    {...field}
+                                    id="lastName"
+                                    label="Last name"
+                                    aria-invalid={fieldState.invalid}
+                                    autoComplete="off"
+                                    error={fieldState.error?.message}
+                                />
+                            </Field>
+                        )}
+                    />
                 </FieldGroup>
                 <FieldGroup>
-                    <Field>
-                        <FieldLabel>Date of birth</FieldLabel>
-                        <Input type="text" value={dateOfBirth} label="Select a date" onClick={() => datePickerRef.current?.showPicker()} readOnly />
-                        <input ref={datePickerRef} value={dateOfBirth} type="date" className="opacity-0 absolute" onChange={(e) => setDateOfBirth(e.target.value)} />
-                    </Field>
+                    <Controller
+                        control={form.control}
+                        name="dateOfBirth"
+                        render={({ field, fieldState }) => (
+                            <Field>
+                                <FieldLabel>Date of birth</FieldLabel>
+                                <Input
+                                    type="text"
+                                    label="Select a date"
+                                    value={field.value}
+                                    onClick={() => datePickerRef.current?.showPicker()}
+                                    error={fieldState.error?.message}
+                                    readOnly
+                                />
+                                <input
+                                    ref={datePickerRef}
+                                    value={field.value}
+                                    type="date"
+                                    onChange={(e) => form.setValue("dateOfBirth", e.target.value)}
+                                    className="opacity-0 absolute"
+                                />
+                            </Field>
+                        )}
+                    />
                 </FieldGroup>
                 <FieldGroup>
-                    <Field>
-                        <FieldLabel>Password</FieldLabel>
-                        <PasswordInput password={password} onChange={handlePasswordInputChange} />
-                    </Field>
+                    <Controller
+                        control={form.control}
+                        name="password"
+                        render={({ field, fieldState }) => (
+                            <Field>
+                                <FieldLabel>Password</FieldLabel>
+                                <PasswordInput
+                                    {...field}
+                                    password={field.value}
+                                    error={fieldState.error?.message}
+                                />
+                            </Field>
+                        )}
+                    />
                 </FieldGroup>
-                <Button type="submit" className="py-5.5 bg-airbnb w-full">
+                <Button disabled={isLoading} type="submit" className="py-5.5 bg-airbnb w-full">
                     {isLoading ? (
                         <Spinner className="w-5 h-5" />
                     ) : (

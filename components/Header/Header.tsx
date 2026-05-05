@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Menu } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { HeaderSearch } from "./HeaderSearch/HeaderSearch";
 import { OwnAvatar } from "@/components/User/OwnAvatar";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server-client";
 import { Logo } from "./Logo";
+import { HamburgerPopover } from "./HamburgerPopover";
 
 export const Header = async () => {
     const cookieStore = await cookies();
@@ -20,10 +20,8 @@ export const Header = async () => {
                 <Link href="/login">
                     <Button variant="ghost" className="p-4 py-5 rounded-full">{user ? "Start hosting" : "Become a host"}</Button>
                 </Link>
-                {user && <OwnAvatar />}
-                <Button variant="secondary" size="icon-lg" className="rounded-full p-5">
-                    <Menu className="size-5" />
-                </Button>
+                {user && <OwnAvatar key={user.id} />}
+                <HamburgerPopover />
             </div>
         </header>
     );

@@ -118,7 +118,7 @@ export const INTEREST_TOGGLES = [
         id: 1, title: "Food scenes", icon: <Salad className="size-6" />
     },
     {
-        id: 2, title: "Ourdoors", icon: <TentTree className="size-6" />
+        id: 2, title: "Outdoors", icon: <TentTree className="size-6" />
     },
     {
         id: 3, title: "Live music", icon: <MusicIcon className="size-6" />

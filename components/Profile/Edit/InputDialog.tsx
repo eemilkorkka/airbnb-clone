@@ -56,7 +56,6 @@ export const InputDialog = ({ open, selectedItem, optionalUserInfo, onOpenChange
 
         const formData = new FormData(e.currentTarget);
         const patchValue = getValueToSubmit(formData);
-        console.log("Value to submit:", patchValue);
 
         const { data: { session } } = await supabase.auth.getSession();
 
@@ -100,7 +99,6 @@ export const InputDialog = ({ open, selectedItem, optionalUserInfo, onOpenChange
                             <Input
                                 type="text"
                                 label={selectedItem?.label || ""}
-                                maxLength={selectedItem?.maxLength ?? 40}
                                 name={selectedItem?.name}
                                 value={value}
                                 onChange={(e) => setValue(e.target.value)}
