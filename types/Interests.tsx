@@ -14,6 +14,8 @@ import {
     Dumbbell, 
     FishingRod, 
     Flower2, 
+    Footprints, 
+    GamepadDirectional, 
     Gauge, 
     Globe, 
     Hammer, 
@@ -24,15 +26,18 @@ import {
     Kayak, 
     Landmark, 
     LandPlot, 
+    LaptopMinimal, 
     Leaf, 
     Mic, 
     MicVocal, 
     MirrorRound, 
     MoonStar, 
     MusicIcon, 
+    NotebookPen, 
     Palette, 
     PawPrint, 
     PencilRuler, 
+    PersonStanding, 
     Plane, 
     Puzzle, 
     Salad, 
@@ -43,9 +48,13 @@ import {
     Spade, 
     SportShoe, 
     TentTree, 
+    TicketsPlane, 
     Trophy, 
+    Tv, 
     Volleyball, 
-    WandSparkles 
+    WandSparkles, 
+    WavesLadder,
+    Wine,
 } from 'lucide-react';
 
 import { 
@@ -66,7 +75,9 @@ import {
     snowboard,
     soccerBall,
     skis,
-    surfboard
+    surfboard,
+    batBall,
+    tennisBall
 } from '@lucide/lab';
 
 export const ALL_INTERESTS = [
@@ -105,7 +116,7 @@ export const ALL_INTERESTS = [
     { title: "Figure skating", icon: <Icon iconNode={iceSkate} className="size-6" /> },
     { title: "Fishing", icon: <FishingRod className="size-6" /> },
     { title: "Fitness", icon: <Dumbbell className="size-6" /> },
-    { title: "Food scenes", iocn: <Salad className="size-6" /> },
+    { title: "Food scenes", icon: <Salad className="size-6" /> },
     { title: "Gardening", icon: <Flower2 className="size-6" /> },
     { title: "Golf", icon: <LandPlot className="size-6" /> },
     { title: "Hair", icon: <Scissors className="size-6" /> },
@@ -145,26 +156,25 @@ export const ALL_INTERESTS = [
     { title: "Spa", icon: <Icon iconNode={bathBubble} className="size-6" /> },
     { title: "Surfing", icon: <Icon iconNode={surfboard} className="size-6" /> },
     { title: "Sustainability", icon: <Leaf className="size-6" /> },
-    { title: "Swimming" },
-    { title: "Table tennis" },
-    { title: "Technology" },
-    { title: "Tennis" },
-    { title: "Theater" },
-    { title: "Track & field" },
-    { title: "Travel" },
-    { title: "TV" },
-    { title: "Ultimate frisbee" },
-    { title: "Video games" },
-    { title: "Volleyball" },
-    { title: "Volunteering" },
-    { title: "Walking" },
-    { title: "Water polo" },
-    { title: "Water sports" },
-    { title: "Weight lifting" },
-    { title: "Wine" },
-    { title: "Wrestling" },
-    { title: "Writing" },
-    { title: "Yoga" },
+    { title: "Swimming", icon: <WavesLadder className="size-6" /> },
+    { title: "Table tennis", icon: <Icon iconNode={batBall} className="size-6" /> },
+    { title: "Technology", icon: <LaptopMinimal className="size-6" /> },
+    { title: "Tennis", icon: <Icon iconNode={tennisBall} className="size-6" /> },
+    { title: "Theater", icon: <Drama className="size-6" /> },
+    { title: "Track & field", icon: <SportShoe className="size-6" /> },
+    { title: "Travel", icon: <TicketsPlane className="size-6" /> },
+    { title: "TV", icon: <Tv className="size-6" /> },
+    { title: "Video games", icon: <GamepadDirectional className="size-6" /> },
+    { title: "Volleyball", icon: <Volleyball className="size-6" /> },
+    { title: "Walking", icon: <Footprints className="size-6" /> },
+    { title: "Weight lifting", icon: <Dumbbell className="size-6" /> },
+    { title: "Wine", icon: <Wine className="size-6" /> },
+    { title: "Writing", icon: <NotebookPen className="size-6" /> },
+    { title: "Yoga", icon: <PersonStanding className="size-6" /> },
 ] as const;
+
+export const INTERESTS_MAP = Object.fromEntries(
+    ALL_INTERESTS.map(i => [i.title, i.icon])
+);
 
 export type Interest = (typeof ALL_INTERESTS)[number]["title"];

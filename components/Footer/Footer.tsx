@@ -5,7 +5,7 @@ import Image from "next/image";
 import facebook from "../../public/facebook.svg";
 import x from "../../public/x.svg";
 import instagram from "../../public/instagram.svg";
-import { AirbnbFooterLinks, HostingFooterLinks, SupportFooterLinks } from "../../constants";
+import { AirbnbFooterLinks, HostingFooterLinks, SupportFooterLinks } from "@/constants/footer";
 
 const icons = [facebook, x, instagram];
 

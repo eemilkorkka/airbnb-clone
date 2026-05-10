@@ -16,6 +16,7 @@ import { OtpVerify } from "./OtpVerify";
 import { Spinner } from "../ui/spinner";
 import { CreateAccountForm } from "./CreateAccount";
 import { cn } from "@/lib/utils";
+import { getUserByEmail } from "@/api/users/users";
 
 const supabase = createClient();
 
@@ -38,7 +39,7 @@ export const LoginForm = () => {
         }
 
         try {
-            const response = await fetch(`${API_URL}/users/${email}`);
+            const response = await getUserByEmail(email);
             const exists = response.status !== 404;
             setAccountExists(exists);
             return exists;

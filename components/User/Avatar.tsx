@@ -4,7 +4,9 @@ import {
     AvatarImage,
     AvatarSizes,
 } from "@/components/ui/avatar";
+
 import { User } from "@/types/User";
+
 import Link from "next/link";
 
 interface AvatarProps {

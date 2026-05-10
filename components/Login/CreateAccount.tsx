@@ -164,7 +164,7 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
                         )}
                     />
                 </FieldGroup>
-                <Button disabled={isLoading} type="submit" className="py-5.5 bg-airbnb w-full">
+                <Button disabled={isLoading || !form.formState.isValid} type="submit" className="py-5.5 bg-airbnb w-full">
                     {isLoading ? (
                         <Spinner className="w-5 h-5" />
                     ) : (

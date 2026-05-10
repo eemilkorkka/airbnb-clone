@@ -12,27 +12,69 @@ import {
 import { Toggle } from "@/components/ui/toggle";
 import { INTEREST_TOGGLES } from "@/constants/edit-profile-form";
 import { cn } from "@/lib/utils";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { InterestsSearch } from "./InterestsSearch";
 import { Interest } from "@/types/Interests";
+import { createClient } from "@/lib/supabase/browser-client";
+import { patch } from "@/api/users/users";
+import { toastError, toastSuccess } from "@/lib/toast";
+import { getQueryClient } from "@/lib/getQueryClient";
 
 interface InterestsDialogProps {
     open: boolean;
+    initialInterests?: Interest[] | null;
     onOpenChange: (open: boolean) => void;
 }
 
-export const InterestsDialog = ({ open, onOpenChange }: InterestsDialogProps) => {
-    const [selectedInterests, setSelectedInterests] = useState<Interest[]>([]);
-    const [showMore, setShowMore] = useState(false);
+const supabase = createClient();
+const queryClient = getQueryClient();
 
-    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+export const InterestsDialog = ({ open, initialInterests, onOpenChange }: InterestsDialogProps) => {
+    const [selectedInterests, setSelectedInterests] = useState<Interest[]>(initialInterests ?? []);
+    const [showMore, setShowMore] = useState(false);
+    const previousSelectedInterestsCount = useRef(selectedInterests.length);
+
+    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
+
+        const formData = new FormData(e.currentTarget);
+        const interests = formData.get("interests")?.toString().split(",").filter(Boolean);
+
+        const { data: { session } } = await supabase.auth.getSession();
+
+        const response = await patch(
+            session?.access_token || "",
+            session?.user.id || "",
+            [
+                {
+                    "op": "add",
+                    "path": "/interests",
+                    "value": interests
+                }
+            ],
+            "/optional-user-info",
+        );
+
+        if (!response.ok) {
+            toastError("Something went wrong");
+        } else {
+            onOpenChange(false);
+            queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
+        }
     }
 
     const handleTogglePress = (interest: Interest) => {
-        if (selectedInterests.includes(interest)) {
+        const isSelected = selectedInterests.includes(interest);
+
+        if (!isSelected && previousSelectedInterestsCount.current === 19) {
+            toastSuccess("You've selected 20 interests");
+        }
+
+        if (isSelected) {
+            previousSelectedInterestsCount.current = selectedInterests.length - 1;
             setSelectedInterests(prev => prev.filter(i => i !== interest));
         } else {
+            previousSelectedInterestsCount.current = selectedInterests.length + 1;
             setSelectedInterests(prev => [...prev, interest]);
         }
     }
@@ -65,26 +107,33 @@ export const InterestsDialog = ({ open, onOpenChange }: InterestsDialogProps) =>
                         <>
                             <div className="pb-6">
                                 <div className="flex flex-wrap gap-2">
-                                    {INTEREST_TOGGLES.map(interest => (
-                                        <Toggle
-                                            key={interest.id}
-                                            variant="outline"
-                                            pressed={selectedInterests.includes(interest.title as Interest)}
-                                            onPressedChange={() => handleTogglePress(interest.title as Interest)}
-                                            className={cn("rounded-full p-5 bg-transparent hover:bg-transparent hover:border-black aria-pressed:bg-transparent",
-                                                selectedInterests.includes(interest.title as Interest) && "border-black bg-transparent"
-                                            )}
-                                        >
-                                            <div className="flex items-center gap-2">
-                                                {interest.icon}
-                                                {interest.title}
-                                            </div>
-                                        </Toggle>
-                                    ))}
+                                    {INTEREST_TOGGLES.map(interest => {
+                                        const isSelected = selectedInterests.includes(interest.title as Interest);
+                                        const isDisabled = !isSelected && selectedInterests.length >= 20;
+
+                                        return (
+                                            <Toggle
+                                                key={interest.title}
+                                                disabled={isDisabled}
+                                                variant="outline"
+                                                pressed={isSelected}
+                                                onPressedChange={() => handleTogglePress(interest.title as Interest)}
+                                                className={cn("rounded-full p-5 bg-transparent hover:bg-transparent hover:border-black aria-pressed:bg-transparent",
+                                                    isSelected && "border-black bg-transparent",
+                                                )}
+                                            >
+                                                <div className="flex items-center gap-2">
+                                                    {interest.icon}
+                                                    {interest.title}
+                                                </div>
+                                            </Toggle>
+                                        );
+                                    })}
                                 </div>
                                 <Button variant="ghost" className="mt-4" onClick={() => setShowMore(prev => !prev)}>Show all</Button>
                             </div>
-                            <DialogFooter className="bg-transparent">
+                            <DialogFooter className="flex items-center justify-between bg-transparent">
+                                <p className="mr-auto text-base font-semibold">{selectedInterests.length}/20 selected</p>
                                 <Button type="submit" className="py-5 px-8">Save</Button>
                             </DialogFooter>
                         </>

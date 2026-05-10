@@ -11,7 +11,7 @@ import Image from "next/image";
 import HouseIcon from "../../../public/house.avif";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
-import { SHOW_HEADER_PATHS } from "@/constants";
+import { SHOW_HEADER_PATHS } from "@/constants/header";
 
 export const HeaderSearch = () => {
     const [activeTab, setActiveTab] = useState<HTMLDivElement | null>(null);

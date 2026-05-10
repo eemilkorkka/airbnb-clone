@@ -5,7 +5,11 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
     remotePatterns: [
-      new URL("https://xqxyulynlgcdioxdrwec.supabase.co/storage/v1/object/public/**")
+      {
+        protocol: 'https',
+        hostname: 'xqxyulynlgcdioxdrwec.supabase.co',
+        pathname: '/storage/v1/object/public/**',
+      },
     ]
   }
 };

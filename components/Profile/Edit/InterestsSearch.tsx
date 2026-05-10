@@ -32,19 +32,28 @@ export const InterestsSearch = ({ selectedInterests, onInterestToggle }: Interes
             <div className="max-h-100 overflow-y-auto overflow-x-hidden">
                 <SearchInput placeholder="Search for a language" value={search} onChange={handleSearchChange} />
                 <div className="mt-4">
-                    {ALL_INTERESTS.map(interest => (
-                        <div key={interest.title} className={cn("flex items-center justify-between gap-2 py-6 border-b",
-                            interest.title.toLowerCase().includes(search.toLowerCase()) ? "flex" : "hidden"
-                        )}>
-                            <span className="text-base">{interest.title}</span>
-                            <Checkbox
-                                checked={selectedInterests.includes(interest.title)}
-                                className="w-5 h-5 hover:cursor-pointer"
-                                value={interest.title}
-                                onCheckedChange={() => handleInterestToggle(interest.title)}
-                            />
-                        </div>
-                    ))}
+                    {ALL_INTERESTS.map(interest => {
+                        const isSelected = selectedInterests.includes(interest.title);
+                        const disabled = !isSelected && selectedInterests.length >= 20;
+
+                        return (
+                            <div key={interest.title} className={cn("flex items-center justify-between gap-2 py-6 border-b",
+                                interest.title.toLowerCase().includes(search.toLowerCase()) ? "flex" : "hidden"
+                            )}>
+                                <div className="flex gap-4 items-center">
+                                    {interest.icon}
+                                    <span className="text-base">{interest.title}</span>
+                                </div>
+                                <Checkbox
+                                    checked={isSelected}
+                                    disabled={disabled}
+                                    className={cn("w-5 h-5 hover:cursor-pointer", disabled && "!cursor-not-allowed opacity-50")}
+                                    value={interest.title}
+                                    onCheckedChange={() => handleInterestToggle(interest.title)}
+                                />
+                            </div>
+                        )
+                    })}
                 </div>
             </div>
             <DialogFooter className="bg-transparent">

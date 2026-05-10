@@ -10,12 +10,13 @@ import {
 import { Item } from "./EditProfileForm";
 import { Input } from "@/components/Input";
 import { Button } from "@/components/ui/button";
-import { API_URL } from "@/constants";
+import { API_URL } from "@/constants/general";
 import { createClient } from "@/lib/supabase/browser-client";
 import { toastError } from "@/lib/toast";
 import { getQueryClient } from "@/lib/getQueryClient";
 import { useState } from "react";
 import { OptionalUserInfo } from "@/types/User";
+import { patch } from "@/api/users/users";
 
 interface InputDialogProps {
     open: boolean;
@@ -59,25 +60,21 @@ export const InputDialog = ({ open, selectedItem, optionalUserInfo, onOpenChange
 
         const { data: { session } } = await supabase.auth.getSession();
 
-        const response = await fetch(`${API_URL}/users/${session?.user.id}/optional-user-info`, {
-            method: "PATCH",
-            headers: {
-                "Content-Type": "application/json-patch+json",
-                "Authorization": `Bearer ${session?.access_token}`
-            },
-            body: JSON.stringify([
+        const response = await patch(
+            session?.access_token || "",
+            session?.user.id || "",
+            [
                 {
-                    "op": selectedItem?.name === "showDecadeBorn" ? "replace" : "add",
-                    "path": `/${selectedItem?.name || ""}`,
+                    "op": "add",
+                    "path": `/` + selectedItem?.name,
                     "value": patchValue
                 }
-            ]),
-        });
-
-        const data = await response.json();
+            ],
+            "/optional-user-info",
+        );
 
         if (!response.ok) {
-            toastError(data.message || "Something went wrong");
+            toastError("Something went wrong");
         } else {
             onOpenChange(false);
             queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
@@ -101,6 +98,7 @@ export const InputDialog = ({ open, selectedItem, optionalUserInfo, onOpenChange
                                 label={selectedItem?.label || ""}
                                 name={selectedItem?.name}
                                 value={value}
+                                maxLength={selectedItem?.maxLength ?? 40}
                                 onChange={(e) => setValue(e.target.value)}
                             />
                         )}

@@ -8,7 +8,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 export const LanguagesSelection = () => {
     const { data: user } = useUser();
     const [search, setSearch] = useState("");
-    const [selectedLanguages, setSelectedLanguages] = useState<Language[]>(user?.optionalUserInfo?.languages ? user.optionalUserInfo.languages : []);
+    const [selectedLanguages, setSelectedLanguages] = useState<Language[]>(user?.optionalUserInfo?.languages ?? []);
 
     const handleSearchChange = (value: string) => {
         setSearch(value);

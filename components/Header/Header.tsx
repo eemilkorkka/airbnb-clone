@@ -17,7 +17,7 @@ export const Header = async () => {
             <Logo />
             <HeaderSearch />
             <div className="flex gap-2 items-center">
-                <Link href="/login">
+                <Link href={user ? "/hosting/create-new-listing" : "/login"}>
                     <Button variant="ghost" className="p-4 py-5 rounded-full">{user ? "Start hosting" : "Become a host"}</Button>
                 </Link>
                 {user && <OwnAvatar key={user.id} />}

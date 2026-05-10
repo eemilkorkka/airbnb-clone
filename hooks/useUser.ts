@@ -1,4 +1,4 @@
-import { API_URL } from "@/constants";
+import { API_URL } from "@/constants/general";
 import { createClient } from "@/lib/supabase/browser-client";
 import { User } from "@/types/User";
 import { useQuery } from "@tanstack/react-query";

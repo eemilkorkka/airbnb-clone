@@ -1,3 +1,4 @@
+import { Interest } from "./Interests";
 import { Language } from "./Languages";
 
 export type User = {
@@ -5,6 +6,7 @@ export type User = {
     firstName: string;
     lastName: string;
     image: string;
+    aboutMe?: string | null;
     optionalUserInfo: OptionalUserInfo | null;
     dateOfBirth: Date;
     createdAt: Date;
@@ -34,5 +36,6 @@ export type OptionalUserInfo = {
     biographyTitle: string | null;
     obsessedWith: string | null;
     languages: Language[] | null;
+    interests: Interest[] | null;
     location: string | null;
 }
