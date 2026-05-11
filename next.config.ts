@@ -11,7 +11,10 @@ const nextConfig: NextConfig = {
         pathname: '/storage/v1/object/public/**',
       },
     ]
-  }
+  },
+  experimental: {
+    viewTransition: true
+  },
 };
 
 export default nextConfig;

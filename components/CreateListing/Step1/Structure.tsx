@@ -1,0 +1,75 @@
+"use client";
+
+import { Card, CardTitle } from "@/components/ui/card";
+import { useCreateListing } from "@/context/CreateListingContext";
+import { cn } from "@/lib/utils";
+import { barn, cabin, farm, windmill } from "@lucide/lab";
+import { Building, Caravan, Castle, Coffee, Hotel, House, Icon, Sailboat, TentTree } from "lucide-react";
+
+const structureOptions = [
+    {
+        title: "House",
+        icon: <House className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Apartment",
+        icon: <Building className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Barn",
+        icon: <Icon iconNode={barn} className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Bed & breakfast",
+        icon: <Coffee className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Boat",
+        icon: <Sailboat className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Cabin",
+        icon: <Icon iconNode={cabin} className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Castle",
+        icon: <Castle className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Camper/RV",
+        icon: <Caravan className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Hotel",
+        icon: <Hotel className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Farm",
+        icon: <Icon iconNode={farm} className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Tent",
+        icon: <TentTree className="size-7" strokeWidth="1.5" />
+    },
+    {
+        title: "Windmill",
+        icon: <Icon iconNode={windmill} className="size-7" strokeWidth="1.5" />
+    }
+];
+
+export const Structure = () => {
+    const { structure, setStructure } = useCreateListing();
+
+    return (
+        <div className="w-full md:w-fit grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+            {structureOptions.map((structureOption) => (
+                <Card key={structureOption.title} className={cn("w-full md:w-50 p-5 rounded-lg hover:cursor-pointer", structure === structureOption.title && "border-2 border-black bg-muted-foreground/5")} onClick={() => setStructure(structureOption.title)}>
+                    <div>
+                        {structureOption.icon}
+                        <CardTitle className="text-lg">{structureOption.title}</CardTitle>
+                    </div>
+                </Card>
+            ))}
+        </div>
+    );
+}

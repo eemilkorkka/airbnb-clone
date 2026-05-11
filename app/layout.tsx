@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header/Header";
-import { Footer } from "@/components/Footer/Footer";
 import { Toaster } from "react-hot-toast";
 import { Providers } from "@/components/Providers";
 
@@ -32,16 +30,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body>
-        <div className="app-container">
-          <Providers>
-            <Header />
-            <main className="w-full">
-              {children}
-            </main>
-            <Footer />
-            <Toaster />
-          </Providers>
-        </div>
+        <Providers>
+          {children}
+        </Providers>
+        <Toaster />
       </body>
     </html>
   );

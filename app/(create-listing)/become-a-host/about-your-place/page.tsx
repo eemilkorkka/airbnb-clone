@@ -1,0 +1,39 @@
+import { ViewTransition } from "react";
+
+export default function AboutYourPlace() {
+    return (
+        <ViewTransition
+            enter={{
+                "nav-forward": "nav-forward",
+                "nav-back": "nav-back",
+                default: "none",
+            }}
+            exit={{
+                "nav-forward": "nav-forward",
+                "nav-back": "nav-back",
+                default: "none",
+            }}
+            default="none"
+        >
+            <div className="flex flex-col-reverse lg:flex-row items-center">
+                <div>
+                    <div className="space-y-2">
+                        <p>Step 1</p>
+                        <h1 className="text-3xl lg:text-5xl font-semibold">About your place</h1>
+                    </div>
+                    <p className="text-lg max-w-lg mt-6">
+                        In this step, we'll ask you which type of property you have and if guests will book the entire place
+                        or just a room. Then let us know the location and how many guests can stay.
+                    </p>
+                </div>
+                <div>
+                    <video
+                        src="https://stream.media.muscache.com/zFaydEaihX6LP01x8TSCl76WHblb01Z01RrFELxyCXoNek.mp4?v_q=high"
+                        autoPlay
+                        muted
+                    />
+                </div>
+            </div>
+        </ViewTransition>
+    );
+}

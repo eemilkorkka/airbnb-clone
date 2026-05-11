@@ -1,15 +1,11 @@
 import { LoginForm } from "@/components/Login/LoginForm";
-import { createClient } from "@/lib/supabase/server-client";
 import { redirect } from "next/navigation";
-import { cookies } from "next/headers";
+import { getUser } from "@/lib/user";
 
 export default async function LoginPage() {
+    const user = await getUser();
 
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
-    const { data } = await supabase.auth.getUser();
-
-    if (data.user) {
+    if (user) {
         redirect("/")
     }
 

@@ -1,5 +1,5 @@
 import { Listing } from "@/components/Listing/Listing";
-import test from "../public/test.avif";
+import test from "../../public/test.avif";
 
 export default function Home() {
   return (

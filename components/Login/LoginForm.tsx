@@ -6,7 +6,7 @@ import { Input } from "@/components/Input";
 import Image from "next/image";
 import AirbnbSymbol from "../../public/Airbnb_Symbol_0.svg";
 import { useState } from "react";
-import { API_URL, EMAIL_REGEX } from "@/constants";
+import { EMAIL_REGEX } from "@/constants/general";
 import { Separator } from "@/components/ui/separator-with-text";
 import google from "../../public/google.svg";
 import apple from "../../public/apple.svg";
