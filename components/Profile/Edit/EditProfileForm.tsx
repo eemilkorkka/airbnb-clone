@@ -120,7 +120,7 @@ export const EditProfileForm = () => {
                         <AvatarImage src={avatarPreview} alt="Profile picture" />
                         <AvatarFallback />
                     </Avatar>
-                    <Button variant="secondary" className="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white shadow-lg hover:border-black hover:bg-background" onClick={() => profilePicturePickerRef.current?.click()}>
+                    <Button variant="secondary" className="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white shadow-lg hover:border-primary hover:bg-background" onClick={() => profilePicturePickerRef.current?.click()}>
                         <Camera className="size-5" fill="black" stroke="white" />
                         Add
                     </Button>

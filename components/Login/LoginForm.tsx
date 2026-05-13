@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/Input";
 import Image from "next/image";
 import AirbnbSymbol from "../../public/Airbnb_Symbol_0.svg";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { EMAIL_REGEX } from "@/constants/general";
 import { Separator } from "@/components/ui/separator-with-text";
 import google from "../../public/google.svg";
@@ -23,8 +23,8 @@ const supabase = createClient();
 export const LoginForm = () => {
 
     const [email, setEmail] = useState("");
-    const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [isPending, startTransition] = useTransition();
     const [accountExists, setAccountExists] = useState<boolean | null>(null);
     const [authUserId, setAuthUserId] = useState<string | undefined>(undefined);
     const [step, setStep] = useState(0);
@@ -49,32 +49,21 @@ export const LoginForm = () => {
         }
     }
 
-    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        setIsLoading(true);
+        startTransition(async () => {         
+            const exists = await checkIfAccountExists();
+            if (exists === null) return;      
 
-        const exists = await checkIfAccountExists();
+            const { error } = await supabase.auth.signInWithOtp({
+                email,
+                options: { shouldCreateUser: !exists },
+            });
 
-        if (exists === null) {
-            setIsLoading(false);
-            return;
-        }
-
-        const { error } = await supabase.auth.signInWithOtp({
-            email: email,
-            options: {
-                shouldCreateUser: !exists,
-            }
-        });
-
-        if (!error) {
-            setStep(1);
-        } else {
-            setError(error.message);
-        }
-
-        setIsLoading(false);
+            if (!error) setStep(1);
+            else setError(error.message);
+        });                                    
     }
 
     const handleStepChange = (index: number) => {
@@ -110,8 +99,8 @@ export const LoginForm = () => {
                                 We'll send a confirmation code by email.
                             </p>
                         </div>
-                        <Button disabled={isLoading} type="submit" className="w-full py-5.5 bg-airbnb">
-                            {isLoading ? (
+                        <Button disabled={isPending} type="submit" className="w-full py-5.5 bg-airbnb">
+                            {isPending ? (
                                 <Spinner className="w-5 h-5" />
                             ) : (
                                 "Continue"

@@ -12,7 +12,7 @@ const steps = [
             "/about-your-place",
             "/structure",
             "/privacy-type",
-            //"/location",
+            "/location",
             //"/floor-plan"
         ]
     },
@@ -24,9 +24,13 @@ const steps = [
             "/photos"
         ]
     }
-]
+];
 
-export const BottomNavigation = () => {
+interface BottomNavigationProps {
+    onNext?: () => void;
+}
+
+export const BottomNavigation = ({ onNext }: BottomNavigationProps) => {
     const router = useRouter();
     const pathname = usePathname();
     const currentPath = `/${pathname.split("/").slice(-1)[0]}`;
@@ -38,22 +42,6 @@ export const BottomNavigation = () => {
     const activeStepIndex = currentStepIndex === -1 ? 0 : currentStepIndex;
     const pathsArray = steps[activeStepIndex].paths;
     const currentPathIndex = pathsArray.indexOf(currentPath);
-    
-    const handleNextClick = () => {
-        if (currentPathIndex === pathsArray.length - 1) {
-            const nextStep = steps[activeStepIndex + 1];
-
-            if (nextStep) {
-                startTransition(() => {
-                    router.push(`/become-a-host/${nextStep.paths[0]}`, { transitionTypes: ["nav-forward"] });
-                });
-            }
-        } else {
-            startTransition(() => {
-                router.push(`/become-a-host/${pathsArray[currentPathIndex + 1]}`, { transitionTypes: ["nav-forward"] });
-            });
-        }
-    }
 
     const handleBackClick = () => {
         if (currentPathIndex === 0) {
@@ -72,7 +60,7 @@ export const BottomNavigation = () => {
     }
 
     return (
-        <div className="fixed bottom-0 p-10 w-full bg-background">
+        <div className="fixed left-0 bottom-0 p-10 w-full bg-background">
             <div className="flex gap-6">
                 {steps.map((step, index) => {
                     const pathsArray = step.paths;
@@ -95,7 +83,7 @@ export const BottomNavigation = () => {
             </div>
             <div className="flex justify-between">
                 <Button variant="ghost" className="py-5 px-4" onClick={handleBackClick}>Back</Button>
-                <Button className="py-5 px-8" onClick={handleNextClick}>Next</Button>
+                <Button type="submit" className="py-5 px-8" onClick={onNext}>Next</Button>
             </div>
         </div>
     );

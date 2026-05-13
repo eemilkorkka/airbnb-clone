@@ -30,7 +30,7 @@ export const Input = ({ error, label, children, ...props }: InputProps) => {
                         {...props}
                         aria-invalid={Boolean(error)}
                         className={cn(
-                            "border border-zinc-500 rounded-lg h-14 px-3.5 text-base focus-visible:ring-0 text-base focus-visible:border-black",
+                            "border rounded-lg h-14 px-3.5 text-base focus-visible:ring-0 text-base focus-visible:border-primary",
                             error && "border-destructive bg-destructive/5 focus-visible:ring-destructive/20"
                         )}
                         onChange={handleChange}

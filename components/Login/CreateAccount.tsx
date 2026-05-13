@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toastError, toastSuccess } from "@/lib/toast";
 import { createClient } from "@/lib/supabase/browser-client";
@@ -28,7 +28,7 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
     const router = useRouter();
 
     const datePickerRef = useRef<HTMLInputElement | null>(null);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isPending, startTransition] = useTransition();
 
     const form = useForm<z.infer<typeof createAccountFormSchema>>({
         resolver: zodResolver(createAccountFormSchema),
@@ -40,42 +40,40 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
         }
     });
 
-    const onSubmit = async (data: z.infer<typeof createAccountFormSchema>) => {
-        setIsLoading(true);
+    const onSubmit = (data: z.infer<typeof createAccountFormSchema>) => {
+        startTransition(async () => {
+            const { data: { session } } = await supabase.auth.getSession();
 
-        const { data: { session } } = await supabase.auth.getSession();
-
-        const user: CreateUserDto = {
-            id: Id ?? session?.user.id,
-            email: email ?? session?.user.email,
-            firstName: data.firstName,
-            lastName: data.lastName,
-            dateOfBirth: new Date(data.dateOfBirth)
-        }
-
-        const response = await createUser(session?.access_token, user);
-        const result = await response.json();
-
-        if (response.ok) {
-            const { error } = await supabase.auth.updateUser({
-                password: data.password,
-                data: {
-                    has_onboarded: true
-                }
-            });
-
-            if (error) {
-                toastError(error.message || "An error occurred while updating your account. Please try again.");
-            } else {
-                toastSuccess("Account created successfully!");
-                router.push("/");
-                router.refresh();
+            const user: CreateUserDto = {
+                id: Id ?? session?.user.id,
+                email: email ?? session?.user.email,
+                firstName: data.firstName,
+                lastName: data.lastName,
+                dateOfBirth: new Date(data.dateOfBirth)
             }
-        } else {
-            toastError(result.message || "An error occurred while creating your account. Please try again.");
-        }
 
-        setIsLoading(false);
+            const response = await createUser(session?.access_token, user);
+            const result = await response.json();
+
+            if (response.ok) {
+                const { error } = await supabase.auth.updateUser({
+                    password: data.password,
+                    data: {
+                        has_onboarded: true
+                    }
+                });
+
+                if (error) {
+                    toastError(error.message || "An error occurred while updating your account. Please try again.");
+                } else {
+                    toastSuccess("Account created successfully!");
+                    router.push("/");
+                    router.refresh();
+                }
+            } else {
+                toastError(result.message || "An error occurred while creating your account. Please try again.");
+            }
+        });
     }
 
     return (
@@ -164,8 +162,8 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
                         )}
                     />
                 </FieldGroup>
-                <Button disabled={isLoading || !form.formState.isValid} type="submit" className="py-5.5 bg-airbnb w-full">
-                    {isLoading ? (
+                <Button disabled={isPending || !form.formState.isValid} type="submit" className="py-5.5 bg-airbnb w-full">
+                    {isPending ? (
                         <Spinner className="w-5 h-5" />
                     ) : (
                         "Create account"

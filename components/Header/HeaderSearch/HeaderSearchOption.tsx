@@ -9,43 +9,43 @@ interface HeaderSearchOptionProps {
     isMinimized?: boolean;
     className?: string;
     titleClassName?: string;
+    ref: React.Ref<HTMLDivElement>;
     onClick: () => void;
-    onHover: (ref: React.ForwardedRef<HTMLDivElement> | null) => void;
+    onHover: (ref: React.Ref<HTMLDivElement> | null) => void;
 }
 
-export const HeaderSearchOption = forwardRef<HTMLDivElement, HeaderSearchOptionProps>(
-    ({
-        title,
-        placeholder,
-        children,
-        activeTabText,
-        isMinimized,
-        className,
-        titleClassName,
-        onClick,
-        onHover,
-    }, ref) => {
-        return (
-            <div
-                ref={ref}
-                className={cn(
-                    "relative rounded-full py-2.5 hover:cursor-pointer min-w-0 flex-1 grow-1 z-20",
-                    isMinimized ? "px-4" : "px-8",
-                    !activeTabText && "hover:bg-border",
-                    className
-                )}
-                onClick={onClick}
-                onMouseOver={() => onHover(ref)}
-                onMouseLeave={() => onHover(null)}
-            >
-                <p className={cn("text-sm font-semibold text-nowrap", titleClassName)}>
-                    {title}
-                </p>
-                {!isMinimized && placeholder && (
-                    <span className="text-sm text-muted-foreground">{placeholder}</span>
-                )}
-                {children}
-            </div>
-        );
-    }
-);
+export const HeaderSearchOption = ({ 
+    title, 
+    placeholder, 
+    children, 
+    activeTabText, 
+    isMinimized, 
+    className, 
+    titleClassName, 
+    ref, 
+    onClick, 
+    onHover 
+}: HeaderSearchOptionProps) => {
+    return (
+        <div
+            ref={ref}
+            className={cn(
+                "relative rounded-full py-2.5 hover:cursor-pointer min-w-0 flex-1 grow-1 z-20",
+                isMinimized ? "px-4" : "px-8",
+                !activeTabText && "hover:bg-border",
+                className
+            )}
+            onClick={onClick}
+            onMouseOver={() => onHover(ref)}
+            onMouseLeave={() => onHover(null)}
+        >
+            <p className={cn("text-sm font-semibold text-nowrap", titleClassName)}>
+                {title}
+            </p>
+            {!isMinimized && placeholder && (
+                <span className="text-sm text-muted-foreground">{placeholder}</span>
+            )}
+            {children}
+        </div>
+    );
+}

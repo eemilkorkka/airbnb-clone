@@ -118,8 +118,8 @@ export const InterestsDialog = ({ open, initialInterests, onOpenChange }: Intere
                                                 variant="outline"
                                                 pressed={isSelected}
                                                 onPressedChange={() => handleTogglePress(interest.title as Interest)}
-                                                className={cn("rounded-full p-5 bg-transparent hover:bg-transparent hover:border-black aria-pressed:bg-transparent",
-                                                    isSelected && "border-black bg-transparent",
+                                                className={cn("rounded-full p-5 bg-transparent hover:bg-transparent hover:border-primary aria-pressed:bg-transparent",
+                                                    isSelected && "border-primary bg-transparent",
                                                 )}
                                             >
                                                 <div className="flex items-center gap-2">

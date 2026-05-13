@@ -1,10 +1,11 @@
 "use client";
 
 import { Card, CardTitle } from "@/components/ui/card";
-import { useCreateListing } from "@/context/CreateListingContext";
 import { cn } from "@/lib/utils";
 import { barn, cabin, farm, windmill } from "@lucide/lab";
 import { Building, Caravan, Castle, Coffee, Hotel, House, Icon, Sailboat, TentTree } from "lucide-react";
+import { useState } from "react";
+import { BottomNavigation } from "../BottomNavigation";
 
 const structureOptions = [
     {
@@ -58,18 +59,24 @@ const structureOptions = [
 ];
 
 export const Structure = () => {
-    const { structure, setStructure } = useCreateListing();
+    const [selectedStructure, setSelectedStructure] = useState("House");
 
     return (
-        <div className="w-full md:w-fit grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+        <form className="w-full md:w-fit grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+            <input 
+                type="hidden"
+                name="structure"
+                value={selectedStructure}
+            />
             {structureOptions.map((structureOption) => (
-                <Card key={structureOption.title} className={cn("w-full md:w-50 p-5 rounded-lg hover:cursor-pointer", structure === structureOption.title && "border-2 border-black bg-muted-foreground/5")} onClick={() => setStructure(structureOption.title)}>
+                <Card key={structureOption.title} className={cn("w-full md:w-50 p-5 rounded-lg hover:cursor-pointer", selectedStructure === structureOption.title && "border-2 border-primary bg-muted-foreground/5")} onClick={() => setSelectedStructure(structureOption.title)}>
                     <div>
                         {structureOption.icon}
                         <CardTitle className="text-lg">{structureOption.title}</CardTitle>
                     </div>
                 </Card>
             ))}
-        </div>
+            <BottomNavigation />
+        </form>
     );
 }
