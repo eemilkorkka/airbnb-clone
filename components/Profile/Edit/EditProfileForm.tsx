@@ -18,7 +18,8 @@ import { getQueryClient } from "@/lib/getQueryClient";
 import { INTERESTS_MAP } from "@/types/Interests";
 import { DEFAULT_PFP_URL } from "@/constants/general";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { patch } from "@/api/users/users";
+import { patch } from "@/api/users";
+import { useRouter } from "next/navigation";
 
 export type Item = {
     id: number;
@@ -41,6 +42,7 @@ const queryClient = getQueryClient();
 
 export const EditProfileForm = () => {
     const { data: user } = useUser();
+    const router = useRouter();
     const [activeDialogItem, setActiveDialogItem] = useState<Item | null>(null);
     const [aboutMe, setAboutMe] = useState(user?.aboutMe ?? "");
     const [inputDialogOpen, setInputDialogOpen] = useState(false);
@@ -107,6 +109,7 @@ export const EditProfileForm = () => {
         } else {
             toastSuccess("Success!");
             queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
+            router.push("/users/profile");
         }
     }
 

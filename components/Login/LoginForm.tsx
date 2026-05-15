@@ -16,7 +16,7 @@ import { OtpVerify } from "./OtpVerify";
 import { Spinner } from "../ui/spinner";
 import { CreateAccountForm } from "./CreateAccount";
 import { cn } from "@/lib/utils";
-import { getUserByEmail } from "@/api/users/users";
+import { getUserByEmail } from "@/api/users";
 
 const supabase = createClient();
 

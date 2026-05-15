@@ -1,0 +1,24 @@
+import { Button } from "@/components/ui/button";
+import { Minus, Plus } from "lucide-react";
+
+interface CounterProps {
+    value: number;
+    onIncrement: () => void;
+    onDecrement: () => void;
+    maxValue?: number;
+    minValue?: number;
+}
+
+export const Counter = ({ value, onIncrement, onDecrement, maxValue, minValue = 1 }: CounterProps) => {
+    return (
+        <div className="flex items-center gap-2">
+            <Button disabled={value <= minValue} variant="secondary" className="rounded-full size-8" onClick={onDecrement}>
+                <Minus />
+            </Button>
+            <span>{value}{maxValue && value >= maxValue && "+"}</span>
+            <Button disabled={maxValue ? value >= maxValue : false} variant="secondary" className="rounded-full size-8" onClick={onIncrement}>
+                <Plus />
+            </Button>
+        </div>  
+    );
+}

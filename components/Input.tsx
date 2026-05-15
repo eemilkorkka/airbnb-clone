@@ -12,7 +12,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 export const Input = ({ error, label, children, ...props }: InputProps) => {
 
-    const [textLength, setTextLength] = useState(props.value?.toString().length || 0);
+    const [textLength, setTextLength] = useState(props.value?.toString().length ?? 0);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (props.maxLength) {

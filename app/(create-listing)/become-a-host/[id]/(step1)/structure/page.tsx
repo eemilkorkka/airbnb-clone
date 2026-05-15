@@ -1,7 +1,24 @@
 import { ViewTransition } from "react";
 import { Structure } from "@/components/CreateListing/Step1/Structure";
+import { getUser } from "@/lib/user";
+import { redirect } from "next/navigation";
+import { Metadata } from "next";
 
-export default function StructurePage() {
+export const metadata: Metadata = {
+  title: "Choose your property type",
+}
+
+export default async function StructurePage() {
+    const user = await getUser();
+
+    if (!user) {
+        redirect("/login");
+    }
+
+    if (!user.user_metadata.has_onboarded) {
+        redirect("/onboarding");
+    }
+    
     return (
         <ViewTransition
             enter={{

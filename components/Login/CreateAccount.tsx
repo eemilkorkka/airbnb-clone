@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useTransition } from "react";
+import { useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toastError, toastSuccess } from "@/lib/toast";
 import { createClient } from "@/lib/supabase/browser-client";
@@ -10,7 +10,7 @@ import { Input } from "@/components/Input";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field"
 import { CreateUserDto } from "@/types/User";
-import { createUser } from "@/api/users/users";
+import { createUser } from "@/api/users";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"

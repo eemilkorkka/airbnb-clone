@@ -1,6 +1,26 @@
+import { BottomNavigationClient } from "@/components/CreateListing/BottomNavigationClient";
+import { getUser } from "@/lib/user";
+import { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { ViewTransition } from "react";
 
-export default function StandOut() {
+export const metadata: Metadata = {
+  title: "Step 2: Make your place stand out",
+  description: "In this step, you'll add some additional details about your place, like amenities, photos, title and description.",
+}
+
+export default async function StandOut({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
+    const user = await getUser();
+
+    if (!user) {
+        redirect("/login")
+    }
+
+    if (!user.user_metadata.has_onboarded) {
+        redirect("/onboarding");
+    }
+
     return (
         <ViewTransition
             enter={{
@@ -34,6 +54,7 @@ export default function StandOut() {
                     />
                 </div>
             </div>
+            <BottomNavigationClient url={`/become-a-host/${id}/amenities`} />
         </ViewTransition>
     );
 }

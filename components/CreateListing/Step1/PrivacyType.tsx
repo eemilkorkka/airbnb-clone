@@ -3,7 +3,13 @@
 import { DoorClosed, House } from "lucide-react";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { use, useActionState, useEffect, useState } from "react";
+import { BottomNavigation } from "../BottomNavigation";
+import { useCreateListing } from "@/context/CreateListingContext";
+import { useParams, useRouter } from "next/navigation";
+import choosePrivacyType from "@/app/actions/become-a-host/choosePrivacyType";
+import { initialState } from "@/types/Listing";
+import { toastError } from "@/lib/toast";
 
 const placeTypes = [
     {
@@ -24,11 +30,26 @@ const placeTypes = [
 ];
 
 export const PrivacyType = () => {
-    const [privacyType, setPrivacyType] = useState("An entire place");
+    const listingPromise = useCreateListing();
+    const listing = use(listingPromise);
+    const router = useRouter();
+    const params = useParams();
+
+    const [privacyType, setPrivacyType] = useState(listing.privacyType);
+    const boundAction = choosePrivacyType.bind(null, params.id as string);
+    const [state, action, pending] = useActionState(boundAction, initialState);
+
+    useEffect(() => {
+        if (state.success && state.redirectUrl) {
+            router.push(state.redirectUrl, { transitionTypes: ["nav-forward"] });
+        } else if (state.error) {
+            toastError(state.error);
+        }
+    }, [state]);
 
     return (
-        <div className="w-full md:w-fit mt-8 space-y-4">
-            <input 
+        <form action={action} className="w-full md:w-fit mt-8 space-y-4">
+            <input
                 type="hidden"
                 name="privacyType"
                 value={privacyType}
@@ -46,6 +67,7 @@ export const PrivacyType = () => {
                     </div>
                 </Card>
             ))}
-        </div>
+            <BottomNavigation />
+        </form>
     );
 }

@@ -4,7 +4,7 @@ import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/Input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { ISO_COUNTRIES } from "@/constants/regions";
-import { useEffect, useState } from "react";
+import { use, useActionState, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { BottomNavigation } from "../BottomNavigation";
 import { Separator } from "@/components/ui/separator";
@@ -12,14 +12,32 @@ import { Card } from "@/components/ui/card";
 import { MapControls, Map, MapMarker, MarkerContent, MarkerPopup } from "@/components/ui/map";
 import useDebounce from "@/hooks/useDebounce";
 import { Home } from "lucide-react";
+import { useParams, useRouter } from "next/navigation";
+import { useCreateListing } from "@/context/CreateListingContext";
+import addLocation from "@/app/actions/become-a-host/addLocation";
+import { initialState } from "@/types/Listing";
+import { toastError } from "@/lib/toast";
 
 export const Location = () => {
-    const [country, setCountry] = useState("");
-    const [address, setAddress] = useState("");
-    const [city, setCity] = useState("");
+    const listingPromise = useCreateListing();
+    const listing = use(listingPromise);
+    const router = useRouter();
+    const params = useParams();
+
+    const addLocationAction = addLocation.bind(null, params.id as string);
+    const [state, action, pending] = useActionState(addLocationAction, initialState);
+
+    const [country, setCountry] = useState(listing.location?.country ?? "");
+    const [address, setAddress] = useState(listing.location?.address ?? "");
+    const [city, setCity] = useState(listing.location?.city ?? "");
     const debouncedAddress = useDebounce(address, 500);
     const debouncedCity = useDebounce(city, 500);
-    const [longLat, setLongLat] = useState<[number, number] | null>(null);
+    
+    const [longLat, setLongLat] = useState<[number, number] | null>(
+        listing.location?.longitude && listing.location?.latitude
+            ? [listing.location.longitude, listing.location.latitude]
+            : null
+    );
 
     useEffect(() => {
         const fetchLocationData = async () => {
@@ -27,6 +45,12 @@ export const Location = () => {
 
             const data = await fetch(`https://geocode.maps.co/search?api_key=${process.env.NEXT_PUBLIC_GEOCODE_API_KEY}&street=${debouncedAddress}&city=${debouncedCity}&country=${country}`);
             const results = await data.json();
+
+            if (results.length === 0) {
+                setLongLat(null);
+                toastError("Unable to find location. Please check the address and try again.");
+                return;
+            }
 
             if (results[0]?.lon && results[0]?.lat) {
                 setLongLat([results[0].lon, results[0].lat]);
@@ -36,22 +60,30 @@ export const Location = () => {
         fetchLocationData();
     }, [debouncedAddress, debouncedCity, country]);
 
+    useEffect(() => {
+        if (state.success && state.redirectUrl) {
+            router.push(state.redirectUrl, { transitionTypes: ["nav-forward"] });
+        } else if (state.error) {
+            toastError(state.error);
+        }
+    }, [state]);
+
     return (
-        <form className="w-full max-w-xl mt-8">
+        <form action={action} className="w-full max-w-xl mt-8">
             <input
                 type="hidden"
                 name="country"
-                value={country}
+                defaultValue={country}
             />
-            <input 
+            <input
                 type="hidden"
                 name="longitude"
-                value={longLat?.[0] || ""}
+                defaultValue={longLat?.[0] || ""}
             />
             <input
                 type="hidden"
                 name="latitude"
-                value={longLat?.[1] || ""}
+                defaultValue={longLat?.[1] || ""}
             />
             <div className="group relative">
                 <NativeSelect
@@ -78,6 +110,7 @@ export const Location = () => {
                 <Field>
                     <Input
                         type="text"
+                        name="address"
                         label="Street address"
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
@@ -86,6 +119,7 @@ export const Location = () => {
                 <Field>
                     <Input
                         type="text"
+                        name="city"
                         label="City"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}

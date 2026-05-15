@@ -2,7 +2,7 @@ import { Footer } from "@/components/Footer/Footer";
 import book from "../../../public/book.png";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import createListing from "@/actions/createListing";
+import createListing from "@/app/actions/become-a-host/createListing";
 import { getUser } from "@/lib/user";
 import { redirect } from "next/navigation";
 
@@ -17,8 +17,6 @@ export default async function Hosting() {
         redirect("/onboarding");
     }
 
-    const createNewListing = createListing.bind(null, { userId: user.id });
-
     return (
         <div>
             <div className="min-h-screen pt-35">
@@ -28,8 +26,8 @@ export default async function Hosting() {
                         <h1 className="text-center text-3xl font-semibold">You don't have <br /> any reservations</h1>
                         <p className="text-center text-xl text-muted-foreground">To get booked, you'll need to complete and publish your listing.</p>
                     </div>
-                    <form action={createNewListing}> 
-                        <Button type="submit" variant="secondary" className="w-60 py-5">Create a listing</Button>
+                    <form action={createListing}> 
+                        <Button type="submit" variant="secondary" className="w-60 py-5">Complete your listing</Button>
                     </form>
                 </div>
             </div>

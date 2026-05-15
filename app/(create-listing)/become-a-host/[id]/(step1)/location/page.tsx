@@ -1,7 +1,24 @@
 import { ViewTransition } from "react";
 import { Location } from "@/components/CreateListing/Step1/Location";
+import { getUser } from "@/lib/user";
+import { redirect } from "next/navigation";
+import { Metadata } from "next";
 
-export default function LocationPage() {
+export const metadata: Metadata = {
+  title: "Enter the location",
+}
+
+export default async function LocationPage() {
+    const user = await getUser();
+
+    if (!user) {
+        redirect("/login");
+    }
+
+    if (!user.user_metadata.has_onboarded) {
+        redirect("/onboarding");
+    }
+    
     return (
         <ViewTransition
             enter={{

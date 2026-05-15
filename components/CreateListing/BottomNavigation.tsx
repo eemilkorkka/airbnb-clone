@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { usePathname, useRouter } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import { startTransition } from "react";
 
 const steps = [
@@ -13,7 +13,7 @@ const steps = [
             "/structure",
             "/privacy-type",
             "/location",
-            //"/floor-plan"
+            "/floor-plan"
         ]
     },
     {
@@ -33,6 +33,7 @@ interface BottomNavigationProps {
 export const BottomNavigation = ({ onNext }: BottomNavigationProps) => {
     const router = useRouter();
     const pathname = usePathname();
+    const params = useParams();
     const currentPath = `/${pathname.split("/").slice(-1)[0]}`;
 
     const currentStepIndex = steps.findIndex(step => 
@@ -49,12 +50,12 @@ export const BottomNavigation = ({ onNext }: BottomNavigationProps) => {
 
             if (nextStep) {
                 startTransition(() => {
-                    router.push(`/become-a-host/${nextStep.paths[nextStep.paths.length - 1]}`, { transitionTypes: ["nav-back"] });
+                    router.push(`/become-a-host/${params.id}/${nextStep.paths[nextStep.paths.length - 1]}`, { transitionTypes: ["nav-back"] });
                 });
             }
         } else {
             startTransition(() => {
-                router.push(`/become-a-host/${pathsArray[currentPathIndex - 1]}`, { transitionTypes: ["nav-back"] });
+                router.push(`/become-a-host/${params.id}/${pathsArray[currentPathIndex - 1]}`, { transitionTypes: ["nav-back"] });
             });
         }
     }
@@ -83,7 +84,7 @@ export const BottomNavigation = ({ onNext }: BottomNavigationProps) => {
             </div>
             <div className="flex justify-between">
                 <Button variant="ghost" className="py-5 px-4" onClick={handleBackClick}>Back</Button>
-                <Button type="submit" className="py-5 px-8" onClick={onNext}>Next</Button>
+                <Button type={onNext ? "button" : "submit"} className="py-5 px-8" onClick={onNext}>Next</Button>
             </div>
         </div>
     );

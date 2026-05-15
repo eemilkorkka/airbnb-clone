@@ -1,6 +1,26 @@
 import { ViewTransition } from "react";
+import { getUser } from "@/lib/user";
+import { BottomNavigationClient } from "@/components/CreateListing/BottomNavigationClient";
+import { redirect } from "next/navigation";
+import { Metadata } from "next";
 
-export default function AboutYourPlace() {
+export const metadata: Metadata = {
+  title: "Tell us about your place",
+  description: "In this step, you'll provide some basic information about your place.",
+}
+
+export default async function AboutYourPlacePage({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
+    const user = await getUser();
+
+    if (!user) {
+        redirect("/login")
+    }
+
+    if (!user.user_metadata.has_onboarded) {
+        redirect("/onboarding");
+    }
+    
     return (
         <ViewTransition
             enter={{
@@ -34,6 +54,7 @@ export default function AboutYourPlace() {
                     />
                 </div>
             </div>
+            <BottomNavigationClient url={`/become-a-host/${id}/structure`} />
         </ViewTransition>
     );
 }

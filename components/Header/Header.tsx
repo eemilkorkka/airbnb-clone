@@ -1,4 +1,3 @@
-import { HeaderSearch } from "./HeaderSearch/HeaderSearch";
 import { OwnAvatar } from "@/components/User/OwnAvatar";
 import { Logo } from "./Logo";
 import { HamburgerPopover } from "./HamburgerPopover";

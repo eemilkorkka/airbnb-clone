@@ -16,9 +16,9 @@ import React, { useRef, useState } from "react";
 import { InterestsSearch } from "./InterestsSearch";
 import { Interest } from "@/types/Interests";
 import { createClient } from "@/lib/supabase/browser-client";
-import { patch } from "@/api/users/users";
 import { toastError, toastSuccess } from "@/lib/toast";
 import { getQueryClient } from "@/lib/getQueryClient";
+import { patch } from "@/api/users";
 
 interface InterestsDialogProps {
     open: boolean;

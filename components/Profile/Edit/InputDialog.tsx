@@ -10,13 +10,12 @@ import {
 import { Item } from "./EditProfileForm";
 import { Input } from "@/components/Input";
 import { Button } from "@/components/ui/button";
-import { API_URL } from "@/constants/general";
 import { createClient } from "@/lib/supabase/browser-client";
 import { toastError } from "@/lib/toast";
 import { getQueryClient } from "@/lib/getQueryClient";
 import { useState } from "react";
 import { OptionalUserInfo } from "@/types/User";
-import { patch } from "@/api/users/users";
+import { patch } from "@/api/users";
 
 interface InputDialogProps {
     open: boolean;
