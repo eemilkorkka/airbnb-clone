@@ -1,0 +1,44 @@
+"use server";
+
+import { createClient } from "@/lib/supabase/server-client";
+import { getUser } from "@/lib/user";
+import { cookies } from "next/headers";
+
+export default async function uploadPhotos(
+    listingId: string,
+    initialState: any,
+    data: FormData
+): Promise<any> {
+    const user = await getUser();
+
+    if (!user) {
+        return { success: false, error: "Unauthorized." };
+    }
+
+    const cookieStore = await cookies();
+    const supabase = createClient(cookieStore);
+    const photos = data.getAll("photos-upload") as File[];
+
+    try {
+        const uploadedPhotoUrls = await Promise.all(
+            photos.map(async (photo) => {
+                const { data, error } = await supabase.storage
+                    .from("Airbnb")
+                    .upload(`${user.id}/${listingId}/${Date.now()}-${photo.name}.${photo.type.split('/')[1]}`, photo, {
+                        cacheControl: "3600",
+                    });
+
+                if (error) {
+                    throw new Error(error.message);
+                }
+
+                return `${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_URL}/${data.path}`;
+            })
+        );
+
+        return { success: true, photoUrls: uploadedPhotoUrls };
+
+    } catch (error) {
+        return { success: false, error: error ?? "An error occurred while uploading photos." };
+    }
+}

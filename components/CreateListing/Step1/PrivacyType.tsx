@@ -4,10 +4,9 @@ import { DoorClosed, House } from "lucide-react";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { use, useActionState, useEffect, useState } from "react";
-import { BottomNavigation } from "../BottomNavigation";
 import { useCreateListing } from "@/context/CreateListingContext";
 import { useParams, useRouter } from "next/navigation";
-import choosePrivacyType from "@/app/actions/become-a-host/choosePrivacyType";
+import choosePrivacyType from "@/app/actions/become-a-host/step1/choosePrivacyType";
 import { initialState } from "@/types/Listing";
 import { toastError } from "@/lib/toast";
 
@@ -30,7 +29,7 @@ const placeTypes = [
 ];
 
 export const PrivacyType = () => {
-    const listingPromise = useCreateListing();
+    const { listingPromise } = useCreateListing();
     const listing = use(listingPromise);
     const router = useRouter();
     const params = useParams();
@@ -48,11 +47,11 @@ export const PrivacyType = () => {
     }, [state]);
 
     return (
-        <form action={action} className="w-full md:w-fit mt-8 space-y-4">
+        <form id="create-listing-form" action={action} className="w-full md:w-fit mt-8 space-y-4">
             <input
                 type="hidden"
                 name="privacyType"
-                value={privacyType}
+                defaultValue={privacyType}
             />
             {placeTypes.map((place) => (
                 <Card key={place.title} className={cn("w-full p-5 rounded-lg hover:cursor-pointer", privacyType === place.title && "border-2 border-primary bg-muted-foreground/5")} onClick={() => setPrivacyType(place.title)}>
@@ -67,7 +66,6 @@ export const PrivacyType = () => {
                     </div>
                 </Card>
             ))}
-            <BottomNavigation />
         </form>
     );
 }

@@ -4,13 +4,11 @@ import { Card, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { barn, cabin, farm, windmill } from "@lucide/lab";
 import { Building, Caravan, Castle, Coffee, Hotel, House, Icon, Sailboat, TentTree } from "lucide-react";
-import { use, useActionState, useContext, useEffect, useState } from "react";
-import { BottomNavigation } from "../BottomNavigation";
-import chooseStructure from "@/app/actions/become-a-host/chooseStructure";
+import { use, useActionState, useEffect, useState } from "react";
+import chooseStructure from "@/app/actions/become-a-host/step1/chooseStructure";
 import { useParams, useRouter } from "next/navigation";
 import { toastError } from "@/lib/toast";
 import { useCreateListing } from "@/context/CreateListingContext";
-import { initialState } from "@/types/Listing";
 
 const structureOptions = [
     {
@@ -66,27 +64,27 @@ const structureOptions = [
 export const Structure = () => {
     const params = useParams();
     const router = useRouter();
-    const listingPromise = useCreateListing();
+    const { listingPromise } = useCreateListing();
     const listing = use(listingPromise);
 
     const [selectedStructure, setSelectedStructure] = useState(listing.structure);
     const boundAction = chooseStructure.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(boundAction, initialState);
+    const [state, action, pending] = useActionState(boundAction, undefined);
     
     useEffect(() => {
-        if (state.success && state.redirectUrl) {
+        if (state?.success && state?.redirectUrl) {
             router.push(state.redirectUrl, { transitionTypes: ["nav-forward"] });
-        } else if (state.error) {
+        } else if (state?.error) {
             toastError(state.error);
         }
     }, [state]);
 
     return (
-        <form action={action} className="w-full md:w-fit grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+        <form id="create-listing-form" action={action} className="w-full md:w-fit grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
             <input
                 type="hidden"
                 name="structure"
-                value={selectedStructure}
+                defaultValue={selectedStructure}
             />
             {structureOptions.map((structureOption) => (
                 <Card key={structureOption.title} className={cn("w-full md:w-50 p-5 rounded-lg hover:cursor-pointer", selectedStructure === structureOption.title && "border-2 border-primary bg-muted-foreground/5")} onClick={() => setSelectedStructure(structureOption.title)}>
@@ -96,7 +94,6 @@ export const Structure = () => {
                     </div>
                 </Card>
             ))}
-            <BottomNavigation />
         </form>
     );
 }

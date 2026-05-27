@@ -1,0 +1,86 @@
+import {
+    Dialog,
+    DialogContent,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger
+} from "@/components/ui/dialog";
+
+import { Button } from "@/components/ui/button";
+import { Plus, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { MediaUpload } from "@/components/MediaUpload";
+import { Spinner } from "@/components/ui/spinner";
+import { toastError } from "@/lib/toast";
+import { uploadPhotosInitialState } from "@/types/Listing";
+import { useCreateListing } from "@/context/CreateListingContext";
+
+interface AddPhotosProps {
+    uploadState?: typeof uploadPhotosInitialState;
+    uploadPending?: boolean;
+    uploadAction: (formData: FormData) => void;
+}
+
+export const AddPhotos = ({ uploadState, uploadPending, uploadAction }: AddPhotosProps) => {
+    const [open, setOpen] = useState(false);
+    const { selectedPhotos, setSelectedPhotos } = useCreateListing();
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    const handlePhotoAdd = (files: File[]) => {
+        setSelectedPhotos((prev) => [...prev, ...files]);
+    }
+
+    const handlePhotoRemove = (file: File) => {
+        setSelectedPhotos((prev) => prev.filter(f => f !== file));
+    }
+
+    useEffect(() => {
+        if (uploadState?.success) {
+            setOpen(false);
+        } else if (uploadState?.error) {
+            toastError(uploadState.error ?? "An error occurred while uploading photos. Please try again later.");
+        }
+    }, [uploadState]);
+
+    return (
+        <div>
+            <Dialog open={open} onOpenChange={setOpen}>
+                <DialogTrigger render={
+                    <Button variant="secondary" className="p-5 bg-muted-foreground/5">Add photos</Button>
+                }>
+                </DialogTrigger>
+                <DialogContent showCloseButton={false} className="sm:max-w-lg rounded-3xl ring-0 max-h-[90vh] overflow-y-auto">
+                    <form action={uploadAction}>
+                        <DialogHeader className="flex flex-row justify-between items-center">
+                            <Plus className="size-5 hover:cursor-pointer" onClick={() => inputRef.current?.click()} />
+                            <div className="space-y-1">
+                                <DialogTitle>Upload photos</DialogTitle>
+                                <p className="text-muted-foreground text-xs text-center">
+                                    {selectedPhotos.length > 0 ? `${selectedPhotos.length} photo(s) selected` : "No items selected"}
+                                </p>
+                            </div>
+                            <X className="size-5 hover:cursor-pointer" onClick={() => setOpen(false)} />
+                        </DialogHeader>
+                        <MediaUpload
+                            inputRef={inputRef}
+                            selectedFiles={selectedPhotos}
+                            onFileAdd={handlePhotoAdd}
+                            onFileRemove={handlePhotoRemove}
+                        />
+                        <DialogFooter className="flex items-center !justify-between bg-transparent border-none">
+                            <Button variant="secondary" className="p-5">Done</Button>
+                            <Button type="submit" disabled={selectedPhotos.length === 0 || uploadPending} className="p-5">
+                                {uploadPending ? (
+                                    <Spinner />
+                                ) : (
+                                    "Upload"
+                                )}
+                            </Button>
+                        </DialogFooter>
+                    </form>
+                </DialogContent>
+            </Dialog>
+        </div>
+    );
+}

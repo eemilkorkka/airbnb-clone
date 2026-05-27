@@ -5,12 +5,13 @@ import Link from "next/link";
 import { getListingById } from "@/api/listings";
 import CreateListingProvider from "@/context/CreateListingContext";
 import { Metadata } from "next";
+import { BottomNavigation } from "@/components/CreateListing/BottomNavigation";
 
 export const metadata: Metadata = {
-  title: {
-    template: "%s - Airbnb Clone",
-    default: "Airbnb Clone",
-  },
+    title: {
+        template: "%s - Airbnb Clone",
+        default: "Airbnb Clone",
+    },
 }
 
 export default async function CreateListingLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
@@ -36,6 +37,7 @@ export default async function CreateListingLayout({ children, params }: { childr
                 <div className="px-8 md:px-20 flex flex-col items-center pb-40">
                     {children}
                 </div>
+                <BottomNavigation />
             </CreateListingProvider>
         </div>
     );

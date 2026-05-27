@@ -31,6 +31,8 @@ export default async function createListing() {
             return redirect(`${BASE_URL}/floor-plan`);
         } else if (listing.structure && listing.privacyType && listing.location && listing.beds && listing.bathrooms && listing.guests) {
             return redirect(`${BASE_URL}/amenities`);
+        } else if (listing.structure && listing.privacyType && listing.location && listing.beds && listing.bathrooms && listing.guests && listing.amenities.length > 0) {
+            return redirect(`${BASE_URL}/photos`);
         }
     }
 }

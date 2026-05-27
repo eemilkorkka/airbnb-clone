@@ -4,6 +4,12 @@ export const initialState = {
     redirectUrl: ""
 }
 
+export const uploadPhotosInitialState = {
+    success: false,
+    error: "",
+    photoUrls: [] as string[],
+}
+
 export type Listing = {
     id: string;
     userId: string;
@@ -13,6 +19,7 @@ export type Listing = {
     beds: number;
     bathrooms: number;
     guests: number;
+    amenities: string[];
 }
 
 type Location = {

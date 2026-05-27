@@ -6,7 +6,6 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { ISO_COUNTRIES } from "@/constants/regions";
 import { use, useActionState, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { BottomNavigation } from "../BottomNavigation";
 import { Separator } from "@/components/ui/separator";
 import { Card } from "@/components/ui/card";
 import { MapControls, Map, MapMarker, MarkerContent, MarkerPopup } from "@/components/ui/map";
@@ -14,12 +13,12 @@ import useDebounce from "@/hooks/useDebounce";
 import { Home } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useCreateListing } from "@/context/CreateListingContext";
-import addLocation from "@/app/actions/become-a-host/addLocation";
+import addLocation from "@/app/actions/become-a-host/step1/addLocation";
 import { initialState } from "@/types/Listing";
 import { toastError } from "@/lib/toast";
 
 export const Location = () => {
-    const listingPromise = useCreateListing();
+    const { listingPromise } = useCreateListing();
     const listing = use(listingPromise);
     const router = useRouter();
     const params = useParams();
@@ -69,22 +68,7 @@ export const Location = () => {
     }, [state]);
 
     return (
-        <form action={action} className="w-full max-w-xl mt-8">
-            <input
-                type="hidden"
-                name="country"
-                defaultValue={country}
-            />
-            <input
-                type="hidden"
-                name="longitude"
-                defaultValue={longLat?.[0] || ""}
-            />
-            <input
-                type="hidden"
-                name="latitude"
-                defaultValue={longLat?.[1] || ""}
-            />
+        <form id="create-listing-form" action={action} className="w-full max-w-xl mt-8">
             <div className="group relative">
                 <NativeSelect
                     size="lg"
@@ -149,7 +133,21 @@ export const Location = () => {
                     )}
                 </Map>
             </Card>
-            <BottomNavigation />
+            <input
+                type="hidden"
+                name="country"
+                defaultValue={country}
+            />
+            <input
+                type="hidden"
+                name="longitude"
+                defaultValue={longLat?.[0] || ""}
+            />
+            <input
+                type="hidden"
+                name="latitude"
+                defaultValue={longLat?.[1] || ""}
+            />
         </form>
     );
 }

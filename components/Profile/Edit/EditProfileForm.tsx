@@ -84,7 +84,6 @@ export const EditProfileForm = () => {
             });
 
             if (error) {
-                console.log(error);
                 toastError("Failed to upload profile picture.");
                 return;
             }

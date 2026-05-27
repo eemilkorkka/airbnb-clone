@@ -1,3 +1,4 @@
+import { Amenities } from "@/components/CreateListing/Step2/Amenities";
 import { Metadata } from "next";
 import { ViewTransition } from "react";
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
     title: "Choose your amenities",
 }
 
-export default function Amenities() {
+export default function AmenitiesPage() {
     return (
         <ViewTransition
             enter={{
@@ -20,9 +21,9 @@ export default function Amenities() {
             }}
             default="none"
         >
-            <div className="space-y-2">
+            <div className="max-w-xl w-full">
                 <h1 className="text-3xl font-semibold">Tell guests what your place has to offer</h1>
-                <p className="text-lg text-muted-foreground">You can add more amenities after you publish your listing.</p>
+                <Amenities />
             </div>
         </ViewTransition>
     );

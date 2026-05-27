@@ -13,7 +13,10 @@ const nextConfig: NextConfig = {
     ]
   },
   experimental: {
-    viewTransition: true
+    viewTransition: true,
+    serverActions: {
+      bodySizeLimit: "5mb"
+    }
   },
 };
 

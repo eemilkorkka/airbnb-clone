@@ -2,10 +2,10 @@
 
 import { Counter } from "@/components/Counter";
 import { useActionState, useEffect, useState } from "react";
-import { BottomNavigation } from "../BottomNavigation";
-import addFloorPlan from "@/app/actions/become-a-host/addFloorPlan";
+import addFloorPlan from "@/app/actions/become-a-host/step1/addFloorPlan";
 import { useParams, useRouter } from "next/navigation";
 import { toastError } from "@/lib/toast";
+import { initialState } from "@/types/Listing";
 
 export const FloorPlan = () => {
     const params = useParams();
@@ -16,7 +16,7 @@ export const FloorPlan = () => {
     const [bathrooms, setBathrooms] = useState(1);
 
     const addFloorPlanAction = addFloorPlan.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(addFloorPlanAction, { guests, beds, bathrooms });
+    const [state, action, pending] = useActionState(addFloorPlanAction, initialState);
 
     useEffect(() => {
         if (state.success && state.redirectUrl) {
@@ -27,7 +27,7 @@ export const FloorPlan = () => {
     }, [state]);
 
     return (
-        <form action={action} className="w-full mt-8">
+        <form id="create-listing-form" action={action} className="w-full mt-8">
             <input type="hidden" name="guests" defaultValue={guests} />
             <input type="hidden" name="beds" defaultValue={beds} />
             <input type="hidden" name="bathrooms" defaultValue={bathrooms} />
@@ -56,7 +56,6 @@ export const FloorPlan = () => {
                     onDecrement={() => setBathrooms(bathrooms - 1)}
                 />
             </div>
-            <BottomNavigation />
         </form>
     );
 }

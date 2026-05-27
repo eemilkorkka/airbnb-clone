@@ -4,12 +4,12 @@ import { API_URL } from "@/constants/general";
 import { getSession } from "@/lib/session";
 import { revalidateTag, revalidatePath } from "next/cache";
 
-export default async function choosePrivacyType(
+export default async function addAmenities(
     listingId: string,
     initialState: any,
     data: FormData
 ): Promise<any> {
-    const privacyType = data.get("privacyType") as string;
+    const amenities = data.get("amenities") as string;
 
     const session = await getSession();
 
@@ -29,17 +29,19 @@ export default async function choosePrivacyType(
         },
         body: JSON.stringify([{
             "op": "replace",
-            "path": "/privacyType",
-            "value": privacyType
+            "path": "/amenities",
+            "value": amenities.split(",")
         }])
     });
 
+    const result = await response.json();
+
     if (!response.ok) {
-        return { success: false, error: "An error occurred." };
+        return { success: false, error: result.title || "An error occurred." };
     }
 
     revalidateTag(`listing-${listingId}`, "max");
-    revalidatePath(`/become-a-host/${listingId}/privacy-type`);
+    revalidatePath(`/become-a-host/${listingId}/amenities`);
 
-    return { success: true, redirectUrl: `/become-a-host/${listingId}/location` };
+    return { success: true, redirectUrl: `/become-a-host/${listingId}/photos` };
 }

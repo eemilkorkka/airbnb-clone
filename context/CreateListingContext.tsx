@@ -1,9 +1,15 @@
 'use client'
 
 import { Listing } from '@/types/Listing'
-import { createContext, useContext } from 'react'
+import React, { createContext, useContext } from 'react'
 
-export const CreateListingContext = createContext<Promise<Listing> | null>(null)
+type CreateListingContextType = {
+    listingPromise: Promise<Listing>;
+    selectedPhotos: File[];
+    setSelectedPhotos: React.Dispatch<React.SetStateAction<File[]>>;
+}
+
+export const CreateListingContext = createContext<CreateListingContextType | null>(null)
 
 export function useCreateListing() {
     const context = useContext(CreateListingContext);
@@ -20,5 +26,11 @@ export default function CreateListingProvider({
     children: React.ReactNode
     listingPromise: Promise<Listing>
 }) {
-    return <CreateListingContext value={listingPromise}>{children}</CreateListingContext>
+    const [selectedPhotos, setSelectedPhotos] = React.useState<File[]>([]);
+
+    return (
+        <CreateListingContext value={{ listingPromise, selectedPhotos, setSelectedPhotos }}>
+            {children}
+        </CreateListingContext>
+    );
 }

@@ -41,8 +41,10 @@ export default async function addLocation(
         })
     });
 
+    const result = await response.json();
+
     if (!response.ok) {
-        return { success: false, error: "An error occurred." };
+        return { success: false, error: result.title || "An error occurred." };
     }
 
     revalidateTag(`listing-${listingId}`, "max");
