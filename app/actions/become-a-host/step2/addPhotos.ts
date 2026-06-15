@@ -31,7 +31,7 @@ export default async function addPhotos(
     }
 
     try {
-        await Promise.all(photosArray.map(async (photoUrl) => {
+        await Promise.all(photosArray.map(async (photoUrl, index) => {
             const response = await fetch(`${API_URL}/photos`, {
                 method: "POST",
                 headers: {
@@ -40,7 +40,8 @@ export default async function addPhotos(
                 },
                 body: JSON.stringify({
                     listingId,
-                    url: photoUrl
+                    url: photoUrl,
+                    isCover: index === 0
                 })
             });
 
@@ -57,5 +58,5 @@ export default async function addPhotos(
     revalidateTag(`listing-${listingId}`, "max");
     revalidatePath(`/become-a-host/${listingId}/photos`);
 
-    return { success: true, redirectUrl: `/become-a-host/${listingId}/photos` };
+    return { success: true, redirectUrl: `/become-a-host/${listingId}/title` };
 }

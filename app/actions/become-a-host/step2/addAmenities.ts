@@ -1,6 +1,6 @@
 "use server";
 
-import { API_URL } from "@/constants/general";
+import { editListing } from "@/api/listings";
 import { getSession } from "@/lib/session";
 import { revalidateTag, revalidatePath } from "next/cache";
 
@@ -21,18 +21,11 @@ export default async function addAmenities(
         return { success: false, error: "Listing ID is required" };
     }
 
-    const response = await fetch(`${API_URL}/listings/${listingId}/edit`, {
-        method: "PATCH",
-        headers: {
-            "Content-Type": "application/json-patch+json",
-            "Authorization": `Bearer ${session.access_token}`
-        },
-        body: JSON.stringify([{
-            "op": "replace",
-            "path": "/amenities",
-            "value": amenities.split(",")
-        }])
-    });
+    const response = await editListing(listingId, [{
+        "op": "replace",
+        "path": "/amenities",
+        "value": amenities.split(",")
+    }], session.access_token);
 
     const result = await response.json();
 

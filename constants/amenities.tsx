@@ -1,4 +1,17 @@
-import { AlarmSmoke, BriefcaseMedical, CarFront, FireExtinguisher, Icon, Microwave, ParkingMeter, Snowflake, Tv, WashingMachine, WavesLadder, Wifi } from "lucide-react";
+import { 
+    AlarmSmoke, 
+    BriefcaseMedical, 
+    CarFront, 
+    FireExtinguisher, 
+    Icon, 
+    Microwave, 
+    ParkingMeter, 
+    Snowflake, 
+    Tv, 
+    WashingMachine, 
+    Wifi 
+} from "lucide-react";
+
 import { deskLamp } from '@lucide/lab';
 
 export const GUEST_FAVORITES = [

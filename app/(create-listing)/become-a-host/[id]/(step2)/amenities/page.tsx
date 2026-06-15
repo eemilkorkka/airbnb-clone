@@ -1,12 +1,25 @@
 import { Amenities } from "@/components/CreateListing/Step2/Amenities";
+import { getUser } from "@/lib/user";
 import { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { ViewTransition } from "react";
 
 export const metadata: Metadata = {
     title: "Choose your amenities",
 }
 
-export default function AmenitiesPage() {
+export default async function AmenitiesPage() {
+
+    const user = await getUser();
+
+    if (!user) {
+        redirect("/login");
+    }
+
+    if (!user.user_metadata.has_onboarded) {
+        redirect("/onboarding");
+    }
+
     return (
         <ViewTransition
             enter={{

@@ -1,30 +1,25 @@
 "use client";
 
 import { Counter } from "@/components/Counter";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import addFloorPlan from "@/app/actions/become-a-host/step1/addFloorPlan";
 import { useParams, useRouter } from "next/navigation";
-import { toastError } from "@/lib/toast";
 import { initialState } from "@/types/Listing";
+import { useCreateListing } from "@/context/CreateListingContext";
+import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 
 export const FloorPlan = () => {
+    const { listing } = useCreateListing();
     const params = useParams();
     const router = useRouter();
-
-    const [guests, setGuests] = useState(1);
-    const [beds, setBeds] = useState(1);
-    const [bathrooms, setBathrooms] = useState(1);
+    
+    const [guests, setGuests] = useState(listing.guests ?? 1);
+    const [beds, setBeds] = useState(listing.beds ?? 1);
+    const [bathrooms, setBathrooms] = useState(listing.bathrooms ?? 1);
 
     const addFloorPlanAction = addFloorPlan.bind(null, params.id as string);
     const [state, action, pending] = useActionState(addFloorPlanAction, initialState);
-
-    useEffect(() => {
-        if (state.success && state.redirectUrl) {
-            router.push(state.redirectUrl, { transitionTypes: ["nav-forward"] });
-        } else if (state.error) {
-            toastError(state.error);
-        }
-    }, [state]);
+    useFormStateRedirect(state);
 
     return (
         <form id="create-listing-form" action={action} className="w-full mt-8">

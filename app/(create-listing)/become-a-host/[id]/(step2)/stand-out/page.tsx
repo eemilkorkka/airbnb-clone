@@ -1,4 +1,4 @@
-import { BottomNavigationClient } from "@/components/CreateListing/BottomNavigationClient";
+import { BottomNavigation } from "@/components/CreateListing/BottomNavigation";
 import { getUser } from "@/lib/user";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -9,8 +9,7 @@ export const metadata: Metadata = {
   description: "In this step, you'll add some additional details about your place, like amenities, photos, title and description.",
 }
 
-export default async function StandOut({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
+export default async function StandOut() {
     const user = await getUser();
 
     if (!user) {
@@ -54,7 +53,7 @@ export default async function StandOut({ params }: { params: Promise<{ id: strin
                     />
                 </div>
             </div>
-            <BottomNavigationClient url={`/become-a-host/${id}/amenities`} />
+            <BottomNavigation />
         </ViewTransition>
     );
 }

@@ -23,7 +23,8 @@ const steps = [
             "/stand-out",
             "/amenities",
             "/photos",
-            "/title"
+            "/title",
+            "/description"
         ]
     }
 ];
@@ -86,8 +87,8 @@ export const BottomNavigation = () => {
                     if (index < activeStepIndex) {
                         value = 100;
                     } else if (index === activeStepIndex) {
-                        // First paths will not be counted towards the progress, so we decrement by 1.
-                        const currentPathIndex = pathsArray.indexOf(currentPath) - 1;
+                        // First paths will not be counted towards the progress, so we slice.
+                        const currentPathIndex = pathsArray.slice(1).indexOf(currentPath);
 
                         value = ((currentPathIndex + 1) / pathsArray.length) * 100;
                     }

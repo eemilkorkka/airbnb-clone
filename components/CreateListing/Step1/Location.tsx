@@ -4,34 +4,34 @@ import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/Input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { ISO_COUNTRIES } from "@/constants/regions";
-import { use, useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 import { Card } from "@/components/ui/card";
 import { MapControls, Map, MapMarker, MarkerContent, MarkerPopup } from "@/components/ui/map";
 import useDebounce from "@/hooks/useDebounce";
 import { Home } from "lucide-react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useCreateListing } from "@/context/CreateListingContext";
 import addLocation from "@/app/actions/become-a-host/step1/addLocation";
 import { initialState } from "@/types/Listing";
 import { toastError } from "@/lib/toast";
+import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 
 export const Location = () => {
-    const { listingPromise } = useCreateListing();
-    const listing = use(listingPromise);
-    const router = useRouter();
+    const { listing } = useCreateListing();
     const params = useParams();
 
     const addLocationAction = addLocation.bind(null, params.id as string);
     const [state, action, pending] = useActionState(addLocationAction, initialState);
-
+    useFormStateRedirect(state);
+    
     const [country, setCountry] = useState(listing.location?.country ?? "");
     const [address, setAddress] = useState(listing.location?.address ?? "");
     const [city, setCity] = useState(listing.location?.city ?? "");
     const debouncedAddress = useDebounce(address, 500);
     const debouncedCity = useDebounce(city, 500);
-    
+
     const [longLat, setLongLat] = useState<[number, number] | null>(
         listing.location?.longitude && listing.location?.latitude
             ? [listing.location.longitude, listing.location.latitude]
@@ -58,14 +58,6 @@ export const Location = () => {
 
         fetchLocationData();
     }, [debouncedAddress, debouncedCity, country]);
-
-    useEffect(() => {
-        if (state.success && state.redirectUrl) {
-            router.push(state.redirectUrl, { transitionTypes: ["nav-forward"] });
-        } else if (state.error) {
-            toastError(state.error);
-        }
-    }, [state]);
 
     return (
         <form id="create-listing-form" action={action} className="w-full max-w-xl mt-8">

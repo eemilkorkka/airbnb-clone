@@ -1,4 +1,5 @@
 import { API_URL } from "@/constants/general";
+import { PatchDocument } from "@/types/PatchDocument";
 import { CreateUserDto } from "@/types/User";
 
 type endpoint = "/optional-user-info";
@@ -32,7 +33,7 @@ export async function getUserByEmail(email: string): Promise<Response> {
 export async function patch(
     access_token: string,
     userId: string,
-    patchDocument: { op: string; path: string; value: unknown }[],
+    patchDocument: PatchDocument[],
     endpoint?: endpoint,
 ): Promise<Response> {
     const response = await fetch(`${API_URL}/users/${userId}${endpoint ?? ""}`, {

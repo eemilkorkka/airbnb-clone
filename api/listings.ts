@@ -1,10 +1,24 @@
 import { API_URL } from "@/constants/general";
 import { Listing } from "@/types/Listing";
+import { PatchDocument } from "@/types/PatchDocument";
 
 export async function getListingById(listingId: string): Promise<Listing> {
     const response = await fetch(`${API_URL}/listings/${listingId}`, {
-        next: { tags: [`listing-${listingId}`] } 
+        next: { tags: [`listing-${listingId}`] }
     });
 
     return response.json();
+}
+
+export function editListing(listingId: string, patchDocument: PatchDocument[], bearerToken: string): Promise<Response> {
+    const response = fetch(`${API_URL}/listings/${listingId}/edit`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json-patch+json",
+            "Authorization": `Bearer ${bearerToken}`
+        },
+        body: JSON.stringify(patchDocument)
+    });
+
+    return response;
 }

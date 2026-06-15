@@ -4,29 +4,20 @@ import addAmenities from "@/app/actions/become-a-host/step2/addAmenities";
 import { Card, CardTitle } from "@/components/ui/card";
 import { GUEST_FAVORITES, SAFETY_ITEMS } from "@/constants/amenities";
 import { useCreateListing } from "@/context/CreateListingContext";
-import { toastError } from "@/lib/toast";
+import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 import { cn } from "@/lib/utils";
 import { initialState } from "@/types/Listing";
-import { useParams, useRouter } from "next/navigation";
-import { use, useActionState, useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import { useActionState, useState } from "react";
 
 export const Amenities = () => {
     const params = useParams();
-    const router = useRouter();
-    const { listingPromise } = useCreateListing();
-    const listing = use(listingPromise);
+    const { listing } = useCreateListing();
 
     const [selectedAmenities, setSelectedAmenities] = useState<string[]>(listing.amenities ?? []);
     const addAmenitiesAction = addAmenities.bind(null, params.id as string);
     const [state, action, pending] = useActionState(addAmenitiesAction, initialState);
-
-    useEffect(() => {
-        if (state.success && state.redirectUrl) {
-            router.push(state.redirectUrl, { transitionTypes: ["nav-forward"] });
-        } else if (state.error) {
-            toastError(state.error);
-        }
-    }, [state]);
+    useFormStateRedirect(state);
 
     const handleSelectAmenity = (amenity: string) => {
         setSelectedAmenities((prev) => {

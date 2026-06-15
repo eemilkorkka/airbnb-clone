@@ -20,6 +20,9 @@ export type Listing = {
     bathrooms: number;
     guests: number;
     amenities: string[];
+    photos: Photo[];
+    title: string;
+    description: string;
 }
 
 type Location = {
@@ -30,4 +33,10 @@ type Location = {
     address: string;
     latitude: number;
     longitude: number;
+}
+
+type Photo = {
+    id: string;
+    listingId: string;
+    url: string;
 }

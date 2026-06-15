@@ -1,0 +1,40 @@
+"use server";
+
+import { editListing } from "@/api/listings";
+import { getSession } from "@/lib/session";
+import { revalidatePath, revalidateTag } from "next/cache";
+
+export default async function addDescription(
+    listingId: string,
+    initialState: any,
+    data: FormData
+): Promise<any> {
+    const description = data.get("description") as string;
+
+    const session = await getSession();
+
+    if (!session) {
+        return { success: false, error: "Unauthorized." };
+    }
+
+    if (!listingId) {
+        return { success: false, error: "Listing ID is required" };
+    }
+
+    const response = await editListing(listingId, [{
+        "op": "replace",
+        "path": "/description",
+        "value": description
+    }], session.access_token);
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        return { success: false, error: result.title || "An error occurred." };
+    }
+
+    revalidateTag(`listing-${listingId}`, "max");
+    revalidatePath(`/become-a-host/${listingId}/description`);
+
+    return { success: true, redirectUrl: `/become-a-host/${listingId}/finish-setup` };
+}

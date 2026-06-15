@@ -1,16 +1,15 @@
 import { ViewTransition } from "react";
 import { getUser } from "@/lib/user";
-import { BottomNavigationClient } from "@/components/CreateListing/BottomNavigationClient";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
+import { BottomNavigation } from "@/components/CreateListing/BottomNavigation";
 
 export const metadata: Metadata = {
   title: "Tell us about your place",
   description: "In this step, you'll provide some basic information about your place.",
 }
 
-export default async function AboutYourPlacePage({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
+export default async function AboutYourPlacePage() {
     const user = await getUser();
 
     if (!user) {
@@ -54,7 +53,7 @@ export default async function AboutYourPlacePage({ params }: { params: Promise<{
                     />
                 </div>
             </div>
-            <BottomNavigationClient url={`/become-a-host/${id}/structure`} />
+            <BottomNavigation />
         </ViewTransition>
     );
 }

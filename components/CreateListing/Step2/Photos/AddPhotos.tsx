@@ -19,10 +19,11 @@ import { useCreateListing } from "@/context/CreateListingContext";
 interface AddPhotosProps {
     uploadState?: typeof uploadPhotosInitialState;
     uploadPending?: boolean;
+    children?: React.ReactElement;
     uploadAction: (formData: FormData) => void;
 }
 
-export const AddPhotos = ({ uploadState, uploadPending, uploadAction }: AddPhotosProps) => {
+export const AddPhotos = ({ uploadState, uploadPending, children, uploadAction }: AddPhotosProps) => {
     const [open, setOpen] = useState(false);
     const { selectedPhotos, setSelectedPhotos } = useCreateListing();
     const inputRef = useRef<HTMLInputElement>(null);
@@ -47,11 +48,13 @@ export const AddPhotos = ({ uploadState, uploadPending, uploadAction }: AddPhoto
         <div>
             <Dialog open={open} onOpenChange={setOpen}>
                 <DialogTrigger render={
-                    <Button variant="secondary" className="p-5 bg-muted-foreground/5">Add photos</Button>
+                    children ? children : (
+                        <Button variant="secondary" className="p-5 bg-muted-foreground/5">Add photos</Button>
+                    )
                 }>
                 </DialogTrigger>
-                <DialogContent showCloseButton={false} className="sm:max-w-lg rounded-3xl ring-0 max-h-[90vh] overflow-y-auto">
-                    <form action={uploadAction}>
+                <DialogContent showCloseButton={false} className="sm:max-w-lg rounded-3xl ring-0 overflow-hidden p-0">
+                    <form action={uploadAction} className="overflow-y-auto overflow-x-hidden h-full max-h-[90vh] p-4">
                         <DialogHeader className="flex flex-row justify-between items-center">
                             <Plus className="size-5 hover:cursor-pointer" onClick={() => inputRef.current?.click()} />
                             <div className="space-y-1">

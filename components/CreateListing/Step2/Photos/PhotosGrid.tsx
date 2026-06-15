@@ -71,6 +71,7 @@ export const PhotosGrid = ({ uploadState }: { uploadState?: typeof uploadPhotosI
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
             {selectedPhotos.map((photo, index) => renderPhoto(photo, index, index === 0))}
+            <input type="hidden" name="photos" defaultValue={selectedPhotos.join(",")} />
         </div>
     );
 }

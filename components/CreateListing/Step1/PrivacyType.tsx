@@ -3,12 +3,12 @@
 import { DoorClosed, House } from "lucide-react";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { use, useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import { useCreateListing } from "@/context/CreateListingContext";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import choosePrivacyType from "@/app/actions/become-a-host/step1/choosePrivacyType";
 import { initialState } from "@/types/Listing";
-import { toastError } from "@/lib/toast";
+import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 
 const placeTypes = [
     {
@@ -29,22 +29,13 @@ const placeTypes = [
 ];
 
 export const PrivacyType = () => {
-    const { listingPromise } = useCreateListing();
-    const listing = use(listingPromise);
-    const router = useRouter();
+    const { listing } = useCreateListing();
     const params = useParams();
 
     const [privacyType, setPrivacyType] = useState(listing.privacyType);
     const boundAction = choosePrivacyType.bind(null, params.id as string);
     const [state, action, pending] = useActionState(boundAction, initialState);
-
-    useEffect(() => {
-        if (state.success && state.redirectUrl) {
-            router.push(state.redirectUrl, { transitionTypes: ["nav-forward"] });
-        } else if (state.error) {
-            toastError(state.error);
-        }
-    }, [state]);
+    useFormStateRedirect(state);
 
     return (
         <form id="create-listing-form" action={action} className="w-full md:w-fit mt-8 space-y-4">

@@ -6,6 +6,7 @@ import { getListingById } from "@/api/listings";
 import CreateListingProvider from "@/context/CreateListingContext";
 import { Metadata } from "next";
 import { BottomNavigation } from "@/components/CreateListing/BottomNavigation";
+import { fileFromUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
     title: {
@@ -17,6 +18,9 @@ export const metadata: Metadata = {
 export default async function CreateListingLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
     const { id } = await params;
     const listingPromise = getListingById(id);
+    const photosPromise = listingPromise.then(listing => Promise.all(
+        listing.photos.map(photo => fileFromUrl(photo.url, `photo-${photo.id}.jpg`))
+    ));
 
     return (
         <div>
@@ -33,7 +37,7 @@ export default async function CreateListingLayout({ children, params }: { childr
                     <Button variant="outline" className="rounded-full px-4 py-4.5 hover:bg-transparent hover:border-primary">Exit to home</Button>
                 </Link>
             </header>
-            <CreateListingProvider listingPromise={listingPromise}>
+            <CreateListingProvider listingPromise={listingPromise} photosPromise={photosPromise}>
                 <div className="px-8 md:px-20 flex flex-col items-center pb-40">
                     {children}
                 </div>

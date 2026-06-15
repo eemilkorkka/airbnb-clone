@@ -23,6 +23,7 @@ export const MediaUpload = ({ inputRef, selectedFiles, minFiles = 1, onFileAdd, 
     const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault();
         const droppedFiles = Array.from(e.dataTransfer.files);
+
         onFileAdd(droppedFiles);
         setIsDragging(false);
     }
@@ -55,9 +56,8 @@ export const MediaUpload = ({ inputRef, selectedFiles, minFiles = 1, onFileAdd, 
                 ) : (
                     <div className="grid grid-cols-2 gap-4 h-full">
                         {selectedFiles.map((file, index) => (
-                            <div className="relative" key={file.name}>
+                            <div className="relative" key={crypto.randomUUID()}>
                                 <Image
-                                    key={file.lastModified}
                                     src={URL.createObjectURL(file)}
                                     alt={`Preview ${index}`}
                                     width={252}
