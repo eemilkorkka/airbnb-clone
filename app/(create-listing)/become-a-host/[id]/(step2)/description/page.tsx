@@ -9,8 +9,7 @@ export const metadata: Metadata = {
     title: "Describe your place",
 }
 
-export default async function DescriptionPage({ params }: { params: { id: string } }) {
-
+export default async function DescriptionPage() {
     const user = await getUser();
 
     if (!user) {
@@ -35,14 +34,13 @@ export default async function DescriptionPage({ params }: { params: { id: string
             }}
             default="none"
         >
-            <div className="h-full max-w-xl w-full space-y-6 my-35">
+            <div className="h-full max-w-xl w-full space-y-6">
                 <div className="space-y-2">
                     <h1 className="text-3xl font-semibold">Create your description</h1>
                     <p className="text-lg text-muted-foreground">Share what makes your place special.</p>
                 </div>
                 <Description />
             </div>
-            <BottomNavigation />
         </ViewTransition>
     );
 }

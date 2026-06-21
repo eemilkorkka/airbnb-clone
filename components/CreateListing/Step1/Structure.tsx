@@ -6,9 +6,10 @@ import { barn, cabin, farm, windmill } from "@lucide/lab";
 import { Building, Caravan, Castle, Coffee, Hotel, House, Icon, Sailboat, TentTree } from "lucide-react";
 import { useActionState, useState } from "react";
 import chooseStructure from "@/app/actions/become-a-host/step1/chooseStructure";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useCreateListing } from "@/context/CreateListingContext";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
+import { initialState } from "@/types/Listing";
 
 const structureOptions = [
     {
@@ -67,7 +68,7 @@ export const Structure = () => {
 
     const [selectedStructure, setSelectedStructure] = useState(listing.structure);
     const boundAction = chooseStructure.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(boundAction, undefined);
+    const [state, action, pending] = useActionState(boundAction, initialState);
     useFormStateRedirect(state);
 
     return (

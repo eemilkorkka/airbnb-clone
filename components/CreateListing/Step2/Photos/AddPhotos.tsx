@@ -72,7 +72,9 @@ export const AddPhotos = ({ uploadState, uploadPending, children, uploadAction }
                             onFileRemove={handlePhotoRemove}
                         />
                         <DialogFooter className="flex items-center !justify-between bg-transparent border-none">
-                            <Button variant="secondary" className="p-5">Done</Button>
+                            <Button variant="secondary" className="p-5" onClick={() => setOpen(false)}>
+                                Done
+                            </Button>
                             <Button type="submit" disabled={selectedPhotos.length === 0 || uploadPending} className="p-5">
                                 {uploadPending ? (
                                     <Spinner />

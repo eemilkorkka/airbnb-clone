@@ -53,7 +53,6 @@ export default async function AboutYourPlacePage() {
                     />
                 </div>
             </div>
-            <BottomNavigation />
         </ViewTransition>
     );
 }

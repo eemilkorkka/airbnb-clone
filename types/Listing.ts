@@ -23,6 +23,8 @@ export type Listing = {
     photos: Photo[];
     title: string;
     description: string;
+    priceWeekday: number;
+    priceWeekend: number;
 }
 
 type Location = {
@@ -39,4 +41,5 @@ type Photo = {
     id: string;
     listingId: string;
     url: string;
+    isCover: boolean;
 }

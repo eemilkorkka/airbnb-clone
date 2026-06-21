@@ -12,7 +12,7 @@ export default async function addPhotos(
     data: FormData
 ): Promise<any> {
     const photos = data.get("photos") as string;
-    const photosArray = photos.split(",");
+    const photosArray = photos.split(",").filter(Boolean);
     const session = await getSession();
 
     const cookieStore = await cookies();
@@ -46,13 +46,24 @@ export default async function addPhotos(
             });
 
             if (!response.ok) {
-                await supabase.storage.from("Airbnb").remove([photoUrl.replace(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_URL}/`, "")]);
                 const result = await response.json();
+
+                if (response.status === 409) {
+                    return;
+                }
+
+                await supabase.storage
+                    .from("Airbnb")
+                    .remove([photoUrl.replace(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_URL}/`, "")]);
+
                 throw new Error(result.title || "An error occurred while uploading photos.");
             }
         }));
-    } catch (error) {
-        return { success: false, error: error || "An error occurred." };
+    } catch (error: unknown) {
+        return {
+            success: false,
+            error: error instanceof Error ? error.message : "An error occurred.",
+        };
     }
 
     revalidateTag(`listing-${listingId}`, "max");

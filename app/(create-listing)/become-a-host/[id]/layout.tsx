@@ -23,7 +23,7 @@ export default async function CreateListingLayout({ children, params }: { childr
     ));
 
     return (
-        <div>
+        <div className="min-h-screen flex flex-col justify-between">
             <header className="flex justify-between px-10 py-6">
                 <Link href="/">
                     <Image
@@ -38,7 +38,7 @@ export default async function CreateListingLayout({ children, params }: { childr
                 </Link>
             </header>
             <CreateListingProvider listingPromise={listingPromise} photosPromise={photosPromise}>
-                <div className="px-8 md:px-20 flex flex-col items-center pb-40">
+                <div className="flex-1 px-8 md:px-20 flex flex-col items-center justify-center pb-40">
                     {children}
                 </div>
                 <BottomNavigation />

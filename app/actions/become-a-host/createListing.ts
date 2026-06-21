@@ -35,8 +35,10 @@ export default async function createListing() {
             return redirect(`${BASE_URL}/photos`);
         } else if (listing.structure && listing.privacyType && listing.location && listing.beds && listing.bathrooms && listing.guests && listing.amenities.length > 0 && listing.photos.length > 0 && !listing.title) {
             return redirect(`${BASE_URL}/title`);
-        } else {
+        } else if (listing.structure && listing.privacyType && listing.location && listing.beds && listing.bathrooms && listing.guests && listing.amenities.length > 0 && listing.photos.length > 0 && listing.title && !listing.description) {
             return redirect(`${BASE_URL}/description`);
+        } else {
+            return redirect(`${BASE_URL}/finish-setup`);
         }
     }
 }

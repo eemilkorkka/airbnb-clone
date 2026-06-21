@@ -30,6 +30,7 @@ export const PhotosGrid = ({ uploadState }: { uploadState?: typeof uploadPhotosI
 
     const handleDrop = (targetIndex: number) => (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault();
+
         const transferredIndex = Number.parseInt(e.dataTransfer.getData("text/plain"), 10);
         const sourceIndex = dragIndex ?? transferredIndex;
 
@@ -60,7 +61,7 @@ export const PhotosGrid = ({ uploadState }: { uploadState?: typeof uploadPhotosI
                 alt={`Selected photo ${index + 1}`}
                 sizes="(max-width: 768px) 100vw, 33vw"
                 fill
-                className={isCover ? "object-cover" : "object-cover md:object-contain"}
+                className={cn(isCover ? "object-cover" : "object-cover md:object-contain", "pointer-events-none")}
             />
             {isCover && (
                 <div className="absolute top-4 left-4 bg-background text-foreground px-2 py-1 rounded-sm font-semibold">Cover Photo</div>

@@ -26,6 +26,13 @@ const steps = [
             "/title",
             "/description"
         ]
+    },
+    {
+        id: 2,
+        paths: [
+            "/finish-setup",
+            "/pricing"
+        ]
     }
 ];
 

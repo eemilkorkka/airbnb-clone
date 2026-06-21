@@ -1,17 +1,20 @@
 import { Listing } from "@/components/Listing/Listing";
-import test from "../../public/test.avif";
+import { getListings } from "@/api/listings";
 
-export default function Home() {
+export default async function Home() {
+  const listings = await getListings();
+
   return (
     <div className="py-10 px-12">
-      <Listing 
-        image={test.src}
-        title="Apartment in Saint-Germain-des-Pres"
-        dates="Apr 23 - 25"
-        host="Individual host"
-        price="491"
-        rating="4.76"
-      />
+      {listings.map((listing) => (
+        <Listing
+          key={listing.id}
+          listing={listing}
+          dates="Apr 23 - 25"
+          host="Individual host"
+          rating="4.76"
+        />
+      ))}
     </div>
   );
 }

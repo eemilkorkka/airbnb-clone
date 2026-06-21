@@ -53,7 +53,6 @@ export default async function StandOut() {
                     />
                 </div>
             </div>
-            <BottomNavigation />
         </ViewTransition>
     );
 }

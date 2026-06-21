@@ -9,7 +9,6 @@ export const metadata: Metadata = {
 }
 
 export default async function PhotosPage() {
-
     const user = await getUser();
 
     if (!user) {
