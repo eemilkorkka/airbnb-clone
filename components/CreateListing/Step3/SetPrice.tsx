@@ -33,7 +33,6 @@ interface PriceDialogProps {
 }
 
 export const SetPrice = ({ title, price, onChange }: PriceDialogProps) => {
-
     const { listing } = useCreateListing();
     const width = useWindowWidth();
     const [open, setOpen] = useState(false);

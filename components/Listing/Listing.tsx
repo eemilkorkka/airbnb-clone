@@ -2,18 +2,16 @@ import Image from "next/image";
 import { Star } from 'lucide-react';
 import Link from "next/link";
 import { Listing as ListingType } from "@/types/Listing";
-type Host = "Individual host" | "Business host";
 
 interface ListingProps {
     listing: ListingType;
     dates: string;
-    host: Host;
     rating: string;
 }
 
-export const Listing = ({ listing, dates, host, rating }: ListingProps) => {
+export const Listing = ({ listing, dates, rating }: ListingProps) => {
     return (
-        <Link href="/">
+        <Link href={`/rooms/${listing.id}`}>
             <div className="space-y-2">
                 <Image
                     src={listing.photos.find(photo => photo.isCover)?.url ?? "/placeholder.png"}
@@ -28,7 +26,7 @@ export const Listing = ({ listing, dates, host, rating }: ListingProps) => {
                     <div className="flex items-center gap-2 text-sm text-zinc-600">
                         <span>{dates}</span>
                         <span>&middot;</span>
-                        <span>{host}</span>
+                        <span>Individual host</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-zinc-600">
                         <span>€ {listing.priceWeekday} total</span>

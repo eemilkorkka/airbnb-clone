@@ -1,6 +1,6 @@
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
-import { HeaderSearch } from "@/components/Header/HeaderSearch/HeaderSearch";
+import { HeaderSearchWrapper } from "@/components/Header/HeaderSearch/HeaderSearchWrapper";
 
 export default function MainLayout({
     children,
@@ -10,7 +10,7 @@ export default function MainLayout({
     return (
         <div>
             <Header>
-                <HeaderSearch />
+                <HeaderSearchWrapper />
             </Header>
             <main>
                 {children}

@@ -1,3 +1,5 @@
+import { User } from "./User";
+
 export const initialState = {
     success: false,
     error: "",
@@ -15,7 +17,8 @@ export type Listing = {
     userId: string;
     structure: string;
     privacyType: string;
-    location: Location | null;
+    location: Location;
+    host: User;
     beds: number;
     bathrooms: number;
     guests: number;
@@ -37,7 +40,7 @@ type Location = {
     longitude: number;
 }
 
-type Photo = {
+export type Photo = {
     id: string;
     listingId: string;
     url: string;

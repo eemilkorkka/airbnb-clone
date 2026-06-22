@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { Search } from 'lucide-react';
 import { HeaderSearchOption } from "./HeaderSearchOption";
@@ -10,14 +8,14 @@ import { HeaderSearchSeparator } from "./HeaderSearchSeparator";
 import Image from "next/image";
 import HouseIcon from "../../../public/house.avif";
 import { createPortal } from "react-dom";
-import { usePathname } from "next/navigation";
-import { SHOW_HEADER_PATHS } from "@/constants/header";
+import { useParams } from "next/navigation";
 
-export const HeaderSearch = () => {
+export const HeaderSearch = ({ pathname }: { pathname: string }) => {
     const [activeTab, setActiveTab] = useState<HTMLDivElement | null>(null);
-    const [isMinimized, setIsMinimized] = useState(false);
     const [hoveredOption, setHoveredOption] = useState<React.ForwardedRef<HTMLDivElement> | null>(null);
-    const pathname = usePathname();
+    const params = useParams();
+    const isListingPage = pathname === `/rooms/${params.id}`;
+    const [isMinimized, setIsMinimized] = useState(isListingPage);
 
     const activeTabRef = useRef<HTMLDivElement | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -43,7 +41,7 @@ export const HeaderSearch = () => {
 
             activeTabRef.current = null;
             setActiveTab(null);
-            setIsMinimized(window.scrollY > 0);
+            setIsMinimized(isListingPage || window.scrollY > 0);
         }
 
         document.addEventListener("mousedown", handleOutsideClick);
@@ -52,6 +50,7 @@ export const HeaderSearch = () => {
 
     useEffect(() => {
         const handleScroll = () => {
+            if (isListingPage) return;
             setIsMinimized(window.scrollY > 0 && !activeTabRef.current);
         }
 
@@ -59,7 +58,7 @@ export const HeaderSearch = () => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    if (!SHOW_HEADER_PATHS.includes(pathname)) return null;
+    if (pathname !== "/" && !isListingPage) return null;
 
     return (
         <div

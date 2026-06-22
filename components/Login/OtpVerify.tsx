@@ -51,7 +51,7 @@ export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSu
             <CardHeader>
                 <ArrowLeft className="size-5 hover:cursor-pointer" onClick={() => onStepChange(0)} />
             </CardHeader>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-8 p-4 md:p-12 pt-14 pb-8 justify-center items-center">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-8 p-4 md:px-12 pt-14 justify-center items-center">
                 <div className="space-y-2">
                     <h1 className="text-2xl font-semibold text-center">Confirm it's you</h1>
                     <p className="text-muted-foreground text-center text-base">We sent a code to {email}.</p>

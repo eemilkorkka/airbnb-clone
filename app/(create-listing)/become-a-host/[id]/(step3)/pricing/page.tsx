@@ -3,8 +3,7 @@ import { getUser } from "@/lib/user";
 import { redirect } from "next/navigation";
 import { ViewTransition } from "react";
 
-export default async function PricingPage({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
+export default async function PricingPage() {
     const user = await getUser();
 
     if (!user) {

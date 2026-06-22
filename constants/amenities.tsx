@@ -67,3 +67,5 @@ export const SAFETY_ITEMS = [
         icon: <AlarmSmoke className="size-7" strokeWidth="1.5" />
     }
 ];
+
+export const ALL_AMENITIES = [...GUEST_FAVORITES, ...SAFETY_ITEMS];
