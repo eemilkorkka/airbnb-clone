@@ -56,7 +56,7 @@ export const MediaUpload = ({ inputRef, selectedFiles, minFiles = 1, onFileAdd, 
                 ) : (
                     <div className="grid grid-cols-2 gap-4 h-full">
                         {selectedFiles.map((file, index) => (
-                            <div className="relative" key={crypto.randomUUID()}>
+                            <div className="relative" key={`${file.name}-${file.size}-${file.lastModified}`}>
                                 <Image
                                     src={URL.createObjectURL(file)}
                                     alt={`Preview ${index}`}

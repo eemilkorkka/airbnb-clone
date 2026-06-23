@@ -1,8 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { DEFAULT_PFP_URL } from "@/constants/general";
 import { User } from "@/types/User";
-import Image from "next/image";
 import { OwnAvatar } from "../User/OwnAvatar";
+import { Separator } from "../ui/separator";
 
 interface ProfileCardProps {
     user: User | null | undefined;
@@ -10,11 +9,27 @@ interface ProfileCardProps {
 
 export const ProfileCard = ({ user }: ProfileCardProps) => {
     return (
-        <Card className="w-full max-w-90 p-8 justify-center items-center shadow-lg ring-neutral-100 rounded-2xl">
-            <CardContent>
-                <div className="flex flex-col items-center gap-4">
+        <Card className="w-full max-w-90 py-6 shadow-lg ring-neutral-100 rounded-2xl justify-center">
+            <CardContent className="flex flex-row gap-6">
+                <div className="flex flex-2 flex-col items-center justify-center gap-4">
                     <OwnAvatar size="2xl" />
                     <h2 className="text-2xl font-bold">{user?.firstName}</h2>
+                </div>
+                <div className="flex-1 flex flex-col items-start gap-2">
+                    <div>
+                        <div className="font-semibold text-xl">84</div>
+                        <div className="text-sm">reviews</div>
+                    </div>
+                    <Separator />
+                    <div>
+                        <div className="font-semibold text-xl">4.86</div>
+                        <div className="text-sm">rating</div>
+                    </div>
+                    <Separator />
+                    <div>
+                        <div className="font-semibold text-xl">1</div>
+                        <div className="text-sm">year hosting</div>
+                    </div>
                 </div>
             </CardContent>
         </Card>

@@ -2,19 +2,18 @@
 
 import { editListing } from "@/api/listings";
 import { getSession } from "@/lib/session";
+import { ListingMutationResponse } from "@/types/Listing";
 import { revalidatePath, revalidateTag } from "next/cache";
 
 export default async function addPrices(
     listingId: string,
-    initialState: any,
+    initialState: ListingMutationResponse,
     data: FormData
-): Promise<any> {
+): Promise<ListingMutationResponse> {
     const priceWeekday = data.get("priceWeekday") as string;
     const priceWeekend = data.get("priceWeekend") as string;
 
     const session = await getSession();
-
-    console.log("Adding prices", { listingId, priceWeekday, priceWeekend });
 
     if (!session) {
         return { success: false, error: "Unauthorized." };

@@ -30,8 +30,8 @@ export const Footer = () => {
                     <p className="text-nowrap">Your privacy choices</p>
                 </div>
                 <div className="flex items-center gap-1">
-                    {icons.map((icon, index) => (
-                        <Button key={index} variant="ghost" size="icon-lg" className="rounded-full">
+                    {icons.map((icon) => (
+                        <Button key={icon.src} variant="ghost" size="icon-lg" className="rounded-full">
                             <Image
                                 src={icon}
                                 width={15}

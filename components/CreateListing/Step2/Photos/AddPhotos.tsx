@@ -13,20 +13,21 @@ import { useEffect, useRef, useState } from "react";
 import { MediaUpload } from "@/components/MediaUpload";
 import { Spinner } from "@/components/ui/spinner";
 import { toastError } from "@/lib/toast";
-import { uploadPhotosInitialState } from "@/types/Listing";
+import { ListingMutationResponse } from "@/types/Listing";
 import { useCreateListing } from "@/context/CreateListingContext";
 
 interface AddPhotosProps {
-    uploadState?: typeof uploadPhotosInitialState;
+    uploadState?: ListingMutationResponse;
     uploadPending?: boolean;
     children?: React.ReactElement;
     uploadAction: (formData: FormData) => void;
 }
 
 export const AddPhotos = ({ uploadState, uploadPending, children, uploadAction }: AddPhotosProps) => {
-    const [open, setOpen] = useState(false);
+    const [dialogOpen, setDialogOpen] = useState(false);
     const { selectedPhotos, setSelectedPhotos } = useCreateListing();
     const inputRef = useRef<HTMLInputElement>(null);
+    const open = dialogOpen && !uploadState?.success;
 
     const handlePhotoAdd = (files: File[]) => {
         setSelectedPhotos((prev) => [...prev, ...files]);
@@ -37,16 +38,14 @@ export const AddPhotos = ({ uploadState, uploadPending, children, uploadAction }
     }
 
     useEffect(() => {
-        if (uploadState?.success) {
-            setOpen(false);
-        } else if (uploadState?.error) {
+        if (uploadState?.error) {
             toastError(uploadState.error ?? "An error occurred while uploading photos. Please try again later.");
         }
     }, [uploadState]);
 
     return (
         <div>
-            <Dialog open={open} onOpenChange={setOpen}>
+            <Dialog open={open} onOpenChange={setDialogOpen}>
                 <DialogTrigger render={
                     children ? children : (
                         <Button variant="secondary" className="p-5 bg-muted-foreground/5">Add photos</Button>
@@ -63,7 +62,7 @@ export const AddPhotos = ({ uploadState, uploadPending, children, uploadAction }
                                     {selectedPhotos.length > 0 ? `${selectedPhotos.length} photo(s) selected` : "No items selected"}
                                 </p>
                             </div>
-                            <X className="size-5 hover:cursor-pointer" onClick={() => setOpen(false)} />
+                            <X className="size-5 hover:cursor-pointer" onClick={() => setDialogOpen(false)} />
                         </DialogHeader>
                         <MediaUpload
                             inputRef={inputRef}
@@ -72,7 +71,7 @@ export const AddPhotos = ({ uploadState, uploadPending, children, uploadAction }
                             onFileRemove={handlePhotoRemove}
                         />
                         <DialogFooter className="flex items-center !justify-between bg-transparent border-none">
-                            <Button variant="secondary" className="p-5" onClick={() => setOpen(false)}>
+                            <Button variant="secondary" className="p-5" onClick={() => setDialogOpen(false)}>
                                 Done
                             </Button>
                             <Button type="submit" disabled={selectedPhotos.length === 0 || uploadPending} className="p-5">

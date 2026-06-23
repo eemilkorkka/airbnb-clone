@@ -1,9 +1,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { uploadPhotosInitialState } from "@/types/Listing";
+import { ListingMutationResponse } from "@/types/Listing";
 
-export const PhotosGrid = ({ uploadState }: { uploadState?: typeof uploadPhotosInitialState }) => {
+export const PhotosGrid = ({ uploadState }: { uploadState?: ListingMutationResponse }) => {
     const [selectedPhotos, setSelectedPhotos] = useState(uploadState?.photoUrls ?? []);
     const [dragIndex, setDragIndex] = useState<number | null>(null);
     const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);

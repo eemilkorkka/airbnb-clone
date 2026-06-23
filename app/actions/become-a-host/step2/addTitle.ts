@@ -2,13 +2,14 @@
 
 import { editListing } from "@/api/listings";
 import { getSession } from "@/lib/session";
+import { ListingMutationResponse } from "@/types/Listing";
 import { revalidatePath, revalidateTag } from "next/cache";
 
 export default async function addTitle(
     listingId: string,
-    initialState: any,
+    initialState: ListingMutationResponse,
     data: FormData
-): Promise<any> {
+): Promise<ListingMutationResponse> {
     const title = data.get("title") as string;
 
     const session = await getSession();

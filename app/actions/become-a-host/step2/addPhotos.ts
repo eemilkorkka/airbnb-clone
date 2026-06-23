@@ -3,14 +3,15 @@
 import { API_URL } from "@/constants/general";
 import { getSession } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server-client";
+import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 
 export default async function addPhotos(
     listingId: string,
-    initialState: any,
+    initialState: ListingMutationResponse,
     data: FormData
-): Promise<any> {
+): Promise<ListingMutationResponse> {
     const photos = data.get("photos") as string;
     const photosArray = photos.split(",").filter(Boolean);
     const session = await getSession();

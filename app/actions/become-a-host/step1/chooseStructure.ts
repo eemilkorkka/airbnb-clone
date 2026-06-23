@@ -1,15 +1,15 @@
 "use server";
 
 import { editListing } from "@/api/listings";
-import { API_URL } from "@/constants/general";
 import { getSession } from "@/lib/session";
+import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 
 export default async function chooseStructure(
     listingId: string,
-    initialState: any,
+    initialState: ListingMutationResponse,
     data: FormData
-): Promise<any> {
+): Promise<ListingMutationResponse> {
     const structure = data.get("structure") as string;
 
     const session = await getSession();

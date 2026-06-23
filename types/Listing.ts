@@ -46,3 +46,10 @@ export type Photo = {
     url: string;
     isCover: boolean;
 }
+
+export type ListingMutationResponse = {
+    success: boolean;
+    error?: string;
+    redirectUrl?: string;
+    photoUrls?: string[];
+}

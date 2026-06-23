@@ -1,10 +1,11 @@
 "use client";
 
 import { toastError } from "@/lib/toast";
+import { ListingMutationResponse } from "@/types/Listing";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-export const useFormStateRedirect = (state: any) => {
+export const useFormStateRedirect = (state: ListingMutationResponse) => {
     const router = useRouter();
 
     useEffect(() => {
@@ -13,5 +14,5 @@ export const useFormStateRedirect = (state: any) => {
         } else if (state.error) {
             toastError(state.error);
         }
-    }, [state]);
+    }, [state, router]);
 }

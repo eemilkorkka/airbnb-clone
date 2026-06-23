@@ -34,7 +34,7 @@ export const PrivacyType = () => {
 
     const [privacyType, setPrivacyType] = useState(listing.privacyType);
     const boundAction = choosePrivacyType.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(boundAction, initialState);
+    const [state, action] = useActionState(boundAction, initialState);
     useFormStateRedirect(state);
 
     return (

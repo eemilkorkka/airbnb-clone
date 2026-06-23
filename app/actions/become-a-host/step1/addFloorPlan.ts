@@ -2,13 +2,14 @@
 
 import { editListing } from "@/api/listings";
 import { getSession } from "@/lib/session";
+import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 
 export default async function addFloorPlan(
     listingId: string,
-    initialState: any,
+    initialState: ListingMutationResponse,
     data: FormData
-): Promise<any> {
+): Promise<ListingMutationResponse> {
     const guests = data.get("guests") as string;
     const beds = data.get("beds") as string;
     const bathrooms = data.get("bathrooms") as string;

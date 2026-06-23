@@ -10,55 +10,73 @@ import HouseIcon from "../../../public/house.avif";
 import { createPortal } from "react-dom";
 import { useParams } from "next/navigation";
 
+type TabId = "first" | "second" | "third" | null;
+
 export const HeaderSearch = ({ pathname }: { pathname: string }) => {
-    const [activeTab, setActiveTab] = useState<HTMLDivElement | null>(null);
-    const [hoveredOption, setHoveredOption] = useState<React.ForwardedRef<HTMLDivElement> | null>(null);
+    const [activeTabId, setActiveTabId] = useState<TabId>(null);
+    const [activeTabEl, setActiveTabEl] = useState<HTMLDivElement | null>(null);
+    const [hoveredOption, setHoveredOption] = useState<TabId>(null);
+
     const params = useParams();
     const isListingPage = pathname === `/rooms/${params.id}`;
     const [isMinimized, setIsMinimized] = useState(isListingPage);
 
-    const activeTabRef = useRef<HTMLDivElement | null>(null);
+    const activeTabIdRef = useRef<TabId>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const firstRef = useRef<HTMLDivElement>(null);
     const secondRef = useRef<HTMLDivElement>(null);
     const thirdRef = useRef<HTMLDivElement>(null);
 
-    const activeTabText = activeTab?.getElementsByTagName("p").item(0)?.textContent;
+    const refMap: Record<NonNullable<TabId>, React.RefObject<HTMLDivElement | null>> = {
+        first: firstRef,
+        second: secondRef,
+        third: thirdRef,
+    }
 
-    const handleOptionClick = (tab: HTMLDivElement | null) => {
-        activeTabRef.current = tab;
-        setActiveTab(tab);
+    const handleOptionClick = (id: TabId) => {
+        activeTabIdRef.current = id;
+        setActiveTabId(id);
+        setActiveTabEl(id ? (refMap[id].current ?? null) : null);
         setIsMinimized(false);
     }
 
-    const handleOptionHover = (ref: React.ForwardedRef<HTMLDivElement>) => {
-        setHoveredOption(ref);
+    const handleOptionHover = (id: TabId) => {
+        setHoveredOption(id);
     }
 
     useEffect(() => {
         const handleOutsideClick = (event: MouseEvent) => {
             if (containerRef.current?.contains(event.target as Node)) return;
 
-            activeTabRef.current = null;
-            setActiveTab(null);
+            activeTabIdRef.current = null;
+            setActiveTabId(null);
+            setActiveTabEl(null);
             setIsMinimized(isListingPage || window.scrollY > 0);
-        }
+        };
 
         document.addEventListener("mousedown", handleOutsideClick);
         return () => document.removeEventListener("mousedown", handleOutsideClick);
-    }, []);
+    }, [isListingPage]);
 
     useEffect(() => {
         const handleScroll = () => {
             if (isListingPage) return;
-            setIsMinimized(window.scrollY > 0 && !activeTabRef.current);
-        }
+            setIsMinimized(window.scrollY > 0 && !activeTabIdRef.current);
+        };
 
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+    }, [isListingPage]);
 
     if (pathname !== "/" && !isListingPage) return null;
+
+    const sep1Visible = activeTabId
+        ? activeTabId !== "first" && activeTabId !== "second"
+        : true;
+
+    const sep2Visible = activeTabId
+        ? activeTabId !== "third" && activeTabId !== "second"
+        : true;
 
     return (
         <div
@@ -66,18 +84,18 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
             className={cn(
                 "hidden lg:flex w-full items-center rounded-full border relative transition-all duration-400 ease-in-out",
                 isMinimized ? "max-w-[400px]" : "max-w-3xl",
-                activeTab ? "bg-neutral-200" : "shadow-md",
+                activeTabId ? "bg-neutral-200" : "shadow-md",
             )}
         >
             <HeaderSearchOption
                 ref={firstRef}
                 title={isMinimized ? "Anywhere" : "Where"}
-                activeTabText={activeTabText}
+                activeTabText={activeTabId ?? undefined}
                 isMinimized={isMinimized}
                 className={cn("flex-row-reverse items-center justify-center")}
                 titleClassName={cn(isMinimized && "ml-10")}
-                onClick={() => handleOptionClick(firstRef.current)}
-                onHover={handleOptionHover}
+                onClick={() => handleOptionClick("first")}
+                onHover={() => handleOptionHover("first")}
             >
                 <Image
                     src={HouseIcon}
@@ -93,11 +111,11 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
                 />
             </HeaderSearchOption>
 
-            {hoveredOption !== firstRef && hoveredOption != secondRef && (
+            {hoveredOption !== "first" && hoveredOption !== "second" && (
                 <HeaderSearchSeparator
-                    activeTab={activeTab}
+                    activeTab={activeTabEl}
                     isMinimized={isMinimized}
-                    showSeparator={activeTab ? activeTab !== firstRef.current && activeTab !== secondRef.current : true}
+                    showSeparator={sep1Visible}
                 />
             )}
 
@@ -105,18 +123,18 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
                 ref={secondRef}
                 title={isMinimized ? "Anytime" : "When"}
                 placeholder="Add dates"
-                activeTabText={activeTabText}
+                activeTabText={activeTabId ?? undefined}
                 isMinimized={isMinimized}
                 titleClassName={isMinimized ? "text-center" : ""}
-                onClick={() => handleOptionClick(secondRef.current)}
-                onHover={handleOptionHover}
+                onClick={() => handleOptionClick("second")}
+                onHover={() => handleOptionHover("second")}
             />
 
-            {hoveredOption !== thirdRef && hoveredOption != secondRef && (
+            {hoveredOption !== "third" && hoveredOption !== "second" && (
                 <HeaderSearchSeparator
-                    activeTab={activeTab}
+                    activeTab={activeTabEl}
                     isMinimized={isMinimized}
-                    showSeparator={activeTab ? activeTab !== thirdRef.current && activeTab !== secondRef.current : true}
+                    showSeparator={sep2Visible}
                 />
             )}
 
@@ -124,30 +142,30 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
                 ref={thirdRef}
                 title={isMinimized ? "Add guests" : "Who"}
                 placeholder="Add guests"
-                activeTabText={activeTabText}
+                activeTabText={activeTabId ?? undefined}
                 isMinimized={isMinimized}
-                onClick={() => handleOptionClick(thirdRef.current)}
-                onHover={handleOptionHover}
+                onClick={() => handleOptionClick("third")}
+                onHover={() => handleOptionHover("third")}
             >
                 <Link href="/" className={cn(
                     "flex gap-2 items-center text-white absolute right-2 top-1/2 -translate-y-1/2",
                     "rounded-full bg-rose-600 hover:bg-rose-500",
                     "overflow-hidden transition-all duration-500 ease-in-out",
                     isMinimized ? "p-1.5 max-w-11" : "p-3 max-w-40",
-                    activeTab && "bg-airbnb"
+                    activeTabId && "bg-airbnb"
                 )}>
                     <Search className={cn(isMinimized ? "size-4" : "size-5")} />
-                    <span className={cn("font-semibold", (isMinimized || !activeTab) && "hidden")}>
+                    <span className={cn("font-semibold", (isMinimized || !activeTabId) && "hidden")}>
                         Search
                     </span>
                 </Link>
             </HeaderSearchOption>
 
-            {activeTab && <ActiveIndicator activeTab={activeTab} />}
+            {activeTabEl && <ActiveIndicator activeTab={activeTabEl} />}
 
-            {activeTab && (
+            {activeTabId && (
                 <div className="w-full h-full absolute top-19">
-                    {window.scrollY > 0 && createPortal(
+                    {window.scrollY > 0 || isListingPage && createPortal(
                         <div className="fixed inset-0 bg-black/20 z-20" />,
                         document.body
                     )}
@@ -155,4 +173,4 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
             )}
         </div>
     );
-}
+};

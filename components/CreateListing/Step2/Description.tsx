@@ -15,7 +15,7 @@ export const Description = () => {
     const [description, setDescription] = useState(listing.description ?? "");
 
     const addDescriptionAction = addDescription.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(addDescriptionAction, initialState);
+    const [state, action] = useActionState(addDescriptionAction, initialState);
     useFormStateRedirect(state);
 
     return (

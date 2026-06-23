@@ -84,7 +84,7 @@ export const BottomNavigation = () => {
     }
 
     return (
-        <div className="fixed left-0 bottom-0 p-10 w-full bg-background">
+        <div className="fixed left-0 bottom-0 p-10 w-full bg-background z-20">
             <div className="flex gap-6">
                 {steps.map((step, index) => {
                     const pathsArray = step.paths;

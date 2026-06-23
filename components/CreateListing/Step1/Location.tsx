@@ -7,23 +7,21 @@ import { ISO_COUNTRIES } from "@/constants/regions";
 import { useActionState, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
-import { Card } from "@/components/ui/card";
-import { MapControls, Map, MapMarker, MarkerContent, MarkerPopup } from "@/components/ui/map";
 import useDebounce from "@/hooks/useDebounce";
-import { Home } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useCreateListing } from "@/context/CreateListingContext";
 import addLocation from "@/app/actions/become-a-host/step1/addLocation";
 import { initialState } from "@/types/Listing";
 import { toastError } from "@/lib/toast";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
+import { ListingMap } from "@/components/Listing/ListingMap";
 
 export const Location = () => {
     const { listing } = useCreateListing();
     const params = useParams();
 
     const addLocationAction = addLocation.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(addLocationAction, initialState);
+    const [state, action] = useActionState(addLocationAction, initialState);
     useFormStateRedirect(state);
     
     const [country, setCountry] = useState(listing.location?.country ?? "");
@@ -103,28 +101,7 @@ export const Location = () => {
                 </Field>
             </FieldGroup>
             <Separator className="my-8" />
-            <Card className="h-[320px] p-0 overflow-hidden">
-                <Map key={longLat?.toString()} center={longLat || [-74.006, 40.7128]} zoom={11}>
-                    <MapControls />
-                    {longLat && (
-                        <MapMarker longitude={longLat[0]} latitude={longLat[1]}>
-                            <MarkerContent>
-                                <div className="flex items-center justify-center bg-airbnb size-12 rounded-full border-2 border-white shadow-lg">
-                                    <Home className="text-white" />
-                                </div>
-                            </MarkerContent>
-                            <MarkerPopup>
-                                <div className="space-y-1">
-                                    <p className="text-foreground font-medium">{address}</p>
-                                    <p className="text-muted-foreground text-xs">
-                                        {longLat[1]}, {longLat[0]}
-                                    </p>
-                                </div>
-                            </MarkerPopup>
-                        </MapMarker>
-                    )}
-                </Map>
-            </Card>
+            <ListingMap longLat={longLat || [0, 0]} address={address} className="h-[320px]" />
             <input
                 type="hidden"
                 name="country"

@@ -9,7 +9,7 @@ import { initialState } from "@/types/Listing";
 export const PricingForm = () => {
     const params = useParams();
     const addPricesAction = addPrices.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(addPricesAction, initialState);
+    const [state, action] = useActionState(addPricesAction, initialState);
     const [priceWeekday, setPriceWeekday] = useState(250);
     const [priceWeekend, setPriceWeekend] = useState(200);
 

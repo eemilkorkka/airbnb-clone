@@ -68,7 +68,7 @@ export const Structure = () => {
 
     const [selectedStructure, setSelectedStructure] = useState(listing.structure);
     const boundAction = chooseStructure.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(boundAction, initialState);
+    const [state, action] = useActionState(boundAction, initialState);
     useFormStateRedirect(state);
 
     return (

@@ -15,7 +15,7 @@ export const Title = () => {
     const [title, setTitle] = useState(listing.title ?? "");
 
     const addTitleAction = addTitle.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(addTitleAction, initialState);
+    const [state, action] = useActionState(addTitleAction, initialState);
     useFormStateRedirect(state);
 
     return (

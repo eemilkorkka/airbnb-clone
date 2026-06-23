@@ -2,13 +2,14 @@
 
 import { API_URL } from "@/constants/general";
 import { getSession } from "@/lib/session";
+import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 
 export default async function addLocation(
     listingId: string,
-    initialState: any,
+    initialState: ListingMutationResponse,
     data: FormData
-): Promise<any> {
+): Promise<ListingMutationResponse> {
     const country = data.get("country") as string;
     const city = data.get("city") as string;
     const address = data.get("address") as string;

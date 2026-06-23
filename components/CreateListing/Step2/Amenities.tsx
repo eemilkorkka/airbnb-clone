@@ -16,7 +16,7 @@ export const Amenities = () => {
 
     const [selectedAmenities, setSelectedAmenities] = useState<string[]>(listing.amenities ?? []);
     const addAmenitiesAction = addAmenities.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(addAmenitiesAction, initialState);
+    const [state, action] = useActionState(addAmenitiesAction, initialState);
     useFormStateRedirect(state);
 
     const handleSelectAmenity = (amenity: string) => {

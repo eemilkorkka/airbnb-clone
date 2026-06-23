@@ -2,13 +2,14 @@
 
 import { editListing } from "@/api/listings";
 import { getSession } from "@/lib/session";
+import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 
 export default async function choosePrivacyType(
     listingId: string,
-    initialState: any,
+    initialState: ListingMutationResponse,
     data: FormData
-): Promise<any> {
+): Promise<ListingMutationResponse> {
     const privacyType = data.get("privacyType") as string;
 
     const session = await getSession();

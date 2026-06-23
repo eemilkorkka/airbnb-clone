@@ -2,13 +2,14 @@
 
 import { createClient } from "@/lib/supabase/server-client";
 import { getUser } from "@/lib/user";
+import { ListingMutationResponse } from "@/types/Listing";
 import { cookies } from "next/headers";
 
 export default async function uploadPhotos(
     listingId: string,
-    initialState: any,
+    prevState: ListingMutationResponse,
     data: FormData
-): Promise<any> {
+): Promise<ListingMutationResponse> {
     const user = await getUser();
 
     if (!user) {
@@ -39,6 +40,6 @@ export default async function uploadPhotos(
         return { success: true, photoUrls: uploadedPhotoUrls };
 
     } catch (error) {
-        return { success: false, error: error ?? "An error occurred while uploading photos." };
+        return { success: false, error: "An error occurred while uploading photos." };
     }
 }

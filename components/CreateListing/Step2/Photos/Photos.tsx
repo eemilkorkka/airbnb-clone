@@ -29,7 +29,7 @@ export const Photos = () => {
     });
 
     const addPhotosAction = addPhotos.bind(null, params.id as string);
-    const [addPhotosState, addPhotosActionTrigger, addPhotosPending] = useActionState(addPhotosAction, initialState);
+    const [addPhotosState, addPhotosActionTrigger] = useActionState(addPhotosAction, initialState);
 
     useEffect(() => {
         if (addPhotosState.success && addPhotosState.redirectUrl) {
@@ -37,14 +37,14 @@ export const Photos = () => {
         } else if (addPhotosState.error) {
             toastError(addPhotosState.error);
         }
-    }, [addPhotosState]);
+    }, [addPhotosState, router]);
 
-    return state.photoUrls.length === 0 ? (
+    return state.photoUrls?.length === 0 ? (
         <>
             <div className="space-y-2">
                 <h1 className="text-3xl font-semibold">Add some photos of your house</h1>
                 <p className="text-muted-foreground text-lg">
-                    You'll need 5 photos to get started. You can add more or make changes later.
+                    You&apos;ll need 5 photos to get started. You can add more or make changes later.
                 </p>
             </div>
             <Card className="border-2 border-dashed ring-0 justify-center h-140 mt-8 bg-muted-foreground/5">
