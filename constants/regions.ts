@@ -508,6 +508,6 @@ export function getCountryName (countryCode: string) {
     }
 }
 
-export const country_codes: { [key: string]: string } = Object.fromEntries(
+export const countryCodes: { [key: string]: string } = Object.fromEntries(
     Object.entries(ISO_COUNTRIES).map(([code, name]) => [name, code])
 );

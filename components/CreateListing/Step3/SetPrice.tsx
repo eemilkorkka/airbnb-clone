@@ -21,7 +21,7 @@ import {
     DrawerTrigger,
 } from "@/components/ui/drawer";
 
-import { country_codes, countryToCurrency } from "@/constants/regions";
+import { countryCodes, countryToCurrency } from "@/constants/regions";
 import { useCreateListing } from "@/context/CreateListingContext";
 import useWindowWidth from "@/hooks/useWindowWidth";
 import { useState } from "react";
@@ -37,7 +37,7 @@ export const SetPrice = ({ title, price, onChange }: PriceDialogProps) => {
     const width = useWindowWidth();
     const [open, setOpen] = useState(false);
 
-    const countryCode = country_codes[listing.location?.country ?? ""];
+    const countryCode = countryCodes[listing.location?.country ?? ""];
     const currency = countryToCurrency[countryCode as keyof typeof countryToCurrency];
 
     const CardJSX = (

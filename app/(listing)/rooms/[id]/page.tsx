@@ -5,10 +5,23 @@ import { Button } from "@/components/ui/button";
 import { Globe, Heart, Languages, Share } from "lucide-react";
 import { formatDistance } from 'date-fns';
 import { ALL_AMENITIES } from "@/constants/amenities";
-import { ReservationCard } from "@/components/Listing/ReservationCard";
+import { ReservationCard } from "@/components/Listing/ReservationCard/ReservationCard";
 import { ListingMap } from "@/components/Listing/ListingMap";
 import { Separator } from "@/components/ui/separator";
 import { ProfileCard } from "@/components/Profile/ProfileCard";
+import { Metadata } from "next";
+
+export async function generateMetadata(
+    { params }: { params: Promise<{ id: string }> }
+): Promise<Metadata> {
+    const { id } = await params
+
+    const listing = await getListingById(id);
+
+    return {
+        title: listing.title,
+    }
+}
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
@@ -60,8 +73,8 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                         </div>
                     </div>
                 </div>
-                <div className="flex-1 ml-25 relative mt-6">
-                    <ReservationCard />
+                <div className="flex-1 ml-25 mt-6">
+                    <ReservationCard {...listing} />
                 </div>
             </div>
             <Separator className="my-2" />

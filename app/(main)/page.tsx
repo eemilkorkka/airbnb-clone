@@ -1,6 +1,5 @@
 import { Listing } from "@/components/Listing/Listing";
 import { getListings } from "@/api/listings";
-import test from "../../public/test.avif";
 
 export default async function Home() {
   const listings = await getListings();

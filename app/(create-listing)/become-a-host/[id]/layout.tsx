@@ -4,16 +4,8 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { getListingById } from "@/api/listings";
 import CreateListingProvider from "@/context/CreateListingContext";
-import { Metadata } from "next";
 import { BottomNavigation } from "@/components/CreateListing/BottomNavigation";
 import { fileFromUrl } from "@/lib/utils";
-
-export const metadata: Metadata = {
-    title: {
-        template: "%s - Airbnb Clone",
-        default: "Airbnb Clone",
-    },
-}
 
 export default async function CreateListingLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
     const { id } = await params;

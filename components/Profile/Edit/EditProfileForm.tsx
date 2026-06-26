@@ -20,6 +20,7 @@ import { DEFAULT_PFP_URL } from "@/constants/general";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { patch } from "@/api/users";
 import { useRouter } from "next/navigation";
+import { PatchDocument } from "@/types/PatchDocument";
 
 export type Item = {
     id: number;
@@ -69,7 +70,7 @@ export const EditProfileForm = () => {
 
         const { data: { session } } = await supabase.auth.getSession();
 
-        const patchOperations: { op: string; path: string; value: unknown }[] = [
+        const patchOperations: PatchDocument[] = [
             {
                 "op": "add",
                 "path": "/aboutMe",

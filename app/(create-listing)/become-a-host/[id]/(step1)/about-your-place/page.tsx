@@ -2,7 +2,6 @@ import { ViewTransition } from "react";
 import { getUser } from "@/lib/user";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
-import { BottomNavigation } from "@/components/CreateListing/BottomNavigation";
 
 export const metadata: Metadata = {
   title: "Tell us about your place",
@@ -41,7 +40,7 @@ export default async function AboutYourPlacePage() {
                         <h1 className="text-3xl lg:text-5xl font-semibold">About your place</h1>
                     </div>
                     <p className="text-lg max-w-lg mt-6">
-                        In this step, we'll ask you which type of property you have and if guests will book the entire place
+                        In this step, we&apos;ll ask you which type of property you have and if guests will book the entire place
                         or just a room. Then let us know the location and how many guests can stay.
                     </p>
                 </div>
