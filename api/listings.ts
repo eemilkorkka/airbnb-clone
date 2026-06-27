@@ -7,13 +7,27 @@ export async function getListings(): Promise<Listing[]> {
         next: { tags: ["listings"] }
     });
 
-    return response.json();
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.title || "Failed to fetch listings");
+    }
+
+    return result;
 }
 
-export async function getListingById(listingId: string): Promise<Listing> {
+export async function getListingById(listingId: string): Promise<Listing | null> {
     const response = await fetch(`${API_URL}/listings/${listingId}`, {
         next: { tags: [`listing-${listingId}`] },
     });
+
+    if (response.status === 404 || response.status === 400) {
+        return null;
+    }
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch listing");
+    }
 
     return response.json();
 }

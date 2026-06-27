@@ -42,24 +42,24 @@ export const InterestsDialog = ({ open, initialInterests, onOpenChange }: Intere
 
         const { data: { session } } = await supabase.auth.getSession();
 
-        const response = await patch(
-            session?.access_token || "",
-            session?.user.id || "",
-            [
-                {
-                    "op": "add",
-                    "path": "/interests",
-                    "value": interests
-                }
-            ],
-            "/optional-user-info",
-        );
+        try {
+            await patch(
+                session?.access_token || "",
+                session?.user.id || "",
+                [
+                    {
+                        "op": "add",
+                        "path": "/interests",
+                        "value": interests
+                    }
+                ],
+                "/optional-user-info",
+            );
 
-        if (!response.ok) {
-            toastError("Something went wrong");
-        } else {
             onOpenChange(false);
             queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
+        } catch (error) {
+            toastError(error instanceof Error ? error.message : "An unexpected error occurred.");
         }
     }
 

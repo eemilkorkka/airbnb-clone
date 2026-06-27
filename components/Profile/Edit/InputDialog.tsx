@@ -59,24 +59,24 @@ export const InputDialog = ({ open, selectedItem, optionalUserInfo, onOpenChange
 
         const { data: { session } } = await supabase.auth.getSession();
 
-        const response = await patch(
-            session?.access_token || "",
-            session?.user.id || "",
-            [
-                {
-                    "op": "add",
-                    "path": `/` + selectedItem?.name,
-                    "value": patchValue
-                }
-            ],
-            "/optional-user-info",
-        );
+        try {
+            await patch(
+                session?.access_token || "",
+                session?.user.id || "",
+                [
+                    {
+                        "op": "add",
+                        "path": `/` + selectedItem?.name,
+                        "value": patchValue
+                    }
+                ],
+                "/optional-user-info",
+            );
 
-        if (!response.ok) {
-            toastError("Something went wrong");
-        } else {
             onOpenChange(false);
             queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
+        } catch (error) {
+            toastError(error instanceof Error ? error.message : "An error occurred while updating your profile. Please try again.");
         }
     }
 

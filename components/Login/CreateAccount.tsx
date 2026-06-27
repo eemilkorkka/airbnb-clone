@@ -52,15 +52,12 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
                 dateOfBirth: new Date(data.dateOfBirth)
             }
 
-            const response = await createUser(session?.access_token, user);
-            const result = await response.json();
+            try {
+                await createUser(session?.access_token, user);
 
-            if (response.ok) {
                 const { error } = await supabase.auth.updateUser({
                     password: data.password,
-                    data: {
-                        has_onboarded: true
-                    }
+                    data: { has_onboarded: true }
                 });
 
                 if (error) {
@@ -70,8 +67,8 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
                     router.push("/");
                     router.refresh();
                 }
-            } else {
-                toastError(result.message || "An error occurred while creating your account. Please try again.");
+            } catch (error) {
+                toastError(error instanceof Error ? error.message : "An error occurred while creating your account. Please try again.");
             }
         });
     }

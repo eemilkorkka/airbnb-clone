@@ -5,16 +5,16 @@ import {
     InputGroupInput,
     InputGroupText
 } from "@/components/ui/input-group";
+
 import { X } from "lucide-react";
 
-interface DateInputProps {
-    value: string;
+interface DateInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
     title: string;
     open: boolean;
     onClear: () => void;
 }
 
-export const DateInput = ({ value, title, open, onClear }: DateInputProps) => {
+export const DateInput = ({ title, open, onClear, ...props }: DateInputProps) => {
     
     const handleClear = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
@@ -27,9 +27,9 @@ export const DateInput = ({ value, title, open, onClear }: DateInputProps) => {
                 type="text"
                 placeholder="Add date"
                 className="hover:cursor-pointer"
-                value={value}
+                {...props}
             />
-            {open && value && (
+            {open && props.value && (
                 <InputGroupAddon align="inline-end" className="absolute right-1 top-1/2 -translate-y-1/2 hover:cursor-pointer">
                     <InputGroupButton
                         size="icon-xs"

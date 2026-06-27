@@ -22,7 +22,9 @@ type ListingReservationContextType = {
     setCheckOutDate: (date: Date | null) => void;
     dateRange: DateRange | undefined;
     setDateRange: (range: DateRange | undefined) => void;
-};
+    numberOfNights: number;
+    bookedDates: { checkIn: Date; checkOut: Date }[];
+}
 
 export const ListingReservationContext = createContext<ListingReservationContextType | null>(null);
 
@@ -36,7 +38,12 @@ export const useListingReservationContext = () => {
     return context;
 }
 
-export const ListingReservationProvider = ({ children }: { children: React.ReactNode }) => {
+interface ListingReservationProviderProps {
+    children: React.ReactNode;
+    bookedDates: { checkIn: Date; checkOut: Date }[];
+}
+
+export const ListingReservationProvider = ({ children, bookedDates }: ListingReservationProviderProps) => {
     const [checkInDate, setCheckInDate] = useQueryState("check-in", parseAsDate);
     const [checkOutDate, setCheckOutDate] = useQueryState("check-out", parseAsDate);
 
@@ -50,6 +57,10 @@ export const ListingReservationProvider = ({ children }: { children: React.React
             ? { from: checkInDate ?? undefined, to: checkOutDate ?? undefined }
             : undefined;
 
+    const numberOfNights = checkInDate && checkOutDate
+        ? Math.ceil((checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24))
+        : 0;
+
     return (
         <ListingReservationContext.Provider value={{
             checkInDate,
@@ -57,7 +68,9 @@ export const ListingReservationProvider = ({ children }: { children: React.React
             dateRange,
             setCheckInDate,
             setCheckOutDate,
-            setDateRange
+            setDateRange,
+            numberOfNights,
+            bookedDates,
         }}>
             {children}
         </ListingReservationContext.Provider>

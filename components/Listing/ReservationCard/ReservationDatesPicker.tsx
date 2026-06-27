@@ -1,5 +1,4 @@
 import { Separator } from "../../ui/separator";
-import { useState } from "react";
 import { format } from "date-fns";
 
 import {
@@ -13,25 +12,31 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { useListingReservationContext } from "@/context/ListingReservationContext";
-import { DateRangePicker } from "@/components/ui/custom/DateRangePicker";
+import { DateRangePicker } from "@/components/Listing/ReservationCalendar/DateRangePicker";
 import { DateInput } from "./DateInput";
 
-export const ReservationDatesPicker = ({ numberOfNights }: { numberOfNights: number }) => {
-    const [open, setOpen] = useState(false);
+interface ReservationDatesPickerProps {
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+}
 
+export const ReservationDatesPicker = ({ open, onOpenChange}: ReservationDatesPickerProps) => {
     const {
         dateRange,
-        setDateRange
+        setDateRange,
+        numberOfNights,
+        bookedDates
     } = useListingReservationContext();
 
     return (
-        <Popover open={open} onOpenChange={setOpen}>
+        <Popover open={open} onOpenChange={onOpenChange}>
             <PopoverTrigger className="flex rounded-lg" nativeButton={false} render={
                 <div className={open ? "ring-2" : undefined}>
                     <DateInput
                         title="CHECK-IN"
                         value={dateRange?.from ? format(dateRange.from, "M/d/yy") : ""}
                         open={open}
+                        name="check-in"
                         onClear={() => setDateRange(undefined)}
                     />
                     <Separator orientation="vertical" className="bg-foreground !w-[0.5px]" />
@@ -39,6 +44,7 @@ export const ReservationDatesPicker = ({ numberOfNights }: { numberOfNights: num
                         title="CHECK-OUT"
                         value={dateRange?.to ? format(dateRange.to, "M/d/yy") : ""}
                         open={open}
+                        name="check-out"
                         onClear={() => setDateRange(undefined)}
                     />
                 </div>
@@ -57,8 +63,8 @@ export const ReservationDatesPicker = ({ numberOfNights }: { numberOfNights: num
                             : "Add your travel dates for exact pricing"}
                     </PopoverDescription>
                 </PopoverHeader>
-                <DateRangePicker dateRange={dateRange} onDateRangeSelect={setDateRange}>
-                    <Button onClick={() => setOpen(false)}>Close</Button>
+                <DateRangePicker dateRange={dateRange} onDateRangeSelect={setDateRange} bookedDates={bookedDates}>
+                    <Button onClick={() => onOpenChange(false)}>Close</Button>
                 </DateRangePicker>
             </PopoverContent>
         </Popover>

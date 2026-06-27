@@ -24,7 +24,7 @@ export const GalleryDialog = ({ photos }: { photos: Photo[] }) => {
             <DialogOverlay className="supports-backdrop-filter:backdrop-blur-xs" />
             <DialogContent className="w-fit h-fit p-0 backdrop-blur rounded-lg overflow-hidden" showCloseButton={false}>
                 <DialogHeader className="absolute top-4 right-4 z-50">
-                    <Button className="rounded-full size-8" onClick={() => router.back()}>
+                    <Button className="rounded-full size-8" onClick={router.back}>
                         <X />
                     </Button>
                 </DialogHeader>

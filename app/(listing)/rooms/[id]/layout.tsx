@@ -1,7 +1,6 @@
 import { Footer } from "@/components/Footer/Footer";
 import { Header } from "@/components/Header/Header";
 import { HeaderSearchWrapper } from "@/components/Header/HeaderSearch/HeaderSearchWrapper";
-import { ListingReservationProvider } from "@/context/ListingReservationContext";
 
 export default function ListingLayout({
     children,
@@ -11,7 +10,7 @@ export default function ListingLayout({
     modal: React.ReactNode;
 }>) {
     return (
-        <ListingReservationProvider>
+        <div>
             <Header className="relative">
                 <HeaderSearchWrapper />
             </Header>
@@ -20,6 +19,6 @@ export default function ListingLayout({
                 {modal}
             </main>
             <Footer />
-        </ListingReservationProvider>
+        </div>
     );
 }

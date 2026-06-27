@@ -1,19 +1,16 @@
 "use client";
 
 import { useListingReservationContext } from "@/context/ListingReservationContext";
-import { DateRangePicker } from "../ui/custom/DateRangePicker";
-import { useSearchParams } from "next/navigation";
+import { DateRangePicker } from "./DateRangePicker";
 import { format } from "date-fns/format";
 
 export const ReservationCalendar = () => {
-    const { dateRange, setDateRange } = useListingReservationContext();
-    const searchParams = useSearchParams();
-    const checkInValue = searchParams.get("check-in");
-    const checkOutValue = searchParams.get("check-out");
-
-    const checkInDate = new Date(checkInValue ?? "");
-    const checkOutDate = new Date(checkOutValue ?? "");
-    const numberOfNights = Math.ceil((checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24));
+    const { 
+        dateRange, 
+        setDateRange, 
+        numberOfNights, 
+        bookedDates 
+    } = useListingReservationContext();
 
     return (
         <>
@@ -29,7 +26,11 @@ export const ReservationCalendar = () => {
                         : "Add your travel dates for exact pricing"}
                 </div>
             </div>
-            <DateRangePicker dateRange={dateRange} onDateRangeSelect={setDateRange} />
+            <DateRangePicker
+                dateRange={dateRange}
+                onDateRangeSelect={setDateRange}
+                bookedDates={bookedDates}
+            />
         </>
     );
 }

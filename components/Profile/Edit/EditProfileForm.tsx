@@ -48,11 +48,11 @@ export const EditProfileForm = () => {
     const [aboutMe, setAboutMe] = useState(user?.aboutMe ?? "");
     const [inputDialogOpen, setInputDialogOpen] = useState(false);
     const [interestsDialogOpen, setInterestsDialogOpen] = useState(false);
-    
+
     const [selectedProfilePicture, setSelectedProfilePicture] = useState<File | null>(null);
     const profilePicturePickerRef = React.useRef<HTMLInputElement>(null);
     const avatarPreview = selectedProfilePicture ? URL.createObjectURL(selectedProfilePicture) : user?.image ?? DEFAULT_PFP_URL;
-    
+
     const handleButtonClick = (button: ButtonItem) => {
         setActiveDialogItem(DIALOG_ITEMS.find((item) => item.id === button.id) || null);
         setInputDialogOpen(true);
@@ -61,7 +61,7 @@ export const EditProfileForm = () => {
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
-        
+
         setSelectedProfilePicture(file);
     }
 
@@ -90,7 +90,7 @@ export const EditProfileForm = () => {
             }
 
             const publicUrl = `${process.env.NEXT_PUBLIC_SUPABASE_PROFILES_BUCKET_URL}/${data.path}`;
-            
+
             patchOperations.push({
                 "op": "add",
                 "path": "/image",
@@ -98,18 +98,18 @@ export const EditProfileForm = () => {
             });
         }
 
-        const response = await patch(
-            session?.access_token || "",
-            session?.user.id || "",
-            patchOperations,
-        );
+        try {
+            await patch(
+                session?.access_token || "",
+                session?.user.id || "",
+                patchOperations,
+            );
 
-        if (!response.ok) {
-            toastError("Something went wrong");
-        } else {
             toastSuccess("Success!");
             queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
             router.push("/users/profile");
+        } catch (error) {
+            toastError(error instanceof Error ? error.message : "An unexpected error occurred.");
         }
     }
 
