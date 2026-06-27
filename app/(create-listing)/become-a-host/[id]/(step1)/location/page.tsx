@@ -35,7 +35,7 @@ export default async function LocationPage() {
         >
             <div className="space-y-2">
                 <h1 className="text-3xl font-semibold">Where is your place located?</h1>
-                <p className="text-lg text-muted-foreground">Your address is only shared with guests after they've made a reservation.</p>
+                <p className="text-lg text-muted-foreground">Your address is only shared with guests after they&apos;ve made a reservation.</p>
             </div>
             <Location />
         </ViewTransition>

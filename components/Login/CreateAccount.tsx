@@ -6,7 +6,7 @@ import { toastError, toastSuccess } from "@/lib/toast";
 import { createClient } from "@/lib/supabase/browser-client";
 import { Spinner } from "../ui/spinner";
 import { CardHeader } from "@/components/ui/card";
-import { Input } from "@/components/Input";
+import { Input } from "@/components/ui/custom/Input";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field"
 import { CreateUserDto } from "@/types/User";
@@ -15,7 +15,7 @@ import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { createAccountFormSchema } from "@/lib/schema";
-import { PasswordInput } from "../PasswordInput";
+import { PasswordInput } from "../ui/custom/PasswordInput";
 
 interface CreateAccountFormProps {
     Id?: string | undefined;
@@ -79,7 +79,7 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
     return (
         <div className="overflow-y-auto">
             <CardHeader className="mt-8">
-                <h1 className="text-2xl font-semibold text-center">Let's create your account</h1>
+                <h1 className="text-2xl font-semibold text-center">Let&apos;s create your account</h1>
                 <p className="text-muted-foreground text-center text-base">
                     This information is required to book or host.
                 </p>

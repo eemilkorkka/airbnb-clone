@@ -1,14 +1,6 @@
-import { DateRange } from "react-day-picker";
 import { Separator } from "../../ui/separator";
 import { useState } from "react";
-import { format, isValid, parse } from "date-fns";
-
-import {
-    InputGroup,
-    InputGroupAddon,
-    InputGroupInput,
-    InputGroupText
-} from "../../ui/input-group";
+import { format } from "date-fns";
 
 import {
     Popover,
@@ -16,65 +8,39 @@ import {
     PopoverHeader,
     PopoverTrigger,
     PopoverTitle,
+    PopoverDescription,
 } from "@/components/ui/popover";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { Calendar } from "@/components/ui/calendar"
 import { Button } from "@/components/ui/button";
-import { createParser, useQueryState } from "nuqs";
-
-export const parseAsShortDate = createParser({
-    parse(value: string) {
-        const parsed = parse(value, "yyyy/MM/dd", new Date());
-        return isValid(parsed) ? parsed : null;
-    },
-    serialize(date: Date) {
-        return format(date, "yyyy/MM/dd");
-    },
-});
+import { useListingReservationContext } from "@/context/ListingReservationContext";
+import { DateRangePicker } from "@/components/ui/custom/DateRangePicker";
+import { DateInput } from "./DateInput";
 
 export const ReservationDatesPicker = ({ numberOfNights }: { numberOfNights: number }) => {
     const [open, setOpen] = useState(false);
-    const [checkInDate, setCheckInDate] = useQueryState("check-in", parseAsShortDate);
-    const [checkOutDate, setCheckOutDate] = useQueryState("check-out", parseAsShortDate);
 
-    const dateRange: DateRange | undefined =
-        checkInDate || checkOutDate
-            ? { from: checkInDate ?? undefined, to: checkOutDate ?? undefined }
-            : undefined;
-
-    const setDateRange = (range: DateRange | undefined) => {
-        setCheckInDate(range?.from ?? null);
-        setCheckOutDate(range?.to ?? null);
-    }
+    const {
+        dateRange,
+        setDateRange
+    } = useListingReservationContext();
 
     return (
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger className="flex rounded-lg" nativeButton={false} render={
                 <div className={open ? "ring-2" : undefined}>
-                    <InputGroup className="border-none !ring-0">
-                        <InputGroupInput
-                            type="text"
-                            placeholder="Add date"
-                            className="hover:cursor-pointer"
-                            value={dateRange?.from ? format(dateRange.from, "M/d/yy") : ""}
-                        />
-                        <InputGroupAddon align="block-start" className="hover:cursor-pointer">
-                            <InputGroupText className="text-xs text-foreground">CHECK-IN</InputGroupText>
-                        </InputGroupAddon>
-                    </InputGroup>
+                    <DateInput
+                        title="CHECK-IN"
+                        value={dateRange?.from ? format(dateRange.from, "M/d/yy") : ""}
+                        open={open}
+                        onClear={() => setDateRange(undefined)}
+                    />
                     <Separator orientation="vertical" className="bg-foreground !w-[0.5px]" />
-                    <InputGroup className="border-none !ring-0">
-                        <InputGroupInput
-                            type="text"
-                            placeholder="Add date"
-                            className="hover:cursor-pointer"
-                            value={dateRange?.to ? format(dateRange.to, "M/d/yy") : ""}
-                        />
-                        <InputGroupAddon align="block-start" className="hover:cursor-pointer">
-                            <InputGroupText className="text-xs text-foreground">CHECKOUT</InputGroupText>
-                        </InputGroupAddon>
-                    </InputGroup>
+                    <DateInput
+                        title="CHECK-OUT"
+                        value={dateRange?.to ? format(dateRange.to, "M/d/yy") : ""}
+                        open={open}
+                        onClear={() => setDateRange(undefined)}
+                    />
                 </div>
             }>
             </PopoverTrigger>
@@ -85,31 +51,15 @@ export const ReservationDatesPicker = ({ numberOfNights }: { numberOfNights: num
                             ? `${numberOfNights} nights`
                             : "Select dates"}
                     </PopoverTitle>
-                    <div className="text-muted-foreground">
+                    <PopoverDescription>
                         {dateRange?.from && dateRange?.to
                             ? `${format(dateRange.from, "MMM dd")}, ${dateRange.from.getFullYear()} - ${format(dateRange.to, "MMM dd")}, ${dateRange.to.getFullYear()}`
                             : "Add your travel dates for exact pricing"}
-                    </div>
+                    </PopoverDescription>
                 </PopoverHeader>
-                <Card className="mx-auto w-fit p-0 m-0 ring-0">
-                    <CardContent className="p-0">
-                        <Calendar
-                            mode="range"
-                            defaultMonth={dateRange?.from}
-                            selected={dateRange}
-                            onSelect={setDateRange}
-                            numberOfMonths={2}
-                            disabled={(date) => date < new Date()}
-                            className="p-0"
-                        />
-                    </CardContent>
-                </Card>
-                <div className="flex justify-end gap-2">
-                    <Button variant="ghost" onClick={() => setDateRange(undefined)}>
-                        Clear dates
-                    </Button>
+                <DateRangePicker dateRange={dateRange} onDateRangeSelect={setDateRange}>
                     <Button onClick={() => setOpen(false)}>Close</Button>
-                </div>
+                </DateRangePicker>
             </PopoverContent>
         </Popover>
     );

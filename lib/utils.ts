@@ -15,3 +15,8 @@ export async function fileFromUrl(url: string, filename: string): Promise<File> 
   const blob = await response.blob();
   return new File([blob], filename, { type: blob.type });
 }
+
+export const getCurrencySymbol = (currencyCode: string): string => {
+  return (0).toLocaleString("en", { style: "currency", currency: currencyCode, minimumFractionDigits: 0 })
+    .replace(/\d/g, "").trim();
+}

@@ -36,7 +36,7 @@ export default async function FloorPlanPage() {
             <div className="max-w-xl w-full flex flex-col justify-center">
                 <div className="space-y-2">
                     <h1 className="text-3xl font-semibold">Share some basics about your place</h1>
-                    <p className="text-lg text-muted-foreground">You'll add more details later, like bed types.</p>
+                    <p className="text-lg text-muted-foreground">You&apos;ll add more details later, like bed types.</p>
                 </div>
                 <FloorPlan />
             </div>

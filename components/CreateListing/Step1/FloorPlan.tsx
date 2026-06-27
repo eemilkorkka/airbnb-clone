@@ -1,6 +1,6 @@
 "use client";
 
-import { Counter } from "@/components/Counter";
+import { Counter } from "@/components/ui/custom/Counter";
 import { useActionState, useState } from "react";
 import addFloorPlan from "@/app/actions/become-a-host/step1/addFloorPlan";
 import { useParams } from "next/navigation";
@@ -32,6 +32,7 @@ export const FloorPlan = () => {
                     onIncrement={() => setGuests(guests + 1)}
                     onDecrement={() => setGuests(guests - 1)}
                     maxValue={16}
+                    showSuffix={true}
                 />
             </div>
             <div className="py-6 border-b flex items-center justify-between">

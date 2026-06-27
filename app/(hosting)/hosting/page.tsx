@@ -23,8 +23,8 @@ export default async function Hosting() {
                 <div className="max-w-sm flex flex-col gap-6 items-center mx-auto">
                     <Image src={book} alt="Book" width={260} height={260} />
                     <div className="space-y-2 max-w-xs">
-                        <h1 className="text-center text-3xl font-semibold">You don't have <br /> any reservations</h1>
-                        <p className="text-center text-xl text-muted-foreground">To get booked, you'll need to complete and publish your listing.</p>
+                        <h1 className="text-center text-3xl font-semibold">You don&apos;t have <br /> any reservations</h1>
+                        <p className="text-center text-xl text-muted-foreground">To get booked, you&apos;ll need to complete and publish your listing.</p>
                     </div>
                     <form action={createListing}> 
                         <Button type="submit" variant="secondary" className="w-60 py-5">Complete your listing</Button>

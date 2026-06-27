@@ -1,8 +1,8 @@
 import { getListingById } from "@/api/listings";
-import { PhotoGrid } from "@/components/Listing/PhotoGrid";
+import { PhotoGrid } from "@/components/Listing/PhotoGrid/PhotoGrid";
 import { Avatar } from "@/components/User/Avatar";
 import { Button } from "@/components/ui/button";
-import { Globe, Heart, Languages, Share } from "lucide-react";
+import { Globe, Heart, Languages } from "lucide-react";
 import { formatDistance } from 'date-fns';
 import { ALL_AMENITIES } from "@/constants/amenities";
 import { ReservationCard } from "@/components/Listing/ReservationCard/ReservationCard";
@@ -10,16 +10,19 @@ import { ListingMap } from "@/components/Listing/ListingMap";
 import { Separator } from "@/components/ui/separator";
 import { ProfileCard } from "@/components/Profile/ProfileCard";
 import { Metadata } from "next";
+import { ReservationCalendar } from "@/components/Listing/ReservationCalendar";
+import { ShareButton } from "@/components/Listing/ShareButton";
 
 export async function generateMetadata(
     { params }: { params: Promise<{ id: string }> }
 ): Promise<Metadata> {
-    const { id } = await params
+    const { id } = await params;
 
     const listing = await getListingById(id);
 
     return {
         title: listing.title,
+        description: listing.description,
     }
 }
 
@@ -32,10 +35,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             <div className="hidden md:flex justify-between items-center">
                 <h1 className="text-2xl font-semibold">{listing.title}</h1>
                 <div>
-                    <Button variant="ghost">
-                        <Share />
-                        <span className="underline">Share</span>
-                    </Button>
+                    <ShareButton />
                     <Button variant="ghost">
                         <Heart />
                         <span className="underline">Save</span>
@@ -69,12 +69,18 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                                         {amenity}
                                     </div>
                                 ))}
+                                {listing.amenities.length > 10 && (
+                                    <Button variant="secondary" className="mt-4 w-fit p-5">Show all {listing.amenities.length} amenities</Button>
+                                )}
                             </div>
+                        </div>
+                        <div className="py-6 space-y-4">
+                            <ReservationCalendar />
                         </div>
                     </div>
                 </div>
                 <div className="flex-1 ml-25 mt-6">
-                    <ReservationCard {...listing} />
+                    <ReservationCard listing={listing} />
                 </div>
             </div>
             <Separator className="my-2" />

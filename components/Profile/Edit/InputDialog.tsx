@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dialog";
 
 import { Item } from "./EditProfileForm";
-import { Input } from "@/components/Input";
+import { Input } from "@/components/ui/custom/Input";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/browser-client";
 import { toastError } from "@/lib/toast";

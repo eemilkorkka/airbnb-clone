@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Plus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { MediaUpload } from "@/components/MediaUpload";
+import { MediaUpload } from "@/components/ui/custom/MediaUpload";
 import { Spinner } from "@/components/ui/spinner";
 import { toastError } from "@/lib/toast";
 import { ListingMutationResponse } from "@/types/Listing";

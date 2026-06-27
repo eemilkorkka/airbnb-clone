@@ -1,18 +1,21 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { User } from "@/types/User";
-import { OwnAvatar } from "../User/OwnAvatar";
 import { Separator } from "../ui/separator";
+import { Avatar } from "../User/Avatar";
 
 interface ProfileCardProps {
     user: User | null | undefined;
 }
 
 export const ProfileCard = ({ user }: ProfileCardProps) => {
+
+    if (!user) return null;
+
     return (
         <Card className="w-full max-w-90 py-6 shadow-lg ring-neutral-100 rounded-2xl justify-center">
             <CardContent className="flex flex-row gap-6">
                 <div className="flex flex-2 flex-col items-center justify-center gap-4">
-                    <OwnAvatar size="2xl" />
+                    <Avatar href="/" user={user} size="2xl" />
                     <h2 className="text-2xl font-bold">{user?.firstName}</h2>
                 </div>
                 <div className="flex-1 flex flex-col items-start gap-2">

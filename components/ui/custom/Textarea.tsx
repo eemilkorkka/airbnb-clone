@@ -19,7 +19,9 @@ export const Textarea = ({ className, parentClassName, ...props }: TextareaProps
             setTextLength(e.target.value.length);
         }
 
-        props.onChange && props.onChange(e);
+       if (props.onChange) {
+            props.onChange(e);
+        }
     }
     
     return (

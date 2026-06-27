@@ -3,14 +3,14 @@
 import { useSearchParams } from "next/navigation";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "../../ui/input-group";
 import { ReservationDatesPicker } from "./ReservationDatesPicker";
 import { isWeekend } from "date-fns";
 import { countryCodes, countryToCurrency } from "@/constants/regions";
 import { Listing } from "@/types/Listing";
-import { cn } from "@/lib/utils";
+import { cn, getCurrencySymbol } from "@/lib/utils";
+import { GuestsPopover } from "./GuestsPopover";
 
-export const ReservationCard = (listing: Listing) => {
+export const ReservationCard = ({ listing }: { listing: Listing }) => {
     const searchParams = useSearchParams();
     const checkInValue = searchParams.get("check-in");
     const checkOutValue = searchParams.get("check-out");
@@ -36,8 +36,7 @@ export const ReservationCard = (listing: Listing) => {
             }
         }
 
-        const symbol = (0).toLocaleString("en", { style: "currency", currency: currency, minimumFractionDigits: 0 })
-            .replace(/\d/g, "").trim();
+        const symbol = getCurrencySymbol(currency);
 
         return `${symbol}${totalPrice}`;
     }
@@ -50,15 +49,7 @@ export const ReservationCard = (listing: Listing) => {
             <CardContent>
                 <div className="border border-foreground rounded-lg">
                     <ReservationDatesPicker numberOfNights={numberOfNights} />
-                    <InputGroup className="border-t border-t-foreground rounded-b-lg rounded-t-none focus-within:!rounded-lg !ring-black has-[[data-slot=input-group-control]:focus-visible]:ring-2">
-                        <InputGroupInput
-                            type="text"
-                            defaultValue="1 guest"
-                        />
-                        <InputGroupAddon align="block-start">
-                            <InputGroupText className="text-xs text-foreground">GUESTS</InputGroupText>
-                        </InputGroupAddon>
-                    </InputGroup>
+                    <GuestsPopover maxGuestCount={listing.guests} />
                 </div>
             </CardContent>
             <CardFooter className="bg-transparent border-none">

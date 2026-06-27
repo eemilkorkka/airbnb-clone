@@ -56,7 +56,7 @@ export const SetPrice = ({ title, price, onChange }: PriceDialogProps) => {
             <span className="text-3xl font-semibold">{currency}</span>
             <input
                 type="number"
-                value={price}
+                value={price.toString()}
                 onChange={(e) => {
                     const newValue = Number(e.target.value);
                     onChange(newValue);

@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/Input";
+import { Input } from "@/components/ui/custom/Input";
 import Image from "next/image";
 import AirbnbSymbol from "../../public/Airbnb_Symbol_0.svg";
 import { useState, useTransition } from "react";
@@ -96,7 +96,7 @@ export const LoginForm = () => {
                                 onChange={(e) => setEmail(e.target.value)}
                             />
                             <p className="hidden group-focus-within:inline text-muted-foreground text-sm">
-                                We'll send a confirmation code by email.
+                                We&apos;ll send a confirmation code by email.
                             </p>
                         </div>
                         <Button disabled={isPending} type="submit" className="w-full py-5.5 bg-airbnb">

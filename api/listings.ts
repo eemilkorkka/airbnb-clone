@@ -1,5 +1,5 @@
 import { API_URL } from "@/constants/general";
-import { Listing } from "@/types/Listing";
+import { Listing, Photo } from "@/types/Listing";
 import { PatchDocument } from "@/types/PatchDocument";
 
 export async function getListings(): Promise<Listing[]> {
@@ -12,7 +12,7 @@ export async function getListings(): Promise<Listing[]> {
 
 export async function getListingById(listingId: string): Promise<Listing> {
     const response = await fetch(`${API_URL}/listings/${listingId}`, {
-        next: { tags: [`listing-${listingId}`] }
+        next: { tags: [`listing-${listingId}`] },
     });
 
     return response.json();
@@ -29,4 +29,12 @@ export function editListing(listingId: string, patchDocument: PatchDocument[], b
     });
 
     return response;
+}
+
+export async function getPhotosByListingId(listingId: string): Promise<Photo[]> {
+    const response = await fetch(`${API_URL}/listings/${listingId}/photos`, {
+        next: { tags: [`listing-${listingId}-photos`] },
+    });
+
+    return response.json();
 }

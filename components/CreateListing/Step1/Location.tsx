@@ -1,7 +1,7 @@
 "use client";
 
 import { Field, FieldGroup } from "@/components/ui/field";
-import { Input } from "@/components/Input";
+import { Input } from "@/components/ui/custom/Input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { ISO_COUNTRIES } from "@/constants/regions";
 import { useActionState, useEffect, useState } from "react";

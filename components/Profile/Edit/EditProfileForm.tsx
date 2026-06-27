@@ -9,7 +9,7 @@ import { useUser } from "@/hooks/useUser";
 import { OptionalUserInfo } from "@/types/User";
 import { cn, toDecade } from "@/lib/utils";
 import { ChevronRight } from 'lucide-react';
-import { Textarea } from "@/components/Textarea";
+import { Textarea } from "@/components/ui/custom/Textarea";
 import { InterestsDialog } from "./InterestsDialog";
 import { EditProfileFormSubmit } from "./EditProfileFormSubmit";
 import { createClient } from "@/lib/supabase/browser-client";

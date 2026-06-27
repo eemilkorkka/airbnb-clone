@@ -2,7 +2,7 @@ import { InputHTMLAttributes, useState } from "react";
 import { CircleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Input as ShadcnInput } from "@/components/ui/input";
-import { FieldError } from "./ui/field";
+import { FieldError } from "../field";
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     label?: string;
@@ -19,7 +19,9 @@ export const Input = ({ error, label, children, ...props }: InputProps) => {
             setTextLength(e.target.value.length);
         }
 
-        props.onChange && props.onChange(e);
+        if (props.onChange) {
+            props.onChange(e);
+        }
     }
 
     return (

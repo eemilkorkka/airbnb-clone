@@ -15,10 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: {
-        template: "%s - Airbnb Clone",
-        default: "Airbnb Clone",
-    },
+  title: {
+    template: "%s - Airbnb Clone",
+    default: "Airbnb Clone",
+  },
 }
 
 export default function RootLayout({

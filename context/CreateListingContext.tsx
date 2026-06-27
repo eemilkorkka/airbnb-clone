@@ -1,7 +1,7 @@
 'use client'
 
-import { Listing } from '@/types/Listing'
-import React, { createContext, use, useContext, useState } from 'react'
+import { Listing } from '@/types/Listing';
+import React, { createContext, use, useContext, useState } from 'react';
 
 type CreateListingContextType = {
     listing: Listing;

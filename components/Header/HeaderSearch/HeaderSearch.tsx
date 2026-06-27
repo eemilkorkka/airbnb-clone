@@ -163,14 +163,13 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
 
             {activeTabEl && <ActiveIndicator activeTab={activeTabEl} />}
 
-            {activeTabId && (
-                <div className="w-full h-full absolute top-19">
-                    {window.scrollY > 0 || isListingPage && createPortal(
-                        <div className="fixed inset-0 bg-black/20 z-20" />,
-                        document.body
-                    )}
-                </div>
-            )}
+            {activeTabId &&
+                (window.scrollY > 0 || isListingPage) &&
+                createPortal(
+                    <div className="fixed inset-0 bg-black/20 z-20" />,
+                    document.body
+                )
+            }
         </div>
     );
 };

@@ -1,4 +1,11 @@
-import { MapControls, Map, MapMarker, MarkerContent, MarkerPopup } from "@/components/ui/map";
+import { 
+    MapControls, 
+    Map, 
+    MapMarker, 
+    MarkerContent, 
+    MarkerPopup 
+} from "@/components/ui/map";
+
 import { Home } from "lucide-react";
 import { Card } from "../ui/card";
 import { cn } from "@/lib/utils";

@@ -18,7 +18,7 @@ export const Header = async ({ children, className }: HeaderProps) => {
             <Logo />
             {children}
             <div className="flex gap-2 items-center">
-                <HeaderLink user={user} />
+                <HeaderLink isLoggedIn={!!user} />
                 {user && <OwnAvatar key={user.id} />}
                 <HamburgerPopover />
             </div>
