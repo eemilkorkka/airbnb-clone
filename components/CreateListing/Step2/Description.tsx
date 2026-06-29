@@ -12,7 +12,7 @@ export const Description = () => {
     const params = useParams();
     const { listing } = useCreateListing();
 
-    const [description, setDescription] = useState(listing.description ?? "");
+    const [description, setDescription] = useState(listing?.description ?? "");
 
     const addDescriptionAction = addDescription.bind(null, params.id as string);
     const [state, action] = useActionState(addDescriptionAction, initialState);

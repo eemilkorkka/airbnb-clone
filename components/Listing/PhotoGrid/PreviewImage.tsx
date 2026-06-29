@@ -14,7 +14,7 @@ export const PreviewImage = ({ id, src, className }: PreviewImageProps) => {
             <Image
                 src={src}
                 fill
-                alt="listing"
+                alt="Listing photo"
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className={cn("object-cover md:min-h-100 hover:brightness-90", className)}
             />

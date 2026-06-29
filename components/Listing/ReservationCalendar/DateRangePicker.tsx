@@ -1,7 +1,7 @@
 import { Button } from "../../ui/button";
 import { Calendar } from "../../ui/calendar"
 import { Card, CardContent } from "../../ui/card"
-import { startOfDay } from "date-fns";
+import { startOfDay, startOfToday } from "date-fns";
 import { DateRange } from "react-day-picker";
 
 interface RangePickerProps {
@@ -28,7 +28,7 @@ export const DateRangePicker = ({ dateRange, children, bookedDates, onDateRangeS
                             const checkIn = startOfDay(new Date(bookedDate.checkIn));
                             const checkOut = startOfDay(new Date(bookedDate.checkOut));
 
-                            return currentDay >= checkIn && currentDay <= checkOut;
+                            return date < startOfToday() || currentDay >= checkIn && currentDay <= checkOut;
                         });
                     }}
                     className="p-0 w-full"

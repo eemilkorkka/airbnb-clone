@@ -1,0 +1,23 @@
+import { isWeekend } from "date-fns";
+
+export const getListingPrice = (checkInDate: Date, numberOfNights: number, priceWeekday: number, priceWeekend: number): number => {
+    let totalPrice = 0;
+    const currentDate = new Date(checkInDate);
+
+    for (let i = 0; i < numberOfNights; i++) {
+        currentDate.setDate(checkInDate.getDate() + i);
+
+        if (isWeekend(currentDate)) {
+            totalPrice += priceWeekend;
+        } else {
+            totalPrice += priceWeekday;
+        }
+    }
+
+    return totalPrice;
+}
+
+export const getNumberOfNights = (checkInDate: Date | null, checkOutDate: Date | null): number => {
+    if (!checkInDate || !checkOutDate) return 0;
+    return Math.ceil((checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24));
+}

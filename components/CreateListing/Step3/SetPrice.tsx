@@ -37,7 +37,7 @@ export const SetPrice = ({ title, price, onChange }: PriceDialogProps) => {
     const width = useWindowWidth();
     const [open, setOpen] = useState(false);
 
-    const countryCode = countryCodes[listing.location?.country ?? ""];
+    const countryCode = countryCodes[listing?.location?.country ?? ""];
     const currency = countryToCurrency[countryCode as keyof typeof countryToCurrency];
 
     const CardJSX = (

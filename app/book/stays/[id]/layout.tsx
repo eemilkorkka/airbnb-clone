@@ -1,0 +1,28 @@
+import { Logo } from "@/components/Header/Logo";
+import Link from "next/link";
+
+export default function BookingConfirmationLayout({
+    children,
+}: Readonly<{
+    children: React.ReactNode;
+}>) {
+    return (
+        <div>
+            <header className="p-6 border-b">
+                <Logo />
+            </header>
+            <main className="p-4 md:py-10 md:px-12">
+                {children}
+            </main>
+            <footer className="p-6 px-12 border-t bg-neutral-50">
+                <div className="flex items-center gap-2">
+                    <Link href="#">Privacy</Link>
+                    <span>·</span>
+                    <Link href="#">Terms</Link>
+                    <span>·</span>
+                    <Link href="#">Your privacy choices</Link>
+                </div>
+            </footer>
+        </div>
+    );
+}

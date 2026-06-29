@@ -12,9 +12,9 @@ import {
 } from "@/components/ui/carousel";
 
 import { useRouter } from "next/navigation";
-import { Photo } from "@/types/Listing";
 import { Button } from "../ui/button";
 import { X } from "lucide-react";
+import { Photo } from "@/types/Photo";
 
 export const GalleryDialog = ({ photos }: { photos: Photo[] }) => {
     const router = useRouter();
@@ -34,7 +34,7 @@ export const GalleryDialog = ({ photos }: { photos: Photo[] }) => {
                             <CarouselItem key={photo.id}>
                                 <Image
                                     src={photo.url}
-                                    alt="listing"
+                                    alt="Listing photo"
                                     width={800}
                                     height={600}
                                     className="w-full h-full"

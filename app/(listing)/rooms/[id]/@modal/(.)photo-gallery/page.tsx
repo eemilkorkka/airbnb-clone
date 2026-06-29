@@ -1,6 +1,6 @@
 import { getPhotosByListingId } from "@/api/listings";
 import { GalleryDialog } from "@/components/Listing/GalleryDialog";
-import { Photo } from "@/types/Listing";
+import { Photo } from "@/types/Photo";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;

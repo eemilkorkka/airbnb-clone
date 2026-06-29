@@ -15,12 +15,8 @@ export type Reservation = {
     updatedAt?: Date;
 }
 
-export type CreateReservationDTO = {
+export type ConfirmReservationMutation = {
     listingId: string;
-    checkIn: Date;
-    checkOut: Date;
-    guests: number;
-    adults: number;
-    children: number;
-    infants: number;
+    formData: FormData;
+    bearerToken: string;
 }

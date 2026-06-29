@@ -12,7 +12,7 @@ export const Title = () => {
     const params = useParams();
     const { listing } = useCreateListing();
 
-    const [title, setTitle] = useState(listing.title ?? "");
+    const [title, setTitle] = useState(listing?.title ?? "");
 
     const addTitleAction = addTitle.bind(null, params.id as string);
     const [state, action] = useActionState(addTitleAction, initialState);

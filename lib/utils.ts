@@ -1,4 +1,5 @@
 import { clsx, type ClassValue } from "clsx"
+import { isWeekend } from "date-fns/isWeekend";
 import { twMerge } from "tailwind-merge"
 
 export function cn(...inputs: ClassValue[]) {

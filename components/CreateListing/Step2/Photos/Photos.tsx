@@ -25,7 +25,7 @@ export const Photos = () => {
     const [state, action, pending] = useActionState(uploadPhotosAction, {
         success: false,
         error: "",
-        photoUrls: listing.photos.map(photo => photo.url) ?? [],
+        photoUrls: listing?.photos.map(photo => photo.url) ?? [],
     });
 
     const addPhotosAction = addPhotos.bind(null, params.id as string);

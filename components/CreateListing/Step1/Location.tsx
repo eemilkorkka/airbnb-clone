@@ -24,14 +24,14 @@ export const Location = () => {
     const [state, action] = useActionState(addLocationAction, initialState);
     useFormStateRedirect(state);
     
-    const [country, setCountry] = useState(listing.location?.country ?? "");
-    const [address, setAddress] = useState(listing.location?.address ?? "");
-    const [city, setCity] = useState(listing.location?.city ?? "");
+    const [country, setCountry] = useState(listing?.location?.country ?? "");
+    const [address, setAddress] = useState(listing?.location?.address ?? "");
+    const [city, setCity] = useState(listing?.location?.city ?? "");
     const debouncedAddress = useDebounce(address, 500);
     const debouncedCity = useDebounce(city, 500);
 
     const [longLat, setLongLat] = useState<[number, number] | null>(
-        listing.location?.longitude && listing.location?.latitude
+        listing?.location?.longitude && listing?.location?.latitude
             ? [listing.location.longitude, listing.location.latitude]
             : null
     );

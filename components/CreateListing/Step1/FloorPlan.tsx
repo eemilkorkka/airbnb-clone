@@ -12,9 +12,9 @@ export const FloorPlan = () => {
     const { listing } = useCreateListing();
     const params = useParams();
     
-    const [guests, setGuests] = useState(listing.guests ?? 1);
-    const [beds, setBeds] = useState(listing.beds ?? 1);
-    const [bathrooms, setBathrooms] = useState(listing.bathrooms ?? 1);
+    const [guests, setGuests] = useState(listing?.guests ?? 1);
+    const [beds, setBeds] = useState(listing?.beds ?? 1);
+    const [bathrooms, setBathrooms] = useState(listing?.bathrooms ?? 1);
 
     const addFloorPlanAction = addFloorPlan.bind(null, params.id as string);
     const [state, action] = useActionState(addFloorPlanAction, initialState);

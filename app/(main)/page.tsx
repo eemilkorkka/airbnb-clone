@@ -11,7 +11,6 @@ export default async function Home() {
           <Listing
             key={listing.id}
             listing={listing}
-            dates="Apr 23 - 25"
             rating="4.76"
           />
         ))}

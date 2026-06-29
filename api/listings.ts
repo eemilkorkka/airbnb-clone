@@ -1,6 +1,7 @@
 import { API_URL } from "@/constants/general";
-import { Listing, Photo } from "@/types/Listing";
+import { BookingConfirmationDTO, Listing } from "@/types/Listing";
 import { PatchDocument } from "@/types/PatchDocument";
+import { Photo } from "@/types/Photo";
 
 export async function getListings(): Promise<Listing[]> {
     const response = await fetch(`${API_URL}/listings`, {
@@ -51,4 +52,22 @@ export async function getPhotosByListingId(listingId: string): Promise<Photo[]> 
     });
 
     return response.json();
+}
+
+export async function getBookingConfirmationByListingId(listingId: string): Promise<BookingConfirmationDTO | null> {
+    const response = await fetch(`${API_URL}/listings/${listingId}/book/confirmation`, {
+        next: { tags: [`listing-${listingId}-booking-confirmation`] },
+    });
+
+    const result = await response.json();
+
+    if (response.status === 404 || response.status === 400) {
+        return null;
+    }
+
+    if (!response.ok) {
+        throw new Error(result.title || "Failed to fetch booking confirmation details");
+    }
+    
+    return result;
 }

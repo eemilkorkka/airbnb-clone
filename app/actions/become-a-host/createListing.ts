@@ -20,25 +20,18 @@ export default async function createListing() {
 
     const BASE_URL = `/become-a-host/${listing.id}`;
 
-    if (response.ok) {
-        if (!listing.structure && !listing.privacyType) {
-            return redirect(`${BASE_URL}/structure`);
-        } else if (listing.structure && !listing.privacyType) {
-            return redirect(`${BASE_URL}/privacy-type`);
-        } else if (listing.structure && listing.privacyType && !listing.location) {
-            return redirect(`${BASE_URL}/location`);
-        } else if (listing.structure && listing.privacyType && listing.location && (!listing.beds || !listing.bathrooms || !listing.guests)) {
-            return redirect(`${BASE_URL}/floor-plan`);
-        } else if (listing.structure && listing.privacyType && listing.location && listing.beds && listing.bathrooms && listing.guests && listing.amenities.length === 0) {
-            return redirect(`${BASE_URL}/amenities`);
-        } else if (listing.structure && listing.privacyType && listing.location && listing.beds && listing.bathrooms && listing.guests && listing.amenities.length > 0 && listing.photos.length === 0) {
-            return redirect(`${BASE_URL}/photos`);
-        } else if (listing.structure && listing.privacyType && listing.location && listing.beds && listing.bathrooms && listing.guests && listing.amenities.length > 0 && listing.photos.length > 0 && !listing.title) {
-            return redirect(`${BASE_URL}/title`);
-        } else if (listing.structure && listing.privacyType && listing.location && listing.beds && listing.bathrooms && listing.guests && listing.amenities.length > 0 && listing.photos.length > 0 && listing.title && !listing.description) {
-            return redirect(`${BASE_URL}/description`);
-        } else {
-            return redirect(`${BASE_URL}/finish-setup`);
-        }
-    }
+    const steps = [
+        { condition: !listing.structure, path: "structure" },
+        { condition: !listing.privacyType, path: "privacy-type" },
+        { condition: !listing.location, path: "location" },
+        { condition: !listing.beds || !listing.bathrooms || !listing.guests, path: "floor-plan" },
+        { condition: listing.amenities.length === 0, path: "amenities" },
+        { condition: listing.photos.length === 0, path: "photos" },
+        { condition: !listing.title, path: "title" },
+        { condition: !listing.description, path: "description" },
+        { condition: !listing.priceWeekday || !listing.priceWeekend, path: "pricing" },
+    ];
+
+    const failedStep = steps.find(step => step.condition);
+    return redirect(`${BASE_URL}/${failedStep ? failedStep.path : "finish-setup"}`);
 }

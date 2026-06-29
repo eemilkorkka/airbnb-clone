@@ -1,3 +1,4 @@
+import { Photo } from "./Photo";
 import { User } from "./User";
 
 export const initialState = {
@@ -40,16 +41,19 @@ type Location = {
     longitude: number;
 }
 
-export type Photo = {
-    id: string;
-    listingId: string;
-    url: string;
-    isCover: boolean;
-}
-
 export type ListingMutationResponse = {
     success: boolean;
     error?: string;
     redirectUrl?: string;
     photoUrls?: string[];
+}
+
+export type BookingConfirmationDTO = {
+    priceWeekday: number;
+    priceWeekend: number;
+    title: string;
+    coverPhotoUrl: string;
+    country: string;
+    city: string;
+    address: string;
 }

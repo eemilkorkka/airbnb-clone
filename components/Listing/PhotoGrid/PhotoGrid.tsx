@@ -1,8 +1,8 @@
-import { Photo } from "@/types/Listing";
 import { PreviewImage } from "./PreviewImage";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Images } from "lucide-react";
+import { Photo } from "@/types/Photo";
 
 interface PhotoGridProps {
     photos: Photo[];

@@ -1,5 +1,6 @@
 "use client";
 
+import { getNumberOfNights } from "@/lib/listing";
 import { format, isValid, parse } from "date-fns";
 import { createParser, useQueryState } from "nuqs";
 import { createContext, useContext } from "react";
@@ -57,9 +58,7 @@ export const ListingReservationProvider = ({ children, bookedDates }: ListingRes
             ? { from: checkInDate ?? undefined, to: checkOutDate ?? undefined }
             : undefined;
 
-    const numberOfNights = checkInDate && checkOutDate
-        ? Math.ceil((checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24))
-        : 0;
+    const numberOfNights = getNumberOfNights(checkInDate, checkOutDate);
 
     return (
         <ListingReservationContext.Provider value={{

@@ -15,8 +15,10 @@ export default function ListingLayout({
                 <HeaderSearchWrapper />
             </Header>
             <main className="p-4 md:py-10 md:px-12">
-                {children}
-                {modal}
+                <div className="space-y-6 max-w-6xl w-full mx-auto">
+                    {children}
+                    {modal}
+                </div>
             </main>
             <Footer />
         </div>

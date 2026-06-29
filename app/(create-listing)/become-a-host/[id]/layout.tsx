@@ -10,9 +10,12 @@ import { fileFromUrl } from "@/lib/utils";
 export default async function CreateListingLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
     const { id } = await params;
     const listingPromise = getListingById(id);
-    const photosPromise = listingPromise.then(listing => Promise.all(
-        listing.photos.map(photo => fileFromUrl(photo.url, `photo-${photo.id}.jpg`))
-    ));
+    const photosPromise = listingPromise.then(listing => {
+        if (!listing) return Promise.resolve([]);
+        return Promise.all(
+            listing.photos.map(photo => fileFromUrl(photo.url, `photo-${photo.id}.jpg`))
+        );
+    });
 
     return (
         <div className="min-h-screen flex flex-col justify-between">
