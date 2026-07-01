@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Globe, Languages } from "lucide-react";
 import { formatDistance } from 'date-fns';
 import { ALL_AMENITIES } from "@/constants/amenities";
-import { ReservationCard } from "@/components/Listing/ReservationCard/ReservationCard";
 import { ListingMap } from "@/components/Listing/ListingMap";
 import { Separator } from "@/components/ui/separator";
 import { ProfileCard } from "@/components/Profile/ProfileCard";
@@ -16,6 +15,9 @@ import { getBookedDatesByListingId } from "@/api/reservations";
 import { ListingReservationProvider } from "@/context/ListingReservationContext";
 import { notFound } from "next/navigation";
 import { SaveButton } from "@/components/Listing/SaveButton";
+import { getOwnWishlists } from "@/api/wishlists";
+import { getSession } from "@/lib/session";
+import { ReservationCard } from "@/components/Listing/ReservationCard/ReservationCard";
 
 export async function generateMetadata(
     { params }: { params: Promise<{ id: string }> }
@@ -32,9 +34,11 @@ export async function generateMetadata(
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
+    const session = await getSession();
     const listing = getListingById(id);
     const bookedDates = getBookedDatesByListingId(id);
-    const [listingData, bookedDatesData] = await Promise.all([listing, bookedDates]);
+    const wishlists = session?.access_token ? getOwnWishlists(session?.access_token || "") : Promise.resolve([]);
+    const [listingData, bookedDatesData, wishlistsData] = await Promise.all([listing, bookedDates, wishlists]);
 
     if (!listingData) {
         notFound();
@@ -46,7 +50,11 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                 <h1 className="text-2xl font-semibold">{listingData.title}</h1>
                 <div>
                     <ShareButton />
-                    <SaveButton />
+                    <SaveButton
+                        listingId={listingData.id}
+                        wishlists={wishlistsData}
+                        location={`${listingData.location.city}, ${listingData.location.country}`}
+                    />
                 </div>
             </div>
             <PhotoGrid photos={listingData.photos} />

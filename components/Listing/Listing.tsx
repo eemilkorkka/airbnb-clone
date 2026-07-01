@@ -1,37 +1,40 @@
 import Image from "next/image";
-import { Heart, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import Link from "next/link";
 import { Listing as ListingType } from "@/types/Listing";
 import { countryCodes, countryToCurrency } from "@/constants/regions";
 import { getCurrencySymbol } from "@/lib/utils";
+import { SaveButton } from "./SaveButton";
+import { Wishlist } from "@/types/Wishlist";
 
 interface ListingProps {
     listing: ListingType;
     rating: string;
+    wishlists: Wishlist[] | null;
 }
 
-export const Listing = ({ listing, rating }: ListingProps) => {
+export const Listing = ({ listing, rating, wishlists }: ListingProps) => {
     const countryCode = countryCodes[listing.location.country];
     const currency = countryToCurrency[countryCode as keyof typeof countryToCurrency];
     const symbol = getCurrencySymbol(currency);
-
+    
     return (
         <Link href={`/rooms/${listing.id}`}>
             <div className="space-y-2">
                 <div className="relative">
                     <Image
-                        src={listing.photos.find(photo => photo.isCover)?.url ?? "/placeholder.png"}
+                        src={listing.photos.find(photo => photo.isCover)?.url ?? ""}
                         width={230}
                         height={230}
                         alt="listing"
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="rounded-3xl aspect-square object-cover"
                     />
-                    <Heart
-                        className="absolute right-3 top-3 size-6 text-white"
-                        strokeWidth="1.5"
-                        fill="black"
-                        fillOpacity="0.5"
+                    <SaveButton
+                        listingId={listing.id}
+                        iconOnly={true}
+                        wishlists={wishlists}
+                        location={`${listing.location.city}, ${listing.location.country}`}
                     />
                 </div>
                 <div>

@@ -1,8 +1,8 @@
-import { PreviewImage } from "./PreviewImage";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Images } from "lucide-react";
 import { Photo } from "@/types/Photo";
+import { PreviewImageBlur } from "./PreviewImageBlur";
 
 interface PhotoGridProps {
     photos: Photo[];
@@ -12,7 +12,7 @@ export const PhotoGrid = ({ photos }: PhotoGridProps) => {
     return (
         <div className="relative md:grid grid-cols-2 gap-2 md:rounded-2xl overflow-hidden md:min-h-100">
             <div className="relative aspect-square md:aspect-[4/3]">
-                <PreviewImage
+                <PreviewImageBlur
                     id={photos[0].listingId}
                     src={photos.find(photo => photo.isCover)?.url ?? "/placeholder.png"}
                     className="md:min-h-100"
@@ -24,7 +24,7 @@ export const PhotoGrid = ({ photos }: PhotoGridProps) => {
                     .slice(0, 4)
                     .map(photo => (
                         <div key={photo.id} className="relative h-full w-full overflow-hidden">
-                            <PreviewImage id={photo.listingId} src={photo.url} />
+                            <PreviewImageBlur id={photo.listingId} src={photo.url} />
                         </div>
                     ))}
             </div>

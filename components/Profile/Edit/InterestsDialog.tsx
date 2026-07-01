@@ -89,7 +89,7 @@ export const InterestsDialog = ({ open, initialInterests, onOpenChange }: Intere
 
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
-            <DialogContent className="rounded-2xl gap-8 sm:max-w-lg ring-0">
+            <DialogContent className="rounded-4xl gap-8 sm:max-w-lg ring-0">
                 {!showMore ? (
                     <DialogHeader className="pt-8 px-4">
                         <DialogTitle className="text-2xl">What are you into?</DialogTitle>

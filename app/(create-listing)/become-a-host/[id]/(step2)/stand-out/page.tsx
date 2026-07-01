@@ -1,4 +1,4 @@
-import { BottomNavigation } from "@/components/CreateListing/BottomNavigation";
+import { NextStepButton } from "@/components/CreateListing/NextStepButton";
 import { getUser } from "@/lib/user";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -53,6 +53,7 @@ export default async function StandOut() {
                     />
                 </div>
             </div>
+            <NextStepButton href="/amenities" />
         </ViewTransition>
     );
 }

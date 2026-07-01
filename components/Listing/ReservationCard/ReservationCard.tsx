@@ -1,8 +1,6 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Button } from "../../ui/button";
-import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ReservationDatesPicker } from "./ReservationDatesPicker";
 import { countryCodes, countryToCurrency } from "@/constants/regions";
 import { Listing } from "@/types/Listing";
@@ -13,6 +11,8 @@ import { useListingReservationContext } from "@/context/ListingReservationContex
 import { useUser } from "@/hooks/useUser";
 import { useRouter } from "next/navigation";
 import { getListingPrice } from "@/lib/listing";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 export const ReservationCard = ({ listing }: { listing: Listing }) => {
     const [reservationPopoverOpen, setReservationPopoverOpen] = useState(false);

@@ -45,7 +45,7 @@ export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetail
         }
     });
 
-    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
 

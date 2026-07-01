@@ -15,13 +15,15 @@ import { initialState } from "@/types/Listing";
 import { toastError } from "@/lib/toast";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 import { ListingMap } from "@/components/Listing/ListingMap";
+import { NextStepButton } from "../NextStepButton";
+import { CREATE_LISTING_FORM_ID } from "@/constants/general";
 
 export const Location = () => {
     const { listing } = useCreateListing();
     const params = useParams();
 
     const addLocationAction = addLocation.bind(null, params.id as string);
-    const [state, action] = useActionState(addLocationAction, initialState);
+    const [state, action, pending] = useActionState(addLocationAction, initialState);
     useFormStateRedirect(state);
     
     const [country, setCountry] = useState(listing?.location?.country ?? "");
@@ -58,7 +60,7 @@ export const Location = () => {
     }, [debouncedAddress, debouncedCity, country]);
 
     return (
-        <form id="create-listing-form" action={action} className="w-full max-w-xl mt-8">
+        <form id={CREATE_LISTING_FORM_ID} action={action} className="w-full max-w-xl mt-8">
             <div className="group relative">
                 <NativeSelect
                     size="lg"
@@ -117,6 +119,7 @@ export const Location = () => {
                 name="latitude"
                 defaultValue={longLat?.[1] || ""}
             />
+            <NextStepButton pending={pending} />
         </form>
     );
 }

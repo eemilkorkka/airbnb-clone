@@ -7,6 +7,8 @@ type CreateListingContextType = {
     listing: Listing | null;
     selectedPhotos: File[];
     setSelectedPhotos: React.Dispatch<React.SetStateAction<File[]>>;
+    bottomNavButtonsNode: HTMLDivElement | null;
+    setBottomNavButtonsNode?: (node: HTMLDivElement | null) => void;
 }
 
 export const CreateListingContext = createContext<CreateListingContextType | null>(null)
@@ -31,9 +33,10 @@ export default function CreateListingProvider({
     const listing = use(listingPromise);
     const photos = use(photosPromise);
     const [selectedPhotos, setSelectedPhotos] = useState<File[]>(photos);
+    const [bottomNavButtonsNode, setBottomNavButtonsNode] = useState<HTMLDivElement | null>(null);
 
     return (
-        <CreateListingContext value={{ listing, selectedPhotos, setSelectedPhotos }}>
+        <CreateListingContext value={{ listing, selectedPhotos, setSelectedPhotos, bottomNavButtonsNode, setBottomNavButtonsNode }}>
             {children}
         </CreateListingContext>
     );

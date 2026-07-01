@@ -7,6 +7,8 @@ import { useParams } from "next/navigation";
 import { initialState } from "@/types/Listing";
 import { useCreateListing } from "@/context/CreateListingContext";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
+import { NextStepButton } from "../NextStepButton";
+import { CREATE_LISTING_FORM_ID } from "@/constants/general";
 
 export const FloorPlan = () => {
     const { listing } = useCreateListing();
@@ -17,11 +19,11 @@ export const FloorPlan = () => {
     const [bathrooms, setBathrooms] = useState(listing?.bathrooms ?? 1);
 
     const addFloorPlanAction = addFloorPlan.bind(null, params.id as string);
-    const [state, action] = useActionState(addFloorPlanAction, initialState);
+    const [state, action, pending] = useActionState(addFloorPlanAction, initialState);
     useFormStateRedirect(state);
 
     return (
-        <form id="create-listing-form" action={action} className="w-full mt-8">
+        <form id={CREATE_LISTING_FORM_ID} action={action} className="w-full mt-8">
             <input type="hidden" name="guests" defaultValue={guests} />
             <input type="hidden" name="beds" defaultValue={beds} />
             <input type="hidden" name="bathrooms" defaultValue={bathrooms} />
@@ -51,6 +53,7 @@ export const FloorPlan = () => {
                     onDecrement={() => setBathrooms(bathrooms - 1)}
                 />
             </div>
+            <NextStepButton pending={pending} />
         </form>
     );
 }

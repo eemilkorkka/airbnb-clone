@@ -9,6 +9,8 @@ import { useParams } from "next/navigation";
 import choosePrivacyType from "@/app/actions/become-a-host/step1/choosePrivacyType";
 import { initialState } from "@/types/Listing";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
+import { NextStepButton } from "../NextStepButton";
+import { CREATE_LISTING_FORM_ID } from "@/constants/general";
 
 const placeTypes = [
     {
@@ -34,11 +36,11 @@ export const PrivacyType = () => {
 
     const [privacyType, setPrivacyType] = useState(listing?.privacyType);
     const boundAction = choosePrivacyType.bind(null, params.id as string);
-    const [state, action] = useActionState(boundAction, initialState);
+    const [state, action, pending] = useActionState(boundAction, initialState);
     useFormStateRedirect(state);
 
     return (
-        <form id="create-listing-form" action={action} className="w-full md:w-fit mt-8 space-y-4">
+        <form id={CREATE_LISTING_FORM_ID} action={action} className="w-full md:w-fit mt-8 space-y-4">
             <input
                 type="hidden"
                 name="privacyType"
@@ -57,6 +59,7 @@ export const PrivacyType = () => {
                     </div>
                 </Card>
             ))}
+            <NextStepButton pending={pending} />
         </form>
     );
 }

@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import { getUser } from "@/lib/user";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
+import { NextStepButton } from "@/components/CreateListing/NextStepButton";
 
 export const metadata: Metadata = {
   title: "Tell us about your place",
@@ -52,6 +53,7 @@ export default async function AboutYourPlacePage() {
                     />
                 </div>
             </div>
+            <NextStepButton href="/structure" />
         </ViewTransition>
     );
 }

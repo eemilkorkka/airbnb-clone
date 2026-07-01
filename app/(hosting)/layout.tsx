@@ -1,3 +1,4 @@
+import { Footer } from "@/components/Footer/Footer";
 import { Header } from "@/components/Header/Header";
 import Link from "next/link";
 
@@ -12,7 +13,7 @@ export default function HostingLayout({ children }: { children: React.ReactNode 
                     <Link href="/calendar-router">
                         Calendar
                     </Link>
-                    <Link href="/listings">
+                    <Link href="/hosting/listings">
                         Listings
                     </Link>
                 </div>
@@ -20,6 +21,7 @@ export default function HostingLayout({ children }: { children: React.ReactNode 
             <main>
                 {children}
             </main>
+            <Footer />
         </div>
     );
 }

@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 import { initialState } from "@/types/Listing";
 import { useParams } from "next/navigation";
 import { useActionState, useState } from "react";
+import { NextStepButton } from "../NextStepButton";
+import { CREATE_LISTING_FORM_ID } from "@/constants/general";
 
 export const Amenities = () => {
     const params = useParams();
@@ -16,7 +18,7 @@ export const Amenities = () => {
 
     const [selectedAmenities, setSelectedAmenities] = useState<string[]>(listing?.amenities ?? []);
     const addAmenitiesAction = addAmenities.bind(null, params.id as string);
-    const [state, action] = useActionState(addAmenitiesAction, initialState);
+    const [state, action, pending] = useActionState(addAmenitiesAction, initialState);
     useFormStateRedirect(state);
 
     const handleSelectAmenity = (amenity: string) => {
@@ -30,7 +32,7 @@ export const Amenities = () => {
     }
 
     return (
-        <form id="create-listing-form" action={action} className="mt-8 space-y-10">
+        <form id={CREATE_LISTING_FORM_ID} action={action} className="mt-8 space-y-10">
             <div className="space-y-6">
                 <p className="text-xl font-semibold">What about these guest favorites?</p>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -58,6 +60,7 @@ export const Amenities = () => {
                 </div>
             </div>
             <input type="hidden" name="amenities" value={selectedAmenities.join(",")} />
+            <NextStepButton pending={pending} />
         </form>
     );
 }

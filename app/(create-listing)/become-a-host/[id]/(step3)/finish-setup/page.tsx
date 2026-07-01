@@ -1,8 +1,8 @@
 import { ViewTransition } from "react";
-import { BottomNavigation } from "@/components/CreateListing/BottomNavigation";
 import { getUser } from "@/lib/user";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
+import { NextStepButton } from "@/components/CreateListing/NextStepButton";
 
 export const metadata: Metadata = {
     title: "Step 3: Finish your listing",
@@ -40,7 +40,7 @@ export default async function FinishSetupPage() {
                         <h1 className="text-3xl lg:text-5xl font-semibold">Finish up and publish</h1>
                     </div>
                     <p className="text-lg max-w-lg mt-6">
-                        Finally, you'll set up pricing, and publish your listing.
+                        Finally, you&apos;ll set up pricing, and publish your listing.
                     </p>
                 </div>
                 <div>
@@ -51,6 +51,7 @@ export default async function FinishSetupPage() {
                     />
                 </div>
             </div>
+            <NextStepButton href="/pricing" />
         </ViewTransition>
     );
 }

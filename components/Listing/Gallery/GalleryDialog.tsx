@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/carousel";
 
 import { useRouter } from "next/navigation";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 import { X } from "lucide-react";
 import { Photo } from "@/types/Photo";
 

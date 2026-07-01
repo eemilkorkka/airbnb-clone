@@ -37,35 +37,19 @@ const steps = [
 ];
 
 export const BottomNavigation = () => {
+    const { setBottomNavButtonsNode } = useCreateListing();
     const router = useRouter();
     const pathname = usePathname();
     const params = useParams();
-    const { selectedPhotos } = useCreateListing();
     const currentPath = `/${pathname.split("/").slice(-1)[0]}`;
 
-    const currentStepIndex = steps.findIndex(step => 
+    const currentStepIndex = steps.findIndex(step =>
         step.paths.includes(currentPath)
     );
 
     const activeStepIndex = currentStepIndex === -1 ? 0 : currentStepIndex;
     const pathsArray = steps[activeStepIndex].paths;
     const currentPathIndex = pathsArray.indexOf(currentPath);
-
-    const handleNextClick = () => {
-        const form = document.getElementById("create-listing-form") as HTMLFormElement | null;
-
-        if (form) {
-            form.requestSubmit();
-        } else {
-            const nextPath = pathsArray[currentPathIndex + 1];
-
-            if (nextPath) {
-                startTransition(() => {
-                    router.push(`/become-a-host/${params.id}${nextPath}`, { transitionTypes: ["nav-forward"] });
-                });
-            }
-        }
-    }
 
     const handleBackClick = () => {
         if (currentPathIndex === 0) {
@@ -105,9 +89,8 @@ export const BottomNavigation = () => {
                     );
                 })}
             </div>
-            <div className="flex justify-between">
+            <div ref={setBottomNavButtonsNode} id="bottom-navigation-buttons" className="flex justify-between">
                 <Button variant="ghost" className="py-5 px-4" onClick={handleBackClick}>Back</Button>
-                <Button disabled={currentPath === "/photos" && selectedPhotos.length < 5} className="py-5 px-8" onClick={handleNextClick}>Next</Button>
             </div>
         </div>
     );

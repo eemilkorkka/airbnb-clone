@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import withPlaceholder from "@plaiceholder/next";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -18,6 +19,7 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "5mb"
     }
   },
+  turbopack: {}
 };
 
-export default nextConfig;
+export default withPlaceholder(nextConfig);

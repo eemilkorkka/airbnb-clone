@@ -7,7 +7,7 @@ export async function getListings(): Promise<Listing[]> {
     const response = await fetch(`${API_URL}/listings`, {
         next: { tags: ["listings"] }
     });
-
+    
     const result = await response.json();
 
     if (!response.ok) {
@@ -17,20 +17,18 @@ export async function getListings(): Promise<Listing[]> {
     return result;
 }
 
-export async function getListingById(listingId: string): Promise<Listing | null> {
+export async function getListingById(listingId: string): Promise<Listing> {
     const response = await fetch(`${API_URL}/listings/${listingId}`, {
         next: { tags: [`listing-${listingId}`] },
     });
 
-    if (response.status === 404 || response.status === 400) {
-        return null;
-    }
+    const result = await response.json();
 
     if (!response.ok) {
-        throw new Error("Failed to fetch listing");
+        throw new Error(result.title || "Failed to fetch listing");
     }
 
-    return response.json();
+    return result;
 }
 
 export function editListing(listingId: string, patchDocument: PatchDocument[], bearerToken: string): Promise<Response> {
@@ -54,16 +52,12 @@ export async function getPhotosByListingId(listingId: string): Promise<Photo[]> 
     return response.json();
 }
 
-export async function getBookingConfirmationByListingId(listingId: string): Promise<BookingConfirmationDTO | null> {
+export async function getBookingConfirmationByListingId(listingId: string): Promise<BookingConfirmationDTO> {
     const response = await fetch(`${API_URL}/listings/${listingId}/book/confirmation`, {
         next: { tags: [`listing-${listingId}-booking-confirmation`] },
     });
 
     const result = await response.json();
-
-    if (response.status === 404 || response.status === 400) {
-        return null;
-    }
 
     if (!response.ok) {
         throw new Error(result.title || "Failed to fetch booking confirmation details");

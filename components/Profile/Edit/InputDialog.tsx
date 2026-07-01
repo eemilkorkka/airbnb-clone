@@ -82,7 +82,7 @@ export const InputDialog = ({ open, selectedItem, optionalUserInfo, onOpenChange
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="rounded-2xl gap-8 sm:max-w-lg ring-0">
+            <DialogContent className="rounded-4xl gap-8 sm:max-w-lg ring-0">
                 <DialogHeader className="pt-8 px-4">
                     <DialogTitle className="text-2xl">{selectedItem?.title}</DialogTitle>
                     <DialogDescription className="text-base">

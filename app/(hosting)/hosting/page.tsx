@@ -1,4 +1,3 @@
-import { Footer } from "@/components/Footer/Footer";
 import book from "../../../public/book.png";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -31,7 +30,6 @@ export default async function Hosting() {
                     </form>
                 </div>
             </div>
-            <Footer />
         </div>
     );
 }

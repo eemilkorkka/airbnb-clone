@@ -1,8 +1,9 @@
 import { getBookingConfirmationByListingId } from "@/api/listings";
 import { ConfirmReservation } from "@/components/Listing/ConfirmReservation";
 import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
+import { getUser } from "@/lib/user";
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 export const metadata: Metadata = {
     title: "Confirm reservation",
@@ -11,8 +12,18 @@ export const metadata: Metadata = {
 
 export default async function ConfirmReservationPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const confirmationDetails = await getBookingConfirmationByListingId(id);
+    const user = await getUser();
+
+    if (!user) {
+        redirect("/login")
+    }
+
+    if (!user.user_metadata.has_onboarded) {
+        redirect("/onboarding");
+    }
     
+    const confirmationDetails = await getBookingConfirmationByListingId(id);
+
     if (!confirmationDetails) {
         notFound();
     }

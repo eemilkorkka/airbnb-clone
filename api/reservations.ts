@@ -39,9 +39,11 @@ export async function getBookedDatesByListingId(listingId: string): Promise<{ ch
         next: { tags: [`listing-${listingId}-booked-dates`] },
     });
 
+    const result = await response.json();
+
     if (!response.ok) {
-        throw new Error("Failed to fetch booked dates");
+        throw new Error(result.title || "Failed to fetch booked dates");
     }
 
-    return response.json();
+    return result;
 }

@@ -10,6 +10,8 @@ import { useParams } from "next/navigation";
 import { useCreateListing } from "@/context/CreateListingContext";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 import { initialState } from "@/types/Listing";
+import { NextStepButton } from "../NextStepButton";
+import { CREATE_LISTING_FORM_ID } from "@/constants/general";
 
 const structureOptions = [
     {
@@ -68,11 +70,11 @@ export const Structure = () => {
 
     const [selectedStructure, setSelectedStructure] = useState(listing?.structure);
     const boundAction = chooseStructure.bind(null, params.id as string);
-    const [state, action] = useActionState(boundAction, initialState);
+    const [state, action, pending] = useActionState(boundAction, initialState);
     useFormStateRedirect(state);
 
     return (
-        <form id="create-listing-form" action={action} className="w-full md:w-fit grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+        <form id={CREATE_LISTING_FORM_ID} action={action} className="w-full md:w-fit grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
             <input
                 type="hidden"
                 name="structure"
@@ -86,6 +88,7 @@ export const Structure = () => {
                     </div>
                 </Card>
             ))}
+            <NextStepButton pending={pending} />
         </form>
     );
 }

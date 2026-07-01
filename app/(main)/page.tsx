@@ -1,17 +1,24 @@
 import { Listing } from "@/components/Listing/Listing";
 import { getListings } from "@/api/listings";
+import { getOwnWishlists } from "@/api/wishlists";
+import { getSession } from "@/lib/session";
 
 export default async function Home() {
-  const listings = await getListings();
+  const session = await getSession();
+  const listings = getListings();
+  const wishlists = getOwnWishlists(session?.access_token || "");
+
+  const [listingsData, wishlistsData] = await Promise.all([listings, wishlists]);
 
   return (
     <div className="py-12 px-35">
       <div className="flex">
-        {listings.map((listing) => (
+        {listingsData.map((listing) => (
           <Listing
             key={listing.id}
             listing={listing}
             rating="4.76"
+            wishlists={wishlistsData}
           />
         ))}
       </div>

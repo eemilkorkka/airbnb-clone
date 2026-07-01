@@ -7,6 +7,8 @@ import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 import { initialState } from "@/types/Listing";
 import { useParams } from "next/navigation";
 import { useActionState, useState } from "react";
+import { NextStepButton } from "../NextStepButton";
+import { CREATE_LISTING_FORM_ID } from "@/constants/general";
 
 export const Title = () => {
     const params = useParams();
@@ -15,11 +17,11 @@ export const Title = () => {
     const [title, setTitle] = useState(listing?.title ?? "");
 
     const addTitleAction = addTitle.bind(null, params.id as string);
-    const [state, action] = useActionState(addTitleAction, initialState);
+    const [state, action, pending] = useActionState(addTitleAction, initialState);
     useFormStateRedirect(state);
 
     return (
-        <form id="create-listing-form" action={action}>
+        <form id={CREATE_LISTING_FORM_ID} action={action}>
             <Textarea
                 className="h-45"
                 name="title"
@@ -28,6 +30,7 @@ export const Title = () => {
                 onChange={(e) => setTitle(e.target.value)}
             />
             <div className="text-gray-600 font-semibold mt-4">{title.length}/50</div>
+            <NextStepButton pending={pending} />
         </form>
     );
 }

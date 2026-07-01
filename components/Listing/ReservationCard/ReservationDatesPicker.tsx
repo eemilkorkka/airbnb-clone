@@ -1,4 +1,3 @@
-import { Separator } from "../../ui/separator";
 import { format } from "date-fns";
 
 import {
@@ -14,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { useListingReservationContext } from "@/context/ListingReservationContext";
 import { DateRangePicker } from "@/components/Listing/ReservationCalendar/DateRangePicker";
 import { DateInput } from "./DateInput";
+import { Separator } from "@/components/ui/separator";
 
 interface ReservationDatesPickerProps {
     open: boolean;

@@ -1,7 +1,7 @@
 import { getPhotosByListingId } from "@/api/listings";
-import Image from "next/image";
 import { Photo } from "@/types/Photo";
 import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
+import { GalleryPhotoBlur } from "@/components/Listing/Gallery/GalleryPhotoBlur";
 
 export default async function PhotoGalleryPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
@@ -16,12 +16,7 @@ export default async function PhotoGalleryPage({ params }: { params: Promise<{ i
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {photos.map(photo => (
                     <div key={photo.id} className="relative aspect-square md:aspect-[4/3]">
-                        <Image
-                            src={photo.url}
-                            alt="listing"
-                            fill
-                            className="w-full h-full object-cover"
-                        />
+                        <GalleryPhotoBlur src={photo.url} />
                     </div>
                 ))}
             </div>
