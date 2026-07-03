@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog, DialogContent, DialogHeader, DialogOverlay } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader } from "@/components/ui/dialog";
 import Image from "next/image";
 
 import {
@@ -21,7 +21,6 @@ export const GalleryDialog = ({ photos }: { photos: Photo[] }) => {
 
     return (
         <Dialog open={true} onOpenChange={router.back}>
-            <DialogOverlay className="supports-backdrop-filter:backdrop-blur-xs" />
             <DialogContent className="w-fit h-fit p-0 backdrop-blur rounded-lg overflow-hidden" showCloseButton={false}>
                 <DialogHeader className="absolute top-4 right-4 z-50">
                     <Button className="rounded-full size-8" onClick={router.back}>
@@ -37,7 +36,7 @@ export const GalleryDialog = ({ photos }: { photos: Photo[] }) => {
                                     alt="Listing photo"
                                     width={800}
                                     height={600}
-                                    className="w-full h-full"
+                                    className="w-full h-full object-cover"
                                 />
                             </CarouselItem>
                         ))}

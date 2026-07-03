@@ -32,7 +32,6 @@ export default async function StandOut() {
                 "nav-back": "nav-back",
                 default: "none",
             }}
-            default="none"
         >
             <div className="flex flex-col-reverse lg:flex-row items-center">
                 <div>

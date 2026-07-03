@@ -1,6 +1,7 @@
-import { Button } from "../../ui/button";
-import { Calendar } from "../../ui/calendar"
-import { Card, CardContent } from "../../ui/card"
+import useWindowWidth from "@/hooks/useWindowWidth";
+import { Button } from "../../../ui/button";
+import { Calendar } from "../../../ui/calendar"
+import { Card, CardContent } from "../../../ui/card"
 import { startOfDay, startOfToday } from "date-fns";
 import { DateRange } from "react-day-picker";
 
@@ -8,10 +9,14 @@ interface RangePickerProps {
     dateRange: DateRange | undefined;
     children?: React.ReactNode;
     bookedDates: { checkIn: Date; checkOut: Date }[];
+    numberOfMonths?: number;
     onDateRangeSelect: (range: DateRange | undefined) => void;
 }
 
-export const DateRangePicker = ({ dateRange, children, bookedDates, onDateRangeSelect }: RangePickerProps) => {
+export const DateRangePicker = ({ dateRange, children, bookedDates, numberOfMonths, onDateRangeSelect }: RangePickerProps) => {
+    
+    const width = useWindowWidth();
+
     return (
         <Card className="mx-auto w-full p-0 m-0 ring-0">
             <CardContent className="p-0">
@@ -20,7 +25,8 @@ export const DateRangePicker = ({ dateRange, children, bookedDates, onDateRangeS
                     defaultMonth={dateRange?.from}
                     selected={dateRange}
                     onSelect={onDateRangeSelect}
-                    numberOfMonths={2}
+                    showOutsideDays={false}
+                    numberOfMonths={width && width < 1088 ? numberOfMonths ?? 2 : 2}
                     disabled={(date) => {
                         const currentDay = startOfDay(date);
 

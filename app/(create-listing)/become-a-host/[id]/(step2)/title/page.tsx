@@ -31,7 +31,6 @@ export default async function TitlePage() {
                 "nav-back": "nav-back",
                 default: "none",
             }}
-            default="none"
         >
             <div className="h-full space-y-6">
                 <div className="space-y-2">

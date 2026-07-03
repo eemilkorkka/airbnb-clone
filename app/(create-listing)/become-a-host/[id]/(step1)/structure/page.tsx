@@ -31,7 +31,6 @@ export default async function StructurePage() {
                 "nav-back": "nav-back",
                 default: "none",
             }}
-            default="none"
         >
             <h1 className="text-3xl font-semibold">Which of these best describes your place?</h1>
             <Structure />

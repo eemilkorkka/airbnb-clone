@@ -3,7 +3,7 @@
 import { Heart } from "lucide-react";
 import { Button } from "../ui/button";
 import { CreateWishlistDialog } from "../Wishlist/CreateWishlistDialog";
-import { startTransition, useState } from "react";
+import { startTransition, useOptimistic, useState } from "react";
 import { useUser } from "@/hooks/useUser";
 import { useRouter } from "next/navigation";
 import { Wishlist } from "@/types/Wishlist";
@@ -28,9 +28,9 @@ export const SaveButton = ({ listingId, wishlists, iconOnly, location }: SaveBut
         wishlist => wishlist.listings.some(
             listing => listing.id === listingId
         )
-    );
+    ) ?? false;
 
-    const [optimisticSave, setOptimisticSave] = useState(isSaved ?? false);
+    const [optimisticSave, setOptimisticSave] = useOptimistic(isSaved);
 
     const handleSaveClick = async (event: React.MouseEvent) => {
         event.preventDefault();
@@ -41,14 +41,9 @@ export const SaveButton = ({ listingId, wishlists, iconOnly, location }: SaveBut
         }
 
         if (isSaved) {
-            setOptimisticSave(!isSaved);
-            
             startTransition(async () => {
-                try {
-                    await unsaveListing(listingId);
-                } catch {
-                    setOptimisticSave(!isSaved);
-                }
+                setOptimisticSave(!isSaved);
+                await unsaveListing(listingId);
             });
 
         } else if (!wishlists?.length) {
@@ -80,26 +75,30 @@ export const SaveButton = ({ listingId, wishlists, iconOnly, location }: SaveBut
                     <span className="underline">{optimisticSave ? "Saved" : "Save"}</span>
                 </Button>
             )}
-            <CreateWishlistDialog
-                listingId={listingId}
-                open={createWishlistDialogOpen}
-                onOpenChange={setCreateWishlistDialogOpen}
-                onSubmit={setOptimisticSave}
-                hasSaved={optimisticSave}
-                location={location}
-            />
-            <SaveToWishlistDialog
-                listingId={listingId}
-                open={saveToWishlistDialogOpen}
-                wishlists={wishlists ?? []}
-                onOpenChange={setSaveToWishlistDialogOpen}
-                onSubmit={setOptimisticSave}
-                hasSaved={optimisticSave}
-                onCreateNewWishlist={() => {
-                    setSaveToWishlistDialogOpen(false);
-                    setCreateWishlistDialogOpen(true);
-                }}
-            />
+            {user && (
+                <>
+                    <CreateWishlistDialog
+                        listingId={listingId}
+                        open={createWishlistDialogOpen}
+                        onOpenChange={setCreateWishlistDialogOpen}
+                        onSubmit={setOptimisticSave}
+                        hasSaved={optimisticSave}
+                        location={location}
+                    />
+                    <SaveToWishlistDialog
+                        listingId={listingId}
+                        open={saveToWishlistDialogOpen}
+                        wishlists={wishlists ?? []}
+                        onOpenChange={setSaveToWishlistDialogOpen}
+                        onSubmit={setOptimisticSave}
+                        hasSaved={optimisticSave}
+                        onCreateNewWishlist={() => {
+                            setSaveToWishlistDialogOpen(false);
+                            setCreateWishlistDialogOpen(true);
+                        }}
+                    />
+                </>
+            )}
         </>
     );
 }

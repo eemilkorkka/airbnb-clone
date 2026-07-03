@@ -10,11 +10,11 @@ interface PhotoGridProps {
 
 export const PhotoGrid = ({ photos }: PhotoGridProps) => {
     return (
-        <div className="relative md:grid grid-cols-2 gap-2 md:rounded-2xl overflow-hidden md:min-h-100">
+        <div id="photos-section" className="relative md:grid grid-cols-2 gap-2 md:rounded-2xl overflow-hidden md:min-h-100">
             <div className="relative aspect-square md:aspect-[4/3]">
                 <PreviewImageBlur
                     id={photos[0].listingId}
-                    src={photos.find(photo => photo.isCover)?.url ?? "/placeholder.png"}
+                    src={photos.find(photo => photo.isCover)?.url ?? ""}
                     className="md:min-h-100"
                 />
             </div>

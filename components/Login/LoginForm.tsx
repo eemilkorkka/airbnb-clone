@@ -125,7 +125,7 @@ export const LoginForm = () => {
             )}
 
             {step === 2 && (
-                <CreateAccountForm Id={authUserId} email={email} />
+                <CreateAccountForm id={authUserId} email={email} />
             )}
         </Card>
     );

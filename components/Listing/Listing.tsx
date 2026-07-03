@@ -4,20 +4,18 @@ import Link from "next/link";
 import { Listing as ListingType } from "@/types/Listing";
 import { countryCodes, countryToCurrency } from "@/constants/regions";
 import { getCurrencySymbol } from "@/lib/utils";
-import { SaveButton } from "./SaveButton";
-import { Wishlist } from "@/types/Wishlist";
+import { SaveButtonWrapper } from "./SaveButtonWrapper";
 
 interface ListingProps {
     listing: ListingType;
     rating: string;
-    wishlists: Wishlist[] | null;
 }
 
-export const Listing = ({ listing, rating, wishlists }: ListingProps) => {
+export const Listing = ({ listing, rating }: ListingProps) => {
     const countryCode = countryCodes[listing.location.country];
     const currency = countryToCurrency[countryCode as keyof typeof countryToCurrency];
     const symbol = getCurrencySymbol(currency);
-    
+
     return (
         <Link href={`/rooms/${listing.id}`}>
             <div className="space-y-2">
@@ -30,11 +28,10 @@ export const Listing = ({ listing, rating, wishlists }: ListingProps) => {
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="rounded-3xl aspect-square object-cover"
                     />
-                    <SaveButton
+                    <SaveButtonWrapper
                         listingId={listing.id}
-                        iconOnly={true}
-                        wishlists={wishlists}
                         location={`${listing.location.city}, ${listing.location.country}`}
+                        iconOnly={true}
                     />
                 </div>
                 <div>

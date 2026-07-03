@@ -7,8 +7,8 @@ import { getCurrencySymbol } from "@/lib/utils";
 import { BookingConfirmationDTO } from "@/types/Listing";
 import Image from "next/image";
 import { useParams, useSearchParams } from "next/navigation";
-import { Spinner } from "../ui/spinner";
-import { ErrorAlert } from "../ui/custom/ErrorAlert";
+import { Spinner } from "../../ui/spinner";
+import { ErrorAlert } from "../../ui/custom/ErrorAlert";
 import { getListingPrice, getNumberOfNights } from "@/lib/listing";
 import { useMutation } from "@tanstack/react-query";
 import { reserveListing } from "@/api/reservations";
@@ -51,6 +51,7 @@ export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetail
 
         const { data: { session } } = await supabase.auth.getSession();
         const bearerToken = session?.access_token ?? "";
+        console.log(bearerToken);
 
         mutate({ listingId: params.id as string, formData, bearerToken });
     }

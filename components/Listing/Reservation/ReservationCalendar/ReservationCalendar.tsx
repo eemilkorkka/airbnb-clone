@@ -30,6 +30,7 @@ export const ReservationCalendar = () => {
                 dateRange={dateRange}
                 onDateRangeSelect={setDateRange}
                 bookedDates={bookedDates}
+                numberOfMonths={1}
             />
         </>
     );

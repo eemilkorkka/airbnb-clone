@@ -31,7 +31,6 @@ export default async function PrivacyTypePage() {
                 "nav-back": "nav-back",
                 default: "none",
             }}
-            default="none"
         >
             <h1 className="text-3xl font-semibold">What type of place will guests have?</h1>
             <PrivacyType />

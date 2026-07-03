@@ -31,7 +31,6 @@ export default async function FloorPlanPage() {
                 "nav-back": "nav-back",
                 default: "none",
             }}
-            default="none"
         >
             <div className="max-w-xl w-full flex flex-col justify-center">
                 <div className="space-y-2">

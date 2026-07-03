@@ -32,7 +32,6 @@ export default async function DescriptionPage() {
                 "nav-back": "nav-back",
                 default: "none",
             }}
-            default="none"
         >
             <div className="h-full max-w-xl w-full space-y-6">
                 <div className="space-y-2">

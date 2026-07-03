@@ -1,5 +1,5 @@
 import { getBookingConfirmationByListingId } from "@/api/listings";
-import { ConfirmReservation } from "@/components/Listing/ConfirmReservation";
+import { ConfirmReservation } from "@/components/Listing/Reservation/ConfirmReservation";
 import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
 import { getUser } from "@/lib/user";
 import { Metadata } from "next";

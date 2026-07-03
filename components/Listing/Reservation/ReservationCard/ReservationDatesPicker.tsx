@@ -11,7 +11,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { useListingReservationContext } from "@/context/ListingReservationContext";
-import { DateRangePicker } from "@/components/Listing/ReservationCalendar/DateRangePicker";
+import { DateRangePicker } from "@/components/Listing/Reservation/ReservationCalendar/DateRangePicker";
 import { DateInput } from "./DateInput";
 import { Separator } from "@/components/ui/separator";
 
@@ -24,6 +24,8 @@ export const ReservationDatesPicker = ({ open, onOpenChange}: ReservationDatesPi
     const {
         dateRange,
         setDateRange,
+        setCheckInDate,
+        setCheckOutDate,
         numberOfNights,
         bookedDates
     } = useListingReservationContext();
@@ -37,7 +39,7 @@ export const ReservationDatesPicker = ({ open, onOpenChange}: ReservationDatesPi
                         value={dateRange?.from ? format(dateRange.from, "M/d/yy") : ""}
                         open={open}
                         name="check-in"
-                        onClear={() => setDateRange(undefined)}
+                        onClear={() => setCheckInDate(null)}
                     />
                     <Separator orientation="vertical" className="bg-foreground !w-[0.5px]" />
                     <DateInput
@@ -45,7 +47,7 @@ export const ReservationDatesPicker = ({ open, onOpenChange}: ReservationDatesPi
                         value={dateRange?.to ? format(dateRange.to, "M/d/yy") : ""}
                         open={open}
                         name="check-out"
-                        onClear={() => setDateRange(undefined)}
+                        onClear={() => setCheckOutDate(null)}
                     />
                 </div>
             }>

@@ -18,13 +18,13 @@ import { createAccountFormSchema } from "@/lib/schema";
 import { PasswordInput } from "../ui/custom/PasswordInput";
 
 interface CreateAccountFormProps {
-    Id?: string | undefined;
+    id?: string | undefined;
     email?: string | undefined;
 }
 
 const supabase = createClient();
 
-export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
+export const CreateAccountForm = ({ id, email }: CreateAccountFormProps) => {
     const router = useRouter();
 
     const datePickerRef = useRef<HTMLInputElement | null>(null);
@@ -45,7 +45,7 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
             const { data: { session } } = await supabase.auth.getSession();
 
             const user: CreateUserDto = {
-                id: Id ?? session?.user.id,
+                id: id ?? session?.user.id,
                 email: email ?? session?.user.email,
                 firstName: data.firstName,
                 lastName: data.lastName,
@@ -60,13 +60,10 @@ export const CreateAccountForm = ({ Id, email }: CreateAccountFormProps) => {
                     data: { has_onboarded: true }
                 });
 
-                if (error) {
-                    toastError(error.message || "An error occurred while updating your account. Please try again.");
-                } else {
-                    toastSuccess("Account created successfully!");
-                    router.push("/");
-                    router.refresh();
-                }
+                if (error) throw error;
+
+                toastSuccess("Account created successfully!");
+                router.push("/");
             } catch (error) {
                 toastError(error instanceof Error ? error.message : "An error occurred while creating your account. Please try again.");
             }

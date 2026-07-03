@@ -12,6 +12,7 @@ import { useState } from "react";
 import { Button } from "../ui/button";
 import { createClient } from "@/lib/supabase/browser-client";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface OtpVerifyProps {
     email: string;
@@ -26,6 +27,7 @@ export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSu
 
     const [verificationCode, setVerificationCode] = useState("");
     const [error, setError] = useState<string | null>(null);
+    const queryClient = useQueryClient();
     const router = useRouter();
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -41,8 +43,13 @@ export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSu
             setError(error.message);
         } else {
             onVerificationSuccess?.(data.user?.id);
-            accountExists ? router.push("/") : onStepChange(2);
-            accountExists && router.refresh();
+            if (accountExists) {
+                router.push("/");
+                router.refresh();
+                queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
+            } else {
+                onStepChange(2);
+            }
         }
     }
 
@@ -53,7 +60,7 @@ export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSu
             </CardHeader>
             <form onSubmit={handleSubmit} className="flex flex-col gap-8 p-4 md:px-12 pt-14 justify-center items-center">
                 <div className="space-y-2">
-                    <h1 className="text-2xl font-semibold text-center">Confirm it's you</h1>
+                    <h1 className="text-2xl font-semibold text-center">Confirm it&apos;s you</h1>
                     <p className="text-muted-foreground text-center text-base">We sent a code to {email}.</p>
                 </div>
                 <div className="space-y-4">
@@ -70,7 +77,7 @@ export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSu
                             <InputOTPSlot index={5} aria-invalid={!!error} />
                         </InputOTPGroup>
                     </InputOTP>
-                    <p className="text-center">Didn't get it? <span className="underline font-semibold">Send a new code</span></p>
+                    <p className="text-center">Didn&apos;t get it? <span className="underline font-semibold">Send a new code</span></p>
                 </div>
                 <Button disabled={!verificationCode.trim()} type="submit" className="w-full py-5.5 mt-35">
                     Continue

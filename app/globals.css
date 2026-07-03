@@ -155,7 +155,7 @@
 }
 
 ::view-transition-old(.nav-forward) {
-  --slide-offset: 60px;
+  --slide-offset: -60px;
   animation:
     150ms ease-in both fade reverse,
     400ms ease-in-out both slide reverse;
@@ -163,29 +163,37 @@
 ::view-transition-new(.nav-forward) {
   --slide-offset: 60px;
   animation:
-    220ms ease-out 150ms both fade,
+    210ms ease-out 150ms both fade,
     400ms ease-in-out both slide;
 }
-
+ 
 ::view-transition-old(.nav-back) {
   --slide-offset: 60px;
   animation:
     150ms ease-in both fade reverse,
-    400ms ease-in-out both slide;
+    400ms ease-in-out both slide reverse;
 }
 ::view-transition-new(.nav-back) {
-  --slide-offset: 60px;
+  --slide-offset: -60px;
   animation:
-    220ms ease-out 150ms both fade,
-    400ms ease-in-out both slide reverse;
+    210ms ease-out 150ms both fade,
+    400ms ease-in-out both slide;
+}
+ 
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
 }
 
 @keyframes fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slide {
-  from { transform: translateX(var(--slide-offset)); }
-  to { transform: translateX(0); }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

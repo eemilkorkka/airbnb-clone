@@ -13,6 +13,8 @@ import { useRouter } from "next/navigation";
 import { getListingPrice } from "@/lib/listing";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useInView } from "react-intersection-observer";
+import { createPortal } from "react-dom";
 
 export const ReservationCard = ({ listing }: { listing: Listing }) => {
     const [reservationPopoverOpen, setReservationPopoverOpen] = useState(false);
@@ -20,6 +22,8 @@ export const ReservationCard = ({ listing }: { listing: Listing }) => {
     const { data: user } = useUser();
     const router = useRouter();
     const searchParams = useSearchParams();
+
+    const { ref, inView } = useInView();
 
     const checkInValue = searchParams.get("check-in");
     const checkOutValue = searchParams.get("check-out");
@@ -46,25 +50,43 @@ export const ReservationCard = ({ listing }: { listing: Listing }) => {
         }
     }
 
+    const headerText = !checkInValue && !checkOutValue ? "Add dates for prices" : `${getCurrencySymbol(currency)}${listingPrice} total`;
+
     return (
-        <Card className="sticky top-50 px-2 gap-0">
-            <CardHeader className={cn("text-xl font-semibold mb-4", checkInValue && checkOutValue && "underline")}>
-                {!checkInValue && !checkOutValue ? "Add dates for prices" : `${getCurrencySymbol(currency)}${listingPrice} total`}
-            </CardHeader>
-            <CardContent>
-                <div className="border border-foreground rounded-lg">
-                    <ReservationDatesPicker
-                        open={reservationPopoverOpen}
-                        onOpenChange={setReservationPopoverOpen}
-                    />
-                    <GuestsPopover maxGuestCount={listing.guests} />
-                </div>
-            </CardContent>
-            <CardFooter className="bg-transparent border-none">
-                <Button className="bg-airbnb rounded-full py-5 w-full" onClick={handleButtonClick}>
-                    {checkInValue && checkOutValue ? "Reserve" : "Check availability"}
-                </Button>
-            </CardFooter>
-        </Card >
+        <>
+            <Card ref={ref} className="sticky top-50 px-2 gap-0 shadow-lg ring-0">
+                <CardHeader className={cn("text-xl font-semibold mb-4", checkInValue && checkOutValue && "underline")}>
+                    {headerText}
+                </CardHeader>
+                <CardContent>
+                    <div className="border border-foreground rounded-lg">
+                        <ReservationDatesPicker
+                            open={reservationPopoverOpen}
+                            onOpenChange={setReservationPopoverOpen}
+                        />
+                        <GuestsPopover maxGuestCount={listing.guests} />
+                    </div>
+                </CardContent>
+                <CardFooter className="bg-transparent border-none">
+                    <Button className="bg-airbnb rounded-full py-5 w-full" onClick={handleButtonClick}>
+                        {checkInValue && checkOutValue ? "Reserve" : "Check availability"}
+                    </Button>
+                </CardFooter>
+            </Card >
+            {!inView &&
+                typeof document !== "undefined" &&
+                document.getElementById("sticky-listing-header") &&
+                createPortal(
+                    <div className="flex items-center gap-4 flex-shrink-0">
+                        <p className={cn("text-nowrap font-semibold", checkInValue && checkOutValue && "underline")}>
+                            {headerText}
+                        </p>
+                        <Button className="bg-airbnb rounded-full py-5 w-45" onClick={handleButtonClick}>
+                            {checkInValue && checkOutValue ? "Reserve" : "Check availability"}
+                        </Button>
+                    </div>,
+                    document.getElementById("sticky-listing-header") as HTMLElement
+                )}
+        </>
     );
 }

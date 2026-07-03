@@ -31,7 +31,6 @@ export default async function PhotosPage() {
                 "nav-back": "nav-back",
                 default: "none",
             }}
-            default="none"
         >
             <div className="w-full max-w-3xl">
                 <Photos />

@@ -4,7 +4,7 @@ import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/custom/Input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { ISO_COUNTRIES } from "@/constants/regions";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 import useDebounce from "@/hooks/useDebounce";
@@ -12,11 +12,11 @@ import { useParams } from "next/navigation";
 import { useCreateListing } from "@/context/CreateListingContext";
 import addLocation from "@/app/actions/become-a-host/step1/addLocation";
 import { initialState } from "@/types/Listing";
-import { toastError } from "@/lib/toast";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 import { ListingMap } from "@/components/Listing/ListingMap";
 import { NextStepButton } from "../NextStepButton";
 import { CREATE_LISTING_FORM_ID } from "@/constants/general";
+import { useQuery } from "@tanstack/react-query";
 
 export const Location = () => {
     const { listing } = useCreateListing();
@@ -25,39 +25,23 @@ export const Location = () => {
     const addLocationAction = addLocation.bind(null, params.id as string);
     const [state, action, pending] = useActionState(addLocationAction, initialState);
     useFormStateRedirect(state);
-    
+
     const [country, setCountry] = useState(listing?.location?.country ?? "");
     const [address, setAddress] = useState(listing?.location?.address ?? "");
     const [city, setCity] = useState(listing?.location?.city ?? "");
     const debouncedAddress = useDebounce(address, 500);
     const debouncedCity = useDebounce(city, 500);
 
-    const [longLat, setLongLat] = useState<[number, number] | null>(
-        listing?.location?.longitude && listing?.location?.latitude
-            ? [listing.location.longitude, listing.location.latitude]
-            : null
-    );
+    const { data } = useQuery({
+        queryFn: async () => {
+            const response = await fetch(`/api/location/search?street=${debouncedAddress}&city=${debouncedCity}&country=${country}`);
+            return await response.json();
+        },
+        queryKey: ["location", debouncedAddress, debouncedCity, country],
+    });
 
-    useEffect(() => {
-        const fetchLocationData = async () => {
-            if (!debouncedAddress || !debouncedCity || !country) return;
-
-            const data = await fetch(`https://geocode.maps.co/search?api_key=${process.env.NEXT_PUBLIC_GEOCODE_API_KEY}&street=${debouncedAddress}&city=${debouncedCity}&country=${country}`);
-            const results = await data.json();
-
-            if (results.length === 0) {
-                setLongLat(null);
-                toastError("Unable to find location. Please check the address and try again.");
-                return;
-            }
-
-            if (results[0]?.lon && results[0]?.lat) {
-                setLongLat([results[0].lon, results[0].lat]);
-            }
-        }
-
-        fetchLocationData();
-    }, [debouncedAddress, debouncedCity, country]);
+    const longitude = data?.[0]?.lon ? parseFloat(data[0].lon) : listing?.location?.longitude ?? 0;
+    const latitude = data?.[0]?.lat ? parseFloat(data[0].lat) : listing?.location?.latitude ?? 0;
 
     return (
         <form id={CREATE_LISTING_FORM_ID} action={action} className="w-full max-w-xl mt-8">
@@ -103,7 +87,12 @@ export const Location = () => {
                 </Field>
             </FieldGroup>
             <Separator className="my-8" />
-            <ListingMap longLat={longLat || [0, 0]} address={address} className="h-[320px]" />
+            <ListingMap
+                key={`${longitude},${latitude}`}
+                longLat={[longitude, latitude]}
+                address={address}
+                className="h-[320px]"
+            />
             <input
                 type="hidden"
                 name="country"
@@ -112,12 +101,12 @@ export const Location = () => {
             <input
                 type="hidden"
                 name="longitude"
-                defaultValue={longLat?.[0] || ""}
+                defaultValue={longitude || ""}
             />
             <input
                 type="hidden"
                 name="latitude"
-                defaultValue={longLat?.[1] || ""}
+                defaultValue={latitude || ""}
             />
             <NextStepButton pending={pending} />
         </form>

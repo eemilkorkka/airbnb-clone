@@ -9,15 +9,14 @@ import { ListingMap } from "@/components/Listing/ListingMap";
 import { Separator } from "@/components/ui/separator";
 import { ProfileCard } from "@/components/Profile/ProfileCard";
 import { Metadata } from "next";
-import { ReservationCalendar } from "@/components/Listing/ReservationCalendar/ReservationCalendar";
+import { ReservationCalendar } from "@/components/Listing/Reservation/ReservationCalendar/ReservationCalendar";
 import { ShareButton } from "@/components/Listing/ShareButton";
 import { getBookedDatesByListingId } from "@/api/reservations";
 import { ListingReservationProvider } from "@/context/ListingReservationContext";
 import { notFound } from "next/navigation";
-import { SaveButton } from "@/components/Listing/SaveButton";
-import { getOwnWishlists } from "@/api/wishlists";
-import { getSession } from "@/lib/session";
-import { ReservationCard } from "@/components/Listing/ReservationCard/ReservationCard";
+import { ReservationCard } from "@/components/Listing/Reservation/ReservationCard/ReservationCard";
+import { SaveButtonWrapper } from "@/components/Listing/SaveButtonWrapper";
+import { StickyListingHeader } from "@/components/Listing/StickyListingHeader";
 
 export async function generateMetadata(
     { params }: { params: Promise<{ id: string }> }
@@ -34,36 +33,39 @@ export async function generateMetadata(
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const session = await getSession();
     const listing = getListingById(id);
     const bookedDates = getBookedDatesByListingId(id);
-    const wishlists = session?.access_token ? getOwnWishlists(session?.access_token || "") : Promise.resolve([]);
-    const [listingData, bookedDatesData, wishlistsData] = await Promise.all([listing, bookedDates, wishlists]);
+    const [listingData, bookedDatesData] = await Promise.all([listing, bookedDates]);
 
     if (!listingData) {
         notFound();
     }
 
     return (
+
         <ListingReservationProvider bookedDates={bookedDatesData}>
             <div className="hidden md:flex justify-between items-center">
                 <h1 className="text-2xl font-semibold">{listingData.title}</h1>
                 <div>
                     <ShareButton />
-                    <SaveButton
+                    <SaveButtonWrapper
                         listingId={listingData.id}
-                        wishlists={wishlistsData}
                         location={`${listingData.location.city}, ${listingData.location.country}`}
                     />
                 </div>
             </div>
-            <PhotoGrid photos={listingData.photos} />
-            <div className="flex">
-                <div className="flex-2">
+            <StickyListingHeader>
+                <PhotoGrid photos={listingData.photos} />
+            </StickyListingHeader>
+            <div className="relative z-50 flex px-6 md:px-0 -mt-20 md:mt-0 bg-background rounded-t-3xl md:rounded-none md:bg-transparent">
+                <div className="md:flex-2">
                     <div className="divide-y">
-                        <div className="py-6">
-                            <h2 className="text-xl font-semibold">Entire rental unit in {listingData.location.city}, {listingData.location.country}</h2>
-                            <p>{listingData.guests} guests · {listingData.beds} beds · {listingData.bathrooms} bathrooms</p>
+                        <div className="flex flex-col items-center md:items-start py-6">
+                            <h1 className="md:hidden text-2xl font-semibold">{listingData.title}</h1>
+                            <div className="flex flex-col items-center mt-2 md:items-start">
+                                <h2 className="text-md text-muted-foreground md:text-xl md:text-foreground md:font-semibold">Entire rental unit in {listingData.location.city}, {listingData.location.country}</h2>
+                                <p className="text-muted-foreground md:text-foreground">{listingData.guests} guests · {listingData.beds} beds · {listingData.bathrooms} bathrooms</p>
+                            </div>
                         </div>
                         <div className="py-6 flex gap-6 items-center">
                             <Avatar href={`/users/${listingData.host.id}`} user={listingData.host} size="lg" />
@@ -74,10 +76,10 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                                 </div>
                             </div>
                         </div>
-                        <p className="py-6 whitespace-pre-line">{listingData.description}</p>
+                        <p id="amenities-section" className="py-6 whitespace-pre-line">{listingData.description}</p>
                         <div className="py-6 space-y-4">
                             <h2 className="text-xl font-semibold">What this place offers</h2>
-                            <div className="grid grid-cols-2">
+                            <div className="grid lg:grid-cols-2">
                                 {listingData.amenities.slice(0, 10).map((amenity) => (
                                     <div key={amenity} className="flex gap-4 w-1/2 py-2 whitespace-nowrap">
                                         <div>{ALL_AMENITIES.find(a => a.title === amenity)?.icon}</div>
@@ -94,21 +96,22 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                         </div>
                     </div>
                 </div>
-                <div className="flex-1 ml-25 mt-6">
+                <div className="flex-1 hidden md:inline ml-25 mt-6">
                     <ReservationCard listing={listingData} />
                 </div>
             </div>
             <Separator className="my-2" />
-            <div className="space-y-4 py-6">
+            <div id="location-section" className="space-y-4 py-6 px-6 md:px-0">
                 <h2 className="text-xl font-semibold">Where you&apos;ll be</h2>
                 <p>{listingData.location.address}, {listingData.location.city}, {listingData.location.country}</p>
                 <ListingMap
                     longLat={[listingData.location.longitude, listingData.location.latitude]}
                     address={listingData.location.address}
+                    className="h-80 md:h-120"
                 />
             </div>
             <Separator className="my-2" />
-            <div className="space-y-4 py-6">
+            <div className="space-y-4 py-6 px-6 md:px-0">
                 <h2 className="text-xl font-semibold">Meet your host</h2>
                 <ProfileCard user={listingData.host} />
                 {listingData.host.optionalUserInfo && (

@@ -55,7 +55,7 @@ export const Input = ({ error, label, children, ...props }: InputProps) => {
                 )}
             </div>
             {error && (
-                <FieldError className="flex items-center gap-1 text-destructive text-sm">
+                <FieldError className="flex items-center gap-2 text-destructive text-sm">
                     <CircleAlert className="size-4 stroke-white" fill="currentColor" />
                     {error}
                 </FieldError>

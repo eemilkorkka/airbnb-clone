@@ -31,7 +31,6 @@ export default async function LocationPage() {
                 "nav-back": "nav-back",
                 default: "none",
             }}
-            default="none"
         >
             <div className="space-y-2">
                 <h1 className="text-3xl font-semibold">Where is your place located?</h1>

@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { Button } from "../ui/button";
 import { startTransition, useState } from "react";
 import { createWishlistAction } from "@/app/actions/wishlist/createWishlist";
+import { toastSuccess } from "@/lib/toast";
 
 interface CreateWishlistDialogProps {
     listingId: string;
@@ -18,22 +19,19 @@ export const CreateWishlistDialog = ({ listingId, open, onOpenChange, onSubmit, 
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        onSubmit(!hasSaved);
 
-       startTransition(async () => {
-            try {
-                await createWishlistAction(name, listingId);
-                onOpenChange(false);
-            } catch (error) {
-                console.error("Error creating wishlist:", error);
-                onSubmit(hasSaved);
-            }
+        startTransition(async () => {
+            onSubmit(!hasSaved)
+            await createWishlistAction(name, listingId);
+            toastSuccess(`Saved listing to ${name}`);
         });
+
+        onOpenChange(false);
     }
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent 
+            <DialogContent
                 className="rounded-4xl p-6 gap-8 sm:max-w-lg"
                 onClick={(e) => e.stopPropagation()}
                 onPointerDown={(e) => e.stopPropagation()}

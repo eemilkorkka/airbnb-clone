@@ -26,16 +26,10 @@ export const SaveToWishlistDialog = ({
 }: SaveToWishlistDialogProps) => {
 
     const handleWishlistClick = async (wishlistId: string) => {
-        onSubmit(true);
-
         startTransition(async () => {
-            try {
-                await saveListing(wishlistId, listingId);
-                toastSuccess(`Saved listing to ${wishlists.find(wishlist => wishlist.id === wishlistId)?.title}`);
-            } catch (error) {
-                console.error("Error saving listing to wishlist:", error);
-                onSubmit(false);
-            }
+            onSubmit(true);
+            await saveListing(wishlistId, listingId);
+            toastSuccess(`Saved listing to ${wishlists.find(wishlist => wishlist.id === wishlistId)?.title}`);
         });
 
         onOpenChange(false);
