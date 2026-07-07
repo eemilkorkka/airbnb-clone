@@ -29,7 +29,7 @@ export const PhotoGrid = ({ photos }: PhotoGridProps) => {
                     ))}
             </div>
             <Link href={`/rooms/${photos[0].listingId}/photo-gallery`} className="absolute bottom-4 right-4">
-                <Button variant="secondary">
+                <Button variant="secondary" className="hover:bg-background">
                     <Images />
                     Show all photos
                 </Button>

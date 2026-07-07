@@ -2,6 +2,7 @@
 
 import { editListing } from "@/api/listings";
 import { getSession } from "@/lib/session";
+import { getUser } from "@/lib/user";
 import { ListingMutationResponse } from "@/types/Listing";
 import { revalidatePath, revalidateTag } from "next/cache";
 
@@ -14,8 +15,9 @@ export default async function addPrices(
     const priceWeekend = data.get("priceWeekend") as string;
 
     const session = await getSession();
+    const user = await getUser();
 
-    if (!session) {
+    if (!user || !session) {
         return { success: false, error: "Unauthorized." };
     }
 

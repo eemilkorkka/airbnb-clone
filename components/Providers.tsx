@@ -4,9 +4,9 @@ import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { getQueryClient } from "@/lib/getQueryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 
-export const Providers = ({ children }: { children: React.ReactNode }) => {
-  const queryClient = getQueryClient();
+const queryClient = getQueryClient();
 
+export const Providers = ({ children }: { children: React.ReactNode }) => {
   console.log(`
                 🟥       
               🟥  🟥

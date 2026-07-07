@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
     viewTransition: true,
     serverActions: {
       bodySizeLimit: "5mb"
-    }
+    },
   },
   turbopack: {}
 };

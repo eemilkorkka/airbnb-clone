@@ -7,24 +7,25 @@ import { createClient } from "@/lib/supabase/browser-client";
 import { useRouter } from "next/navigation";
 
 const supabase = createClient();
-const queryClient = getQueryClient();
 
 export const LogoutButton = () => {
     const router = useRouter();
     const { data: user } = useUser();
+    const queryClient = getQueryClient();
     
     const logOut = async () => {
         await supabase.auth.signOut();
         queryClient.invalidateQueries({ queryKey: ["authenticated-user" ]});
+        router.refresh();
         router.push("/login");
     }
 
     if (!user) return (
-        <Button variant="ghost" className="justify-start" onClick={() => router.push("/login")}>Login or signup</Button>
+        <Button variant="ghost" className="justify-start rounded-none py-4.5 px-5 w-full" onClick={() => router.push("/login")}>Login or signup</Button>
     );
 
     return (
-        <Button variant="ghost" className="justify-start" onClick={logOut}>
+        <Button variant="ghost" className="justify-start rounded-none py-4.5 px-5 w-full" onClick={logOut}>
             Log out
         </Button>
     );

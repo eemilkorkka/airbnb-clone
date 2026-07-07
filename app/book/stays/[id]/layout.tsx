@@ -7,7 +7,7 @@ export default function BookingConfirmationLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <div>
+        <div className="flex flex-col justify-between min-h-screen">
             <header className="p-6 border-b">
                 <Logo />
             </header>

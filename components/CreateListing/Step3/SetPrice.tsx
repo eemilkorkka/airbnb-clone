@@ -23,7 +23,7 @@ import {
 
 import { countryCodes, countryToCurrency } from "@/constants/regions";
 import { useCreateListing } from "@/context/CreateListingContext";
-import useWindowWidth from "@/hooks/useWindowWidth";
+import { useWindowSize } from "@uidotdev/usehooks";
 import { useState } from "react";
 
 interface PriceDialogProps {
@@ -34,7 +34,7 @@ interface PriceDialogProps {
 
 export const SetPrice = ({ title, price, onChange }: PriceDialogProps) => {
     const { listing } = useCreateListing();
-    const width = useWindowWidth();
+    const size = useWindowSize();
     const [open, setOpen] = useState(false);
 
     const countryCode = countryCodes[listing?.location?.country ?? ""];
@@ -66,7 +66,7 @@ export const SetPrice = ({ title, price, onChange }: PriceDialogProps) => {
         </div>
     );
 
-    if (width && width > 743) {
+    if (size.width && size.width > 743) {
         return (
             <Dialog open={open} onOpenChange={setOpen}>
                 <DialogTrigger className="hover:cursor-pointer justify-start" nativeButton={false} render={

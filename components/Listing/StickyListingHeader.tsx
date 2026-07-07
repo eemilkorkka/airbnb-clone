@@ -10,7 +10,7 @@ export const StickyListingHeader = ({ children }: { children: React.ReactNode })
         <>
             <div ref={ref}>{children}</div>
             {!inView && (
-                <header className="hidden md:inline fixed top-0 left-0 right-0 z-60 bg-white shadow-xs border-b w-full">
+                <header className="hidden md:inline fixed top-0 left-0 right-0 z-40 bg-white shadow-xs border-b w-full">
                     <div id="sticky-listing-header" className="max-w-6xl mx-auto flex items-center justify-between px-8 xl:px-0">
                         <div className="flex h-20 items-center gap-8">
                             <Link href="#photos-section">Photos</Link>

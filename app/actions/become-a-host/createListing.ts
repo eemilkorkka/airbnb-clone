@@ -2,11 +2,17 @@
 
 import { API_URL } from "@/constants/general";
 import { getSession } from "@/lib/session";
+import { getUser } from "@/lib/user";
 import { Listing } from "@/types/Listing";
 import { redirect } from "next/navigation";
 
 export default async function createListing() {
     const session = await getSession();
+    const user = await getUser();
+
+    if (!user || !session) {
+        return redirect("/login");
+    }
 
     const response = await fetch(`${API_URL}/listings`, {
         method: "POST",

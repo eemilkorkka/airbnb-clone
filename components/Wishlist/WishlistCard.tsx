@@ -2,16 +2,22 @@ import { Wishlist } from "@/types/Wishlist";
 import { Heart } from "lucide-react";
 import Image from "next/image";
 
-export const WishlistCard = ({ wishlist }: { wishlist: Wishlist }) => {
+interface WishlistCardProps {
+    wishlist: Wishlist;
+    coverWidth?: number;
+    coverHeight?: number;
+}
+
+export const WishlistCard = ({ wishlist, coverWidth, coverHeight }: WishlistCardProps) => {
     const coverPhoto = wishlist.listings[0]?.photos.find(photo => photo.isCover)?.url;
 
     return (
-        <div className="space-y-4 hover:cursor-pointer">
+        <div className="space-y-4 hover:cursor-pointer max-w-[300px]">
             {coverPhoto ? (
                 <Image
                     src={wishlist.listings[0].photos.find(photo => photo.isCover)?.url ?? ""}
-                    width={230}
-                    height={230}
+                    width={coverWidth ?? 230}
+                    height={coverHeight ?? 230}
                     alt="wishlist"
                     className="rounded-3xl aspect-square object-cover"
                 />

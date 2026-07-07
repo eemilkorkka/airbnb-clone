@@ -4,11 +4,12 @@ import { getOwnWishlists } from "@/api/wishlists";
 
 interface SaveButtonWrapperProps {
     listingId: string;
-    location: string;
+    location?: string;
     iconOnly?: boolean;
+    iconClassName?: string;
 }
 
-export const SaveButtonWrapper = async ({ listingId, location, iconOnly }: SaveButtonWrapperProps) => {
+export const SaveButtonWrapper = async ({ listingId, location, iconOnly, iconClassName }: SaveButtonWrapperProps) => {
     const session = await getSession();
     const wishlists = session?.access_token ? await getOwnWishlists(session?.access_token || "") : [];
 
@@ -17,5 +18,6 @@ export const SaveButtonWrapper = async ({ listingId, location, iconOnly }: SaveB
         wishlists={wishlists}
         location={location}
         iconOnly={iconOnly}
+        iconClassName={iconClassName}
     />
 }

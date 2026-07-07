@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/map";
 
 import { Home } from "lucide-react";
-import { Card } from "../ui/card";
+import { Card } from "../../ui/card";
 import { cn } from "@/lib/utils";
 
 interface ListingMapProps {
@@ -19,7 +19,7 @@ interface ListingMapProps {
 export const ListingMap = ({ longLat, address, className }: ListingMapProps) => {
     return (
         <Card className={cn("h-120 p-0 overflow-hidden", className)}>
-            <Map center={longLat} zoom={11}>
+            <Map center={longLat} zoom={longLat[0] !== 0 && longLat[1] !== 0 ? 11 : 1}>
                 <MapControls />
                 {longLat[0] !== 0 && longLat[1] !== 0 && (
                     <MapMarker longitude={longLat[0]} latitude={longLat[1]}>

@@ -17,8 +17,8 @@ export const Listing = ({ listing, rating }: ListingProps) => {
     const symbol = getCurrencySymbol(currency);
 
     return (
-        <Link href={`/rooms/${listing.id}`}>
-            <div className="space-y-2">
+        <Link href={`/rooms/${listing.id}`} className="inline-block w-fit">
+            <div className="space-y-2 w-fit">
                 <div className="relative">
                     <Image
                         src={listing.photos.find(photo => photo.isCover)?.url ?? ""}

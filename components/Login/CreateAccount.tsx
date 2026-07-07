@@ -16,6 +16,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { createAccountFormSchema } from "@/lib/schema";
 import { PasswordInput } from "../ui/custom/PasswordInput";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface CreateAccountFormProps {
     id?: string | undefined;
@@ -26,7 +27,7 @@ const supabase = createClient();
 
 export const CreateAccountForm = ({ id, email }: CreateAccountFormProps) => {
     const router = useRouter();
-
+    const queryClient = useQueryClient();
     const datePickerRef = useRef<HTMLInputElement | null>(null);
     const [isPending, startTransition] = useTransition();
 
@@ -63,7 +64,9 @@ export const CreateAccountForm = ({ id, email }: CreateAccountFormProps) => {
                 if (error) throw error;
 
                 toastSuccess("Account created successfully!");
+                queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
                 router.push("/");
+                router.refresh();
             } catch (error) {
                 toastError(error instanceof Error ? error.message : "An error occurred while creating your account. Please try again.");
             }

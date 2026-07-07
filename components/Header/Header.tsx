@@ -14,13 +14,13 @@ export const Header = async ({ children, className }: HeaderProps) => {
     const user = await getUser();
 
     return (
-        <header className={cn("sticky top-0 flex gap-4 px-12 py-7 bg-neutral-50 shadow-sm items-center justify-between z-30", className)}>
+        <header className={cn("sticky top-0 flex gap-4 px-12 py-7 bg-neutral-50 shadow-sm items-center justify-between z-50", className)}>
             <Logo />
             {children}
             <div className="flex gap-2 items-center">
                 <HeaderLink isLoggedIn={!!user} />
                 {user && <OwnAvatar key={user.id} />}
-                <HamburgerPopover />
+                <HamburgerPopover isLoggedIn={!!user} />
             </div>
         </header>
     );

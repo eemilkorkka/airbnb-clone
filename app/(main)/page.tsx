@@ -5,7 +5,7 @@ export default async function Home() {
   const listings = await getListings();
 
   return (
-    <div className="py-12 px-35">
+    <div className="py-12 max-w-[1600px] mx-auto">
       <div className="flex">
         {listings.map((listing) => (
           <Listing

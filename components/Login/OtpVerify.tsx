@@ -8,11 +8,12 @@ import {
     InputOTPSlot,
 } from "@/components/ui/input-otp";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Button } from "../ui/button";
 import { createClient } from "@/lib/supabase/browser-client";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
+import { Spinner } from "../ui/spinner";
 
 interface OtpVerifyProps {
     email: string;
@@ -27,30 +28,33 @@ export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSu
 
     const [verificationCode, setVerificationCode] = useState("");
     const [error, setError] = useState<string | null>(null);
+    const [isPending, startTransition] = useTransition();
     const queryClient = useQueryClient();
     const router = useRouter();
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        const { data, error } = await supabase.auth.verifyOtp({
-            email: email,
-            token: verificationCode,
-            type: "email"
-        });
+        startTransition(async () => {
+            const { data, error } = await supabase.auth.verifyOtp({
+                email: email,
+                token: verificationCode,
+                type: "email"
+            });
 
-        if (error) {
-            setError(error.message);
-        } else {
-            onVerificationSuccess?.(data.user?.id);
-            if (accountExists) {
-                router.push("/");
-                router.refresh();
-                queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
+            if (error) {
+                setError(error.message);
             } else {
-                onStepChange(2);
+                onVerificationSuccess?.(data.user?.id);
+                if (accountExists) {
+                    router.push("/");
+                    router.refresh();
+                    queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
+                } else {
+                    onStepChange(2);
+                }
             }
-        }
+        });
     }
 
     return (
@@ -79,8 +83,9 @@ export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSu
                     </InputOTP>
                     <p className="text-center">Didn&apos;t get it? <span className="underline font-semibold">Send a new code</span></p>
                 </div>
-                <Button disabled={!verificationCode.trim()} type="submit" className="w-full py-5.5 mt-35">
-                    Continue
+                <Button disabled={!verificationCode.trim() || isPending} type="submit" className="w-full py-5.5 mt-35">
+                    {!isPending && "Continue"}
+                    {isPending && <Spinner />}
                 </Button>
             </form>
         </>

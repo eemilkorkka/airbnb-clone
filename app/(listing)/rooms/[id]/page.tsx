@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Globe, Languages } from "lucide-react";
 import { formatDistance } from 'date-fns';
 import { ALL_AMENITIES } from "@/constants/amenities";
-import { ListingMap } from "@/components/Listing/ListingMap";
+import { ListingMap } from "@/components/Listing/Map/ListingMap";
 import { Separator } from "@/components/ui/separator";
 import { ProfileCard } from "@/components/Profile/ProfileCard";
 import { Metadata } from "next";
@@ -57,14 +57,14 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             <StickyListingHeader>
                 <PhotoGrid photos={listingData.photos} />
             </StickyListingHeader>
-            <div className="relative z-50 flex px-6 md:px-0 -mt-20 md:mt-0 bg-background rounded-t-3xl md:rounded-none md:bg-transparent">
+            <div className="relative z-50 flex px-6 md:z-0 md:px-0 -mt-20 md:mt-0 bg-background rounded-t-3xl md:rounded-none md:bg-transparent">
                 <div className="md:flex-2">
                     <div className="divide-y">
                         <div className="flex flex-col items-center md:items-start py-6">
                             <h1 className="md:hidden text-2xl font-semibold">{listingData.title}</h1>
                             <div className="flex flex-col items-center mt-2 md:items-start">
-                                <h2 className="text-md text-muted-foreground md:text-xl md:text-foreground md:font-semibold">Entire rental unit in {listingData.location.city}, {listingData.location.country}</h2>
-                                <p className="text-muted-foreground md:text-foreground">{listingData.guests} guests · {listingData.beds} beds · {listingData.bathrooms} bathrooms</p>
+                                <h2 className="text-sm text-muted-foreground md:text-xl md:text-foreground md:font-semibold">Entire rental unit in {listingData.location.city}, {listingData.location.country}</h2>
+                                <p className="text-sm md:text-base text-muted-foreground md:text-foreground">{listingData.guests} guests · {listingData.beds} beds · {listingData.bathrooms} bathrooms</p>
                             </div>
                         </div>
                         <div className="py-6 flex gap-6 items-center">
@@ -100,8 +100,10 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                     <ReservationCard listing={listingData} />
                 </div>
             </div>
-            <Separator className="my-2" />
-            <div id="location-section" className="space-y-4 py-6 px-6 md:px-0">
+            <div className="px-6 md:px-0">
+                <Separator className="my-2" />
+            </div>
+            <div id="location-section" className="space-y-4 px-6 md:px-0">
                 <h2 className="text-xl font-semibold">Where you&apos;ll be</h2>
                 <p>{listingData.location.address}, {listingData.location.city}, {listingData.location.country}</p>
                 <ListingMap
@@ -110,8 +112,10 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                     className="h-80 md:h-120"
                 />
             </div>
-            <Separator className="my-2" />
-            <div className="space-y-4 py-6 px-6 md:px-0">
+            <div className="px-6 md:px-0">
+                <Separator className="my-2 px-6 md:px-0" />
+            </div>
+            <div className="space-y-4 px-6 md:px-0">
                 <h2 className="text-xl font-semibold">Meet your host</h2>
                 <ProfileCard user={listingData.host} />
                 {listingData.host.optionalUserInfo && (

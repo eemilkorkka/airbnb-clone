@@ -1,8 +1,10 @@
+import "server-only";
+
 import { API_URL } from "@/constants/general";
 import { CreateWishlistDto, SaveToWishlistResponse, Wishlist } from "@/types/Wishlist";
 
-export async function getOwnWishlists(accessToken: string): Promise<Wishlist[] | null> {
-    if (!accessToken) return null;
+export async function getOwnWishlists(accessToken: string): Promise<Wishlist[] | undefined> {
+    if (!accessToken) return; 
     
     const response = await fetch(`${API_URL}/wishlists/me`, {
         headers: {
@@ -15,6 +17,23 @@ export async function getOwnWishlists(accessToken: string): Promise<Wishlist[] |
 
     if (!response.ok) {
         throw new Error(result.title || "Failed to fetch wishlists");
+    }
+
+    return result;
+}
+
+export async function getWishlistById(id: string, accessToken: string): Promise<Wishlist> {
+    const response = await fetch(`${API_URL}/wishlists/${id}`, {
+        headers: {
+            "Authorization": `Bearer ${accessToken}`
+        },
+        next: { tags: [`wishlist-${id}`] }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.title || "Failed to fetch wishlist");
     }
 
     return result;

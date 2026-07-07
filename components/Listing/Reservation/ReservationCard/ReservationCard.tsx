@@ -54,7 +54,7 @@ export const ReservationCard = ({ listing }: { listing: Listing }) => {
 
     return (
         <>
-            <Card ref={ref} className="sticky top-50 px-2 gap-0 shadow-lg ring-0">
+            <Card ref={ref} className="sticky top-50 px-2 gap-0 shadow-lg">
                 <CardHeader className={cn("text-xl font-semibold mb-4", checkInValue && checkOutValue && "underline")}>
                     {headerText}
                 </CardHeader>

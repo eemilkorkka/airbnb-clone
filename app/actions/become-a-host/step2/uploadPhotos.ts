@@ -40,6 +40,6 @@ export default async function uploadPhotos(
         return { success: true, photoUrls: uploadedPhotoUrls };
 
     } catch (error) {
-        return { success: false, error: "An error occurred while uploading photos." };
+        return { success: false, error: error instanceof Error ? error.message : "An error occurred while uploading photos." };
     }
 }

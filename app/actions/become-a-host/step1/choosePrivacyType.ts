@@ -2,6 +2,7 @@
 
 import { editListing } from "@/api/listings";
 import { getSession } from "@/lib/session";
+import { getUser } from "@/lib/user";
 import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 
@@ -12,9 +13,10 @@ export default async function choosePrivacyType(
 ): Promise<ListingMutationResponse> {
     const privacyType = data.get("privacyType") as string;
 
+    const user = await getUser();
     const session = await getSession();
 
-    if (!session) {
+    if (!user || !session) {
         return { success: false, error: "Unauthorized." };
     }
 

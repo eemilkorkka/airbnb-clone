@@ -51,15 +51,13 @@ export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetail
 
         const { data: { session } } = await supabase.auth.getSession();
         const bearerToken = session?.access_token ?? "";
-        console.log(bearerToken);
 
         mutate({ listingId: params.id as string, formData, bearerToken });
     }
 
     const confirmReservationButton = (
         <Button disabled={isPending} type="submit" className="w-full py-5">
-            Confirm reservation
-            {isPending && <Spinner />}
+            {isPending ? <Spinner /> : "Confirm reservation"}
         </Button>
     );
 

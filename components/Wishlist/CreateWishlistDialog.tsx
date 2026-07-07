@@ -11,11 +11,11 @@ interface CreateWishlistDialogProps {
     onOpenChange: (open: boolean) => void;
     onSubmit: (hasSaved: boolean) => void;
     hasSaved: boolean;
-    location: string;
+    location?: string;
 }
 
 export const CreateWishlistDialog = ({ listingId, open, onOpenChange, onSubmit, hasSaved, location }: CreateWishlistDialogProps) => {
-    const [name, setName] = useState(location);
+    const [name, setName] = useState(location ?? "Wishlist #1");
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();

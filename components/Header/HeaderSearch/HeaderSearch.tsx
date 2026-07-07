@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Search } from 'lucide-react';
 import { HeaderSearchOption } from "./HeaderSearchOption";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ActiveIndicator } from "./ActiveIndicator";
 import { HeaderSearchSeparator } from "./HeaderSearchSeparator";
@@ -44,6 +44,11 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
         setHoveredOption(id);
     }
 
+    const shouldShowSeparator = (a: TabId, b: TabId) => {
+        const relevantId = activeTabId ?? hoveredOption;
+        return !relevantId || (relevantId !== a && relevantId !== b);
+    }
+
     useEffect(() => {
         const handleOutsideClick = (event: MouseEvent) => {
             if (containerRef.current?.contains(event.target as Node)) return;
@@ -70,14 +75,6 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
 
     if (pathname !== "/" && !isListingPage) return null;
 
-    const sep1Visible = activeTabId
-        ? activeTabId !== "first" && activeTabId !== "second"
-        : true;
-
-    const sep2Visible = activeTabId
-        ? activeTabId !== "third" && activeTabId !== "second"
-        : true;
-
     return (
         <div
             ref={containerRef}
@@ -95,7 +92,8 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
                 className={cn("flex-row-reverse items-center justify-center")}
                 titleClassName={cn(isMinimized && "ml-10")}
                 onClick={() => handleOptionClick("first")}
-                onHover={() => handleOptionHover("first")}
+                onMouseEnter={() => handleOptionHover("first")}
+                onMouseLeave={() => handleOptionHover(null)}
             >
                 <Image
                     src={HouseIcon}
@@ -111,13 +109,11 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
                 />
             </HeaderSearchOption>
 
-            {hoveredOption !== "first" && hoveredOption !== "second" && (
-                <HeaderSearchSeparator
-                    activeTab={activeTabEl}
-                    isMinimized={isMinimized}
-                    showSeparator={sep1Visible}
-                />
-            )}
+            <HeaderSearchSeparator
+                activeTab={activeTabEl}
+                isMinimized={isMinimized}
+                showSeparator={shouldShowSeparator("first", "second")}
+            />
 
             <HeaderSearchOption
                 ref={secondRef}
@@ -127,16 +123,15 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
                 isMinimized={isMinimized}
                 titleClassName={isMinimized ? "text-center" : ""}
                 onClick={() => handleOptionClick("second")}
-                onHover={() => handleOptionHover("second")}
+                onMouseEnter={() => handleOptionHover("second")}
+                onMouseLeave={() => handleOptionHover(null)}
             />
 
-            {hoveredOption !== "third" && hoveredOption !== "second" && (
-                <HeaderSearchSeparator
-                    activeTab={activeTabEl}
-                    isMinimized={isMinimized}
-                    showSeparator={sep2Visible}
-                />
-            )}
+            <HeaderSearchSeparator
+                activeTab={activeTabEl}
+                isMinimized={isMinimized}
+                showSeparator={shouldShowSeparator("second", "third")}
+            />
 
             <HeaderSearchOption
                 ref={thirdRef}
@@ -145,13 +140,14 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
                 activeTabText={activeTabId ?? undefined}
                 isMinimized={isMinimized}
                 onClick={() => handleOptionClick("third")}
-                onHover={() => handleOptionHover("third")}
+                onMouseEnter={() => handleOptionHover("third")}
+                onMouseLeave={() => handleOptionHover(null)}
             >
                 <Link href="/" className={cn(
                     "flex gap-2 items-center text-white absolute right-2 top-1/2 -translate-y-1/2",
                     "rounded-full bg-rose-600 hover:bg-rose-500",
                     "overflow-hidden transition-all duration-500 ease-in-out",
-                    isMinimized ? "p-1.5 max-w-11" : "p-3 max-w-40",
+                    isMinimized ? "p-1.5" : "p-3 max-w-40",
                     activeTabId && "bg-airbnb"
                 )}>
                     <Search className={cn(isMinimized ? "size-4" : "size-5")} />

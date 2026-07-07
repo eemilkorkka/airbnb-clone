@@ -15,10 +15,11 @@ interface SaveButtonProps {
     listingId: string;
     wishlists: Wishlist[] | null;
     iconOnly?: boolean;
-    location: string;
+    location?: string;
+    iconClassName?: string;
 }
 
-export const SaveButton = ({ listingId, wishlists, iconOnly, location }: SaveButtonProps) => {
+export const SaveButton = ({ listingId, wishlists, iconOnly, location, iconClassName }: SaveButtonProps) => {
     const [createWishlistDialogOpen, setCreateWishlistDialogOpen] = useState(false);
     const [saveToWishlistDialogOpen, setSaveToWishlistDialogOpen] = useState(false);
     const { data: user } = useUser();
@@ -56,19 +57,13 @@ export const SaveButton = ({ listingId, wishlists, iconOnly, location }: SaveBut
     return (
         <>
             {iconOnly ? (
-                <button
-                    type="button"
+                <Heart
+                    className={cn("absolute right-3 top-3 size-6 text-white hover:cursor-pointer", optimisticSave && "fill-red-500", iconClassName)}
+                    strokeWidth="1.5"
+                    fill="black"
+                    fillOpacity={optimisticSave ? 1 : 0.5}
                     onClick={handleSaveClick}
-                    className="absolute right-3 top-3 rounded-full p-1"
-                    aria-label={optimisticSave ? "Unsave listing" : "Save listing"}
-                >
-                    <Heart
-                        className={cn("size-6 text-white hover:cursor-pointer", optimisticSave && "fill-red-500")}
-                        strokeWidth="1.5"
-                        fill="black"
-                        fillOpacity={optimisticSave ? 1 : 0.5}
-                    />
-                </button>
+                />
             ) : (
                 <Button variant="ghost" onClick={handleSaveClick}>
                     <Heart className={cn(optimisticSave && "fill-red-500 text-red-500")} />

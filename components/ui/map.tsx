@@ -190,7 +190,7 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
   const resolvedTheme = useResolvedTheme(themeProp);
 
   const isControlled = viewport !== undefined && onViewportChange !== undefined;
-
+  
   const onViewportChangeRef = useRef(onViewportChange);
   onViewportChangeRef.current = onViewportChange;
 
@@ -524,7 +524,7 @@ function PopupCloseButton({ onClick }: { onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-label="Close popup"
-      className="focus-visible:ring-ring hover:bg-muted text-foreground absolute top-0.5 right-0.5 z-10 inline-flex size-5 cursor-pointer items-center justify-center rounded-sm transition-colors focus:outline-none focus-visible:ring-2"
+      className="focus-visible:ring-ring bg-background text-foreground absolute right-3 top-3 z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2"
     >
       <X className="size-3.5" />
     </button>

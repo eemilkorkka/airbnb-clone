@@ -3,6 +3,7 @@
 import { API_URL } from "@/constants/general";
 import { getSession } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server-client";
+import { getUser } from "@/lib/user";
 import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
@@ -18,8 +19,9 @@ export default async function addPhotos(
 
     const cookieStore = await cookies();
     const supabase = createClient(cookieStore);
+    const user = await getUser();
 
-    if (!session) {
+    if (!user || !session) {
         return { success: false, error: "Unauthorized." };
     }
 
