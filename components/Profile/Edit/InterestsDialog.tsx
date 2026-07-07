@@ -40,6 +40,13 @@ export const InterestsDialog = ({ open, initialInterests, onOpenChange }: Intere
         const formData = new FormData(e.currentTarget);
         const interests = formData.get("interests")?.toString().split(",").filter(Boolean);
 
+        const claimsData = await supabase.auth.getClaims();
+
+        if (!claimsData?.data?.claims) {
+            toastError("Unathorized.");
+            return;
+        }
+
         const { data: { session } } = await supabase.auth.getSession();
 
         try {

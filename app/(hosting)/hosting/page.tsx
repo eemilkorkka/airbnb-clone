@@ -2,17 +2,17 @@ import book from "../../../public/book.png";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import createListing from "@/app/actions/become-a-host/createListing";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { redirect } from "next/navigation";
 
 export default async function Hosting() {
-    const user = await getUser();
+    const claimsData = await getClaims();
 
-    if (!user) {
+    if (!claimsData?.claims) {
         redirect("/login")
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claimsData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
 

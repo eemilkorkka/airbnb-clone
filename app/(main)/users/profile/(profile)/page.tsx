@@ -1,16 +1,16 @@
 import { AboutMe } from "@/components/Profile/AboutMe";
 import { OwnProfileCard } from "@/components/Profile/OwnProfileCard";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { redirect } from "next/navigation";
 
 export default async function OwnProfilePage() {
-    const user = await getUser();
+   const claismData = await getClaims();
 
-    if (!user) {
+    if (!claismData?.claims) {
         redirect("/login");
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claismData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
 

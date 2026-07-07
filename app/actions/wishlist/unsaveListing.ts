@@ -1,13 +1,15 @@
 "use server";
 
 import { unsaveListingFromWishlist } from "@/api/wishlists";
+import { getClaims } from "@/lib/claims";
 import { getSession } from "@/lib/session";
 import { updateTag } from "next/cache";
 
 export async function unsaveListing(listingId: string) {
+    const claimsData = await getClaims();
     const session = await getSession();
 
-    if (!session) {
+    if (!claimsData?.claims || !session) {
         throw new Error("Unauthorized");
     }
 

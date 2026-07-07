@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server-client";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { ListingMutationResponse } from "@/types/Listing";
 import { cookies } from "next/headers";
 
@@ -10,9 +10,9 @@ export default async function uploadPhotos(
     prevState: ListingMutationResponse,
     data: FormData
 ): Promise<ListingMutationResponse> {
-    const user = await getUser();
+    const claimsData = await getClaims();
 
-    if (!user) {
+    if (!claimsData?.claims) {
         return { success: false, error: "Unauthorized." };
     }
 
@@ -25,7 +25,7 @@ export default async function uploadPhotos(
             photos.map(async (photo) => {
                 const { data, error } = await supabase.storage
                     .from("Airbnb")
-                    .upload(`${user.id}/${listingId}/${Date.now()}-${photo.name}.${photo.type.split('/')[1]}`, photo, {
+                    .upload(`${claimsData.claims.sub}/${listingId}/${Date.now()}-${photo.name}.${photo.type.split('/')[1]}`, photo, {
                         cacheControl: "3600",
                     });
 

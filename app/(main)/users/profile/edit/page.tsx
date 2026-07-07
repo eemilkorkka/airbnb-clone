@@ -1,15 +1,15 @@
 import { redirect } from "next/navigation";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { EditProfileForm } from "@/components/Profile/Edit/EditProfileForm";
 
 export default async function EditProfilePage() {
-    const user = await getUser();
+    const claimsData = await getClaims();
 
-    if (!user) {
+    if (!claimsData?.claims) {
         redirect("/login");
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claimsData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
 

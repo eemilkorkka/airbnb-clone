@@ -1,8 +1,8 @@
 "use server";
 
 import { editListing } from "@/api/listings";
+import { getClaims } from "@/lib/claims";
 import { getSession } from "@/lib/session";
-import { getUser } from "@/lib/user";
 import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 
@@ -13,10 +13,10 @@ export default async function addAmenities(
 ): Promise<ListingMutationResponse> {
     const amenities = data.get("amenities") as string;
 
+    const claimsData = await getClaims();
     const session = await getSession();
-    const user = await getUser();
 
-    if (!user || !session) {
+    if (!claimsData?.claims || !session) {
         return { success: false, error: "Unauthorized." };
     }
 

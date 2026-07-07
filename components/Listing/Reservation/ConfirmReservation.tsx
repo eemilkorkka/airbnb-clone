@@ -12,7 +12,7 @@ import { ErrorAlert } from "../../ui/custom/ErrorAlert";
 import { getListingPrice, getNumberOfNights } from "@/lib/listing";
 import { useMutation } from "@tanstack/react-query";
 import { reserveListing } from "@/api/reservations";
-import { toastSuccess } from "@/lib/toast";
+import { toastError, toastSuccess } from "@/lib/toast";
 import { createClient } from "@/lib/supabase/browser-client";
 import { ConfirmReservationMutation } from "@/types/Reservation";
 
@@ -48,6 +48,13 @@ export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetail
     const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
+
+        const claimsData = await supabase.auth.getClaims();
+
+        if (!claimsData?.data?.claims) {
+            toastError("Unathorized.");
+            return;
+        }
 
         const { data: { session } } = await supabase.auth.getSession();
         const bearerToken = session?.access_token ?? "";

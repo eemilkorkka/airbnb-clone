@@ -11,7 +11,7 @@ import { Item } from "./EditProfileForm";
 import { Input } from "@/components/ui/custom/Input";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/browser-client";
-import { toastError } from "@/lib/toast";
+import { toastError, toastSuccess } from "@/lib/toast";
 import { getQueryClient } from "@/lib/getQueryClient";
 import { useState } from "react";
 import { OptionalUserInfo } from "@/types/User";
@@ -57,6 +57,13 @@ export const InputDialog = ({ open, selectedItem, optionalUserInfo, onOpenChange
         const formData = new FormData(e.currentTarget);
         const patchValue = getValueToSubmit(formData);
 
+        const claimsData = await supabase.auth.getClaims();
+
+        if (!claimsData?.data?.claims) {
+            toastError("Unathorized.");
+            return;
+        }
+        
         const { data: { session } } = await supabase.auth.getSession();
 
         try {

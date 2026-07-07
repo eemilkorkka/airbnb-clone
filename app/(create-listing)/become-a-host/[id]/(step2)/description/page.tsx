@@ -1,6 +1,5 @@
 import { ViewTransition } from "react";
-import { BottomNavigation } from "@/components/CreateListing/BottomNavigation";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
 import { Description } from "@/components/CreateListing/Step2/Description";
@@ -10,13 +9,13 @@ export const metadata: Metadata = {
 }
 
 export default async function DescriptionPage() {
-    const user = await getUser();
+    const claismData = await getClaims();
 
-    if (!user) {
+    if (!claismData?.claims) {
         redirect("/login");
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claismData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
 

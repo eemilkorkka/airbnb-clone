@@ -1,21 +1,23 @@
 import { getOwnWishlists } from "@/api/wishlists";
 import { WishlistCard } from "@/components/Wishlist/WishlistCard";
+import { getClaims } from "@/lib/claims";
 import { getSession } from "@/lib/session";
-import { getUser } from "@/lib/user";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export default async function WishlistsPage() {
-    const user = await getUser();
+    const claimsData = await getClaims();
     const session = await getSession();
 
-    if (!user || !session) {
+    if (!claimsData?.claims || !session) {
         redirect("/login")
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claimsData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
+
+    console.log(claimsData.header);
 
     const wishlists = await getOwnWishlists(session.access_token);
 

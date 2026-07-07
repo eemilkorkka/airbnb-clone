@@ -13,7 +13,7 @@ import { unsaveListing } from "@/app/actions/wishlist/unsaveListing";
 
 interface SaveButtonProps {
     listingId: string;
-    wishlists: Wishlist[] | null;
+    wishlists: Wishlist[] | undefined;
     iconOnly?: boolean;
     location?: string;
     iconClassName?: string;

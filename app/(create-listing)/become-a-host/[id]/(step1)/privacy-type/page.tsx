@@ -1,24 +1,24 @@
 import { ViewTransition } from "react";
 import { PrivacyType } from "@/components/CreateListing/Step1/PrivacyType";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Choose the type of place you have",
+    title: "Choose the type of place you have",
 }
 
 export default async function PrivacyTypePage() {
-    const user = await getUser();
+    const claismData = await getClaims();
 
-    if (!user) {
+    if (!claismData?.claims) {
         redirect("/login");
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claismData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
-    
+
     return (
         <ViewTransition
             enter={{

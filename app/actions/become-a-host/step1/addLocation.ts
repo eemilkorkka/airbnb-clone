@@ -1,8 +1,8 @@
 "use server";
 
 import { API_URL } from "@/constants/general";
+import { getClaims } from "@/lib/claims";
 import { getSession } from "@/lib/session";
-import { getUser } from "@/lib/user";
 import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 
@@ -17,10 +17,10 @@ export default async function addLocation(
     const latitude = parseFloat(data.get("latitude") as string);
     const longitude = parseFloat(data.get("longitude") as string);
 
-    const user = await getUser();
+    const claimsData = await getClaims();
     const session = await getSession();
 
-    if (!user || !session) {
+    if (!claimsData?.claims || !session) {
         return { success: false, error: "Unauthorized." };
     }
 

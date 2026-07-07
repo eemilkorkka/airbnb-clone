@@ -1,7 +1,7 @@
 import { ViewTransition } from "react";
 import { Metadata } from "next";
 import { Photos } from "@/components/CreateListing/Step2/Photos/Photos";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 }
 
 export default async function PhotosPage() {
-    const user = await getUser();
+    const claismData = await getClaims();
 
-    if (!user) {
+    if (!claismData?.claims) {
         redirect("/login");
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claismData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
 

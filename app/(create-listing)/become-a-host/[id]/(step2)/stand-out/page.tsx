@@ -1,22 +1,22 @@
 import { NextStepButton } from "@/components/CreateListing/NextStepButton";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ViewTransition } from "react";
 
 export const metadata: Metadata = {
-  title: "Step 2: Make your place stand out",
-  description: "In this step, you'll add some additional details about your place, like amenities, photos, title and description.",
+    title: "Step 2: Make your place stand out",
+    description: "In this step, you'll add some additional details about your place, like amenities, photos, title and description.",
 }
 
 export default async function StandOut() {
-    const user = await getUser();
+    const claismData = await getClaims();
 
-    if (!user) {
-        redirect("/login")
+    if (!claismData?.claims) {
+        redirect("/login");
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claismData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
 

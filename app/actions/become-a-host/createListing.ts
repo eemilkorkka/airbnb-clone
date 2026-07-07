@@ -2,15 +2,15 @@
 
 import { API_URL } from "@/constants/general";
 import { getSession } from "@/lib/session";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { Listing } from "@/types/Listing";
 import { redirect } from "next/navigation";
 
 export default async function createListing() {
+    const claimsData = await getClaims();
     const session = await getSession();
-    const user = await getUser();
 
-    if (!user || !session) {
+    if (!claimsData?.claims || !session) {
         return redirect("/login");
     }
 

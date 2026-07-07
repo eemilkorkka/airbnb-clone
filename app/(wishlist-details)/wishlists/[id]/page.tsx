@@ -13,22 +13,22 @@ import {
 
 import { getWishlistById } from "@/api/wishlists";
 import { getSession } from "@/lib/session";
-import { getUser } from "@/lib/user";
 import { notFound, redirect } from "next/navigation";
 import { Listing } from "@/components/Listing/Listing";
 import { ListingMapPopup } from "@/components/Listing/Map/ListingMapPopup";
 import Link from "next/link";
+import { getClaims } from "@/lib/claims";
 
 export default async function WishlistPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
+    const claimsData = await getClaims();
     const session = await getSession();
-    const user = await getUser();
 
-    if (!user || !session) {
+    if (!claimsData?.claims || !session) {
         redirect("/login");
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claimsData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
 
@@ -69,7 +69,7 @@ export default async function WishlistPage({ params }: { params: Promise<{ id: s
             <div className="flex-1">
                 <Card className="w-full h-full p-0 rounded-none">
                     <Map center={[wishlist.listings[0]?.location.longitude ?? 0, wishlist.listings[0]?.location.latitude ?? 0]} zoom={wishlist.listings.length > 0 ? 11 : 1}>
-                        <MapControls position="top-right"  />
+                        <MapControls position="top-right" />
                         {wishlist.listings.length > 0 && wishlist.listings.map((listing) => (
                             <MapMarker longitude={listing.location.longitude} latitude={listing.location.latitude} key={listing.id}>
                                 <MarkerContent>

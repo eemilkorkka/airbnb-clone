@@ -3,10 +3,10 @@ import "server-only";
 import { cookies } from "next/headers";
 import { createClient } from "./supabase/server-client";
 
-export async function getUser() {
+export async function getClaims() {
     const cookieStore = await cookies();
     const supabase = createClient(cookieStore);
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data } = await supabase.auth.getClaims();
 
-    return user;
+    return data;
 }

@@ -1,11 +1,11 @@
 import { LoginForm } from "@/components/Login/LoginForm";
 import { redirect } from "next/navigation";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 
 export default async function LoginPage() {
-    const user = await getUser();
+    const claimsData = await getClaims();
 
-    if (user) {
+    if (claimsData?.claims) {
         redirect("/")
     }
 

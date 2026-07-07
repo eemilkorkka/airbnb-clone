@@ -1,5 +1,5 @@
 import { FloorPlan } from "@/components/CreateListing/Step1/FloorPlan";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ViewTransition } from "react";
@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 }
 
 export default async function FloorPlanPage() {
-    const user = await getUser();
+    const claismData = await getClaims();
 
-    if (!user) {
+    if (!claismData?.claims) {
         redirect("/login");
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claismData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
 

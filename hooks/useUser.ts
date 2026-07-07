@@ -9,11 +9,11 @@ export const useUser = () => {
     return useQuery<User | null>({
         queryKey: ["authenticated-user"],
         queryFn: async () => {
-            const { data: { user } } = await supabase.auth.getUser();
+            const { data, error } = await supabase.auth.getClaims();
 
-            if (!user) return null;
+            if (!data?.claims || error) return null;
 
-            const res = await fetch(`${API_URL}/users/${user.email}`);
+            const res = await fetch(`${API_URL}/users/${data.claims.email}`);
             if (!res.ok) throw new Error("Failed to fetch user");
 
             return res.json();

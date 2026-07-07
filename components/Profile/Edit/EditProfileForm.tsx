@@ -68,6 +68,13 @@ export const EditProfileForm = () => {
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
+        const claimsData = await supabase.auth.getClaims();
+
+        if (!claimsData?.data?.claims) {
+            toastError("Unathorized.");
+            return;
+        }
+
         const { data: { session } } = await supabase.auth.getSession();
 
         const patchOperations: PatchDocument[] = [

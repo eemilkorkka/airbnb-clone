@@ -43,6 +43,13 @@ export const CreateAccountForm = ({ id, email }: CreateAccountFormProps) => {
 
     const onSubmit = (data: z.infer<typeof createAccountFormSchema>) => {
         startTransition(async () => {
+            const claimsData = await supabase.auth.getClaims();
+
+            if (!claimsData?.data?.claims) {
+                toastSuccess("Unathorized.");
+                return;
+            }
+            
             const { data: { session } } = await supabase.auth.getSession();
 
             const user: CreateUserDto = {

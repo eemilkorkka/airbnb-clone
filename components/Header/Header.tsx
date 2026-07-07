@@ -2,7 +2,7 @@ import { OwnAvatar } from "@/components/User/OwnAvatar";
 import { Logo } from "./Logo";
 import { HamburgerPopover } from "./HamburgerPopover";
 import { HeaderLink } from "./HeaderLink";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { cn } from "@/lib/utils";
 
 interface HeaderProps {
@@ -11,16 +11,16 @@ interface HeaderProps {
 }
 
 export const Header = async ({ children, className }: HeaderProps) => {
-    const user = await getUser();
+    const claimsData = await getClaims();
 
     return (
         <header className={cn("sticky top-0 flex gap-4 px-12 py-7 bg-neutral-50 shadow-sm items-center justify-between z-50", className)}>
             <Logo />
             {children}
             <div className="flex gap-2 items-center">
-                <HeaderLink isLoggedIn={!!user} />
-                {user && <OwnAvatar key={user.id} />}
-                <HamburgerPopover isLoggedIn={!!user} />
+                <HeaderLink isLoggedIn={!!claimsData?.claims} />
+                {claimsData?.claims && <OwnAvatar key={claimsData.claims.sub} />}
+                <HamburgerPopover isLoggedIn={!!claimsData?.claims} />
             </div>
         </header>
     );

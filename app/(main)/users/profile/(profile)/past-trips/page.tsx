@@ -1,11 +1,15 @@
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { redirect } from "next/navigation";
 
 export default async function PastTripsPage() {
-    const user = await getUser();
+    const claismData = await getClaims();
 
-    if (!user) {
+    if (!claismData?.claims) {
         redirect("/login");
+    }
+
+    if (!claismData.claims.user_metadata?.has_onboarded) {
+        redirect("/onboarding");
     }
 
     return (

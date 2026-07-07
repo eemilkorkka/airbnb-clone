@@ -1,7 +1,7 @@
 import { getBookingConfirmationByListingId } from "@/api/listings";
 import { ConfirmReservation } from "@/components/Listing/Reservation/ConfirmReservation";
 import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
-import { getUser } from "@/lib/user";
+import { getClaims } from "@/lib/claims";
 import { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
@@ -12,13 +12,13 @@ export const metadata: Metadata = {
 
 export default async function ConfirmReservationPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const user = await getUser();
+    const claimsData = await getClaims();
 
-    if (!user) {
+    if (!claimsData?.claims) {
         redirect("/login")
     }
 
-    if (!user.user_metadata.has_onboarded) {
+    if (!claimsData.claims.user_metadata?.has_onboarded) {
         redirect("/onboarding");
     }
     

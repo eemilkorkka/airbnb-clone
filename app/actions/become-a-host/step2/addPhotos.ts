@@ -1,9 +1,9 @@
 "use server";
 
 import { API_URL } from "@/constants/general";
+import { getClaims } from "@/lib/claims";
 import { getSession } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server-client";
-import { getUser } from "@/lib/user";
 import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
@@ -15,13 +15,14 @@ export default async function addPhotos(
 ): Promise<ListingMutationResponse> {
     const photos = data.get("photos") as string;
     const photosArray = photos.split(",").filter(Boolean);
+
+    const claimsData = await getClaims();
     const session = await getSession();
 
     const cookieStore = await cookies();
     const supabase = createClient(cookieStore);
-    const user = await getUser();
 
-    if (!user || !session) {
+    if (!claimsData?.claims || !session) {
         return { success: false, error: "Unauthorized." };
     }
 
