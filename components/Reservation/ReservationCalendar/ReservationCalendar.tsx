@@ -13,9 +13,7 @@ export const ReservationCalendar = () => {
 
     return (
         <>
-            <div>
-                <ReservationDetails />
-            </div>
+            <ReservationDetails />
             <DateRangePicker
                 dateRange={dateRange}
                 onDateRangeSelect={setDateRange}

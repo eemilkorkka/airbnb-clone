@@ -21,9 +21,9 @@ export const MobileBottomBar = () => {
     const headerText = !checkInValue && !checkOutValue || checkInValue === checkOutValue ? "Add dates for prices" : `${currency}${listingPrice} total`;
 
     return (
-        <div className="fixed flex flex-col sm:flex-row flex-col sm:items-center space-y-4 justify-between bottom-0 left-0 right-0 bg-white p-5 border-t z-50">
+        <div className="fixed flex flex-col space-y-4 sm:space-y-0 sm:flex-row sm:items-center flex-col justify-between bottom-0 left-0 right-0 bg-white p-5 border-t z-50">
             <p className={cn("font-semibold", checkInValue && checkOutValue && checkInValue !== checkOutValue && "underline")}>{headerText}</p>
             <DatesPickerDrawer />
         </div>
-    )
+    );
 }
