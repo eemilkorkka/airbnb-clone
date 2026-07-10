@@ -20,7 +20,7 @@ export default function ListingLayout({
                     {modal}
                 </div>
             </main>
-            <Footer />
+            <Footer className="pb-30" />
         </div>
     );
 }

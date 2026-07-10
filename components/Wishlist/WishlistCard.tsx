@@ -4,25 +4,23 @@ import Image from "next/image";
 
 interface WishlistCardProps {
     wishlist: Wishlist;
-    coverWidth?: number;
-    coverHeight?: number;
 }
 
-export const WishlistCard = ({ wishlist, coverWidth, coverHeight }: WishlistCardProps) => {
+export const WishlistCard = ({ wishlist }: WishlistCardProps) => {
     const coverPhoto = wishlist.listings[0]?.photos.find(photo => photo.isCover)?.url;
 
     return (
-        <div className="space-y-4 hover:cursor-pointer max-w-[300px]">
+        <div className="space-y-4 hover:cursor-pointer w-full">
             {coverPhoto ? (
                 <Image
-                    src={wishlist.listings[0].photos.find(photo => photo.isCover)?.url ?? ""}
-                    width={coverWidth ?? 230}
-                    height={coverHeight ?? 230}
+                    src={coverPhoto}
+                    width={230}
+                    height={230}
                     alt="wishlist"
-                    className="rounded-3xl aspect-square object-cover"
+                    className="rounded-3xl aspect-square object-cover w-full h-auto"
                 />
             ) : (
-                <div className="flex justify-center items-center rounded-3xl aspect-square bg-foreground/20">
+                <div className="flex justify-center items-center rounded-3xl aspect-square bg-foreground/20 w-full">
                     <Heart className="size-12" stroke="white" />
                 </div>
             )}

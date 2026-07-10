@@ -1,26 +1,28 @@
 "use client";
 
-import { Button } from "../../../ui/button";
-import { Calendar } from "../../../ui/calendar"
-import { Card, CardContent } from "../../../ui/card"
 import { startOfDay, startOfToday } from "date-fns";
 import { DateRange } from "react-day-picker";
 import { useWindowSize } from "@uidotdev/usehooks";
+import { Card, CardContent } from "@/components/ui/card";
+import { Calendar } from "@/components/ui/calendar";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface RangePickerProps {
     dateRange: DateRange | undefined;
     children?: React.ReactNode;
     bookedDates: { checkIn: Date; checkOut: Date }[];
     numberOfMonths?: number;
+    className?: string;
     onDateRangeSelect: (range: DateRange | undefined) => void;
 }
 
-export const DateRangePicker = ({ dateRange, children, bookedDates, numberOfMonths = 1, onDateRangeSelect }: RangePickerProps) => {
+export const DateRangePicker = ({ dateRange, children, bookedDates, numberOfMonths = 1, className, onDateRangeSelect }: RangePickerProps) => {
     const size = useWindowSize();
     const useSingleMonth = size.width === null || size.width < 1088;
 
     return (
-        <Card className="w-full p-0 m-0 ring-0">
+        <Card className={cn("w-full p-0 m-0 ring-0", className)}>
             <CardContent className="p-0">
                 <Calendar
                     mode="range"

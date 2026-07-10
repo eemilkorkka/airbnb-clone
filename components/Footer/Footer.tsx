@@ -6,12 +6,13 @@ import facebook from "../../public/facebook.svg";
 import x from "../../public/x.svg";
 import instagram from "../../public/instagram.svg";
 import { AirbnbFooterLinks, HostingFooterLinks, SupportFooterLinks } from "@/constants/footer";
+import { cn } from "@/lib/utils";
 
 const icons = [facebook, x, instagram];
 
-export const Footer = () => {
+export const Footer = ({ className }: { className?: string }) => {
     return (
-        <footer className="bg-neutral-50">
+        <footer className={cn("bg-neutral-50", className)}>
             <div className="flex flex-col lg:flex-row px-12 border-t pt-25 pb-12">
                 <FooterSection title="Support" items={SupportFooterLinks} />
                 <Separator className="inline lg:hidden" />

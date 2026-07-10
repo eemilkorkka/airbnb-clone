@@ -7,14 +7,14 @@ import { getCurrencySymbol } from "@/lib/utils";
 import { BookingConfirmationDTO } from "@/types/Listing";
 import Image from "next/image";
 import { useParams, useSearchParams } from "next/navigation";
-import { Spinner } from "../../ui/spinner";
-import { ErrorAlert } from "../../ui/custom/ErrorAlert";
 import { getListingPrice, getNumberOfNights } from "@/lib/listing";
 import { useMutation } from "@tanstack/react-query";
 import { reserveListing } from "@/api/reservations";
 import { toastError, toastSuccess } from "@/lib/toast";
 import { createClient } from "@/lib/supabase/browser-client";
 import { ConfirmReservationMutation } from "@/types/Reservation";
+import { Spinner } from "../ui/spinner";
+import { ErrorAlert } from "../ui/custom/ErrorAlert";
 
 const supabase = createClient();
 

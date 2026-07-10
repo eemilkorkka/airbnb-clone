@@ -13,23 +13,20 @@ import { unsaveListing } from "@/app/actions/wishlist/unsaveListing";
 
 interface SaveButtonProps {
     listingId: string;
+    savedListingIds?: Set<string>;
     wishlists: Wishlist[] | undefined;
     iconOnly?: boolean;
     location?: string;
     iconClassName?: string;
 }
 
-export const SaveButton = ({ listingId, wishlists, iconOnly, location, iconClassName }: SaveButtonProps) => {
+export const SaveButton = ({ listingId, savedListingIds, wishlists, iconOnly, location, iconClassName }: SaveButtonProps) => {
     const [createWishlistDialogOpen, setCreateWishlistDialogOpen] = useState(false);
     const [saveToWishlistDialogOpen, setSaveToWishlistDialogOpen] = useState(false);
     const { data: user } = useUser();
     const router = useRouter();
 
-    const isSaved = wishlists?.some(
-        wishlist => wishlist.listings.some(
-            listing => listing.id === listingId
-        )
-    ) ?? false;
+    const isSaved = savedListingIds?.has(listingId) ?? false;
 
     const [optimisticSave, setOptimisticSave] = useOptimistic(isSaved);
 
@@ -47,7 +44,7 @@ export const SaveButton = ({ listingId, wishlists, iconOnly, location, iconClass
                 await unsaveListing(listingId);
             });
 
-        } else if (!wishlists?.length) {
+        } else if (!savedListingIds?.size) {
             setCreateWishlistDialogOpen(true);
         } else {
             setSaveToWishlistDialogOpen(true);

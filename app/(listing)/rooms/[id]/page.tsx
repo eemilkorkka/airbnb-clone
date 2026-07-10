@@ -9,14 +9,15 @@ import { ListingMap } from "@/components/Listing/Map/ListingMap";
 import { Separator } from "@/components/ui/separator";
 import { ProfileCard } from "@/components/Profile/ProfileCard";
 import { Metadata } from "next";
-import { ReservationCalendar } from "@/components/Listing/Reservation/ReservationCalendar/ReservationCalendar";
 import { ShareButton } from "@/components/Listing/ShareButton";
 import { getBookedDatesByListingId } from "@/api/reservations";
 import { ListingReservationProvider } from "@/context/ListingReservationContext";
 import { notFound } from "next/navigation";
-import { ReservationCard } from "@/components/Listing/Reservation/ReservationCard/ReservationCard";
 import { SaveButtonWrapper } from "@/components/Listing/SaveButtonWrapper";
 import { StickyListingHeader } from "@/components/Listing/StickyListingHeader";
+import { ReservationCalendar } from "@/components/Reservation/ReservationCalendar/ReservationCalendar";
+import { ReservationCard } from "@/components/Reservation/ReservationCard/ReservationCard";
+import { MobileBottomBar } from "@/components/Reservation/MobileBottomBar";
 
 export async function generateMetadata(
     { params }: { params: Promise<{ id: string }> }
@@ -41,9 +42,10 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
         notFound();
     }
 
-    return (
+    const structureType = listingData.structure === "Apartment" ? "rental unit" : listingData.structure.toLowerCase();
 
-        <ListingReservationProvider bookedDates={bookedDatesData}>
+    return (
+        <ListingReservationProvider bookedDates={bookedDatesData} listing={listingData}>
             <div className="hidden md:flex justify-between items-center">
                 <h1 className="text-2xl font-semibold">{listingData.title}</h1>
                 <div>
@@ -60,10 +62,10 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             <div className="relative z-50 flex px-6 md:z-0 md:px-0 -mt-20 md:mt-0 bg-background rounded-t-3xl md:rounded-none md:bg-transparent">
                 <div className="md:flex-2">
                     <div className="divide-y">
-                        <div className="flex flex-col items-center md:items-start py-6">
+                        <div className="flex flex-col items-center md:items-start py-6 md:pt-0">
                             <h1 className="md:hidden text-2xl font-semibold">{listingData.title}</h1>
                             <div className="flex flex-col items-center mt-2 md:items-start">
-                                <h2 className="text-sm text-muted-foreground md:text-xl md:text-foreground md:font-semibold">Entire rental unit in {listingData.location.city}, {listingData.location.country}</h2>
+                                <h2 className="text-sm text-muted-foreground md:text-xl md:text-foreground md:font-semibold">Entire {structureType} in {listingData.location.city}, {listingData.location.country}</h2>
                                 <p className="text-sm md:text-base text-muted-foreground md:text-foreground">{listingData.guests} guests · {listingData.beds} beds · {listingData.bathrooms} bathrooms</p>
                             </div>
                         </div>
@@ -71,9 +73,9 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                             <Avatar href={`/users/${listingData.host.id}`} user={listingData.host} size="lg" />
                             <div className="font-semibold">
                                 Hosted by {listingData.host.firstName}
-                                <div className="font-normal text-sm text-muted-foreground">
+                                <p className="font-normal text-sm text-muted-foreground">
                                     {formatDistance(new Date(), listingData.host.createdAt)} hosting
-                                </div>
+                                </p>
                             </div>
                         </div>
                         <p id="amenities-section" className="py-6 whitespace-pre-line">{listingData.description}</p>
@@ -96,7 +98,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                         </div>
                     </div>
                 </div>
-                <div className="flex-1 hidden md:inline ml-25 mt-6">
+                <div className="flex-1 hidden md:inline ml-25 mt-4">
                     <ReservationCard listing={listingData} />
                 </div>
             </div>
@@ -113,9 +115,9 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                 />
             </div>
             <div className="px-6 md:px-0">
-                <Separator className="my-2 px-6 md:px-0" />
+                <Separator className="my-2" />
             </div>
-            <div className="space-y-4 px-6 md:px-0">
+            <div className="space-y-4 px-6 md:px-0 pb-8">
                 <h2 className="text-xl font-semibold">Meet your host</h2>
                 <ProfileCard user={listingData.host} />
                 {listingData.host.optionalUserInfo && (
@@ -138,6 +140,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                     </div>
                 )}
             </div>
+            <MobileBottomBar />
         </ListingReservationProvider>
     );
 }

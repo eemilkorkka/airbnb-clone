@@ -1,6 +1,9 @@
 "use client";
 
-import { getNumberOfNights } from "@/lib/listing";
+import { countryCodes, countryToCurrency } from "@/constants/regions";
+import { getListingPrice, getNumberOfNights } from "@/lib/listing";
+import { getCurrencySymbol } from "@/lib/utils";
+import { Listing } from "@/types/Listing";
 import { format, isValid, parse } from "date-fns";
 import { createParser, useQueryState } from "nuqs";
 import { createContext, useContext } from "react";
@@ -24,6 +27,9 @@ type ListingReservationContextType = {
     dateRange: DateRange | undefined;
     setDateRange: (range: DateRange | undefined) => void;
     numberOfNights: number;
+    listingPrice: number;
+    currency: string;
+    listing: Listing;
     bookedDates: { checkIn: Date; checkOut: Date }[];
 }
 
@@ -42,9 +48,10 @@ export const useListingReservationContext = () => {
 interface ListingReservationProviderProps {
     children: React.ReactNode;
     bookedDates: { checkIn: Date; checkOut: Date }[];
+    listing: Listing;
 }
 
-export const ListingReservationProvider = ({ children, bookedDates }: ListingReservationProviderProps) => {
+export const ListingReservationProvider = ({ children, bookedDates, listing}: ListingReservationProviderProps) => {
     const [checkInDate, setCheckInDate] = useQueryState("check-in", parseAsDate);
     const [checkOutDate, setCheckOutDate] = useQueryState("check-out", parseAsDate);
 
@@ -59,7 +66,10 @@ export const ListingReservationProvider = ({ children, bookedDates }: ListingRes
             : undefined;
 
     const numberOfNights = getNumberOfNights(checkInDate, checkOutDate);
-
+    const listingPrice = getListingPrice(new Date(checkInDate ?? ""), numberOfNights, listing.priceWeekday, listing.priceWeekend);
+    const countryCode = countryCodes[listing.location?.country ?? ""];
+    const currency = getCurrencySymbol(countryToCurrency[countryCode as keyof typeof countryToCurrency]);
+    
     return (
         <ListingReservationContext.Provider value={{
             checkInDate,
@@ -69,7 +79,10 @@ export const ListingReservationProvider = ({ children, bookedDates }: ListingRes
             setCheckOutDate,
             setDateRange,
             numberOfNights,
+            listingPrice,
+            currency,
             bookedDates,
+            listing
         }}>
             {children}
         </ListingReservationContext.Provider>

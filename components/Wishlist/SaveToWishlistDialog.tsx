@@ -45,9 +45,9 @@ export const SaveToWishlistDialog = ({
                 <DialogHeader className="items-center">
                     <DialogTitle>Save to wishlist</DialogTitle>
                 </DialogHeader>
-                <div>
+                <div className="grid grid-cols-2 gap-4">
                     {wishlists.map((wishlist) => (
-                        <button type="button" key={wishlist.id} onClick={() => handleWishlistClick(wishlist.id)}>
+                        <button type="button" key={wishlist.id} onClick={() => handleWishlistClick(wishlist.id)} className="w-full">
                             <WishlistCard wishlist={wishlist} />
                         </button>
                     ))}

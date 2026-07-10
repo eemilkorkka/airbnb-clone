@@ -22,11 +22,11 @@ export const Counter = ({
 }: CounterProps) => {
     return (
         <div className="flex items-center gap-4">
-            <Button disabled={value <= minValue} variant="secondary" className="rounded-full size-8" onClick={onDecrement}>
+            <Button disabled={value <= minValue} variant="secondary" className="rounded-full" size="icon" onClick={onDecrement}>
                 <Minus />
             </Button>
             <span>{value}{showSuffix && maxValue && value >= maxValue && "+"}</span>
-            <Button disabled={disabled || (maxValue ? value >= maxValue : false)} variant="secondary" className="rounded-full size-8" onClick={onIncrement}>
+            <Button disabled={disabled || (maxValue ? value >= maxValue : false)} variant="secondary" className="rounded-full" size="icon" onClick={onIncrement}>
                 <Plus />
             </Button>
         </div>

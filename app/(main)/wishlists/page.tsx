@@ -17,23 +17,19 @@ export default async function WishlistsPage() {
         redirect("/onboarding");
     }
 
-    console.log(claimsData.header);
-
     const wishlists = await getOwnWishlists(session.access_token);
 
     return (
-        <div className="max-w-[1600px] mx-auto py-12">
+        <div className="max-w-[1800px] mx-auto py-12">
             <div className="space-y-8">
                 <h1 className="text-3xl font-semibold">Wishlists</h1>
-                {wishlists?.map((wishlist) => (
-                    <Link key={wishlist.id} href={`/wishlists/${wishlist.id}`} className="inline-block w-fit">
-                        <WishlistCard
-                            wishlist={wishlist}
-                            coverWidth={300}
-                            coverHeight={300}
-                        />
-                    </Link>
-                ))}
+                <div className="flex gap-4">
+                    {wishlists?.map((wishlist) => (
+                        <Link key={wishlist.id} href={`/wishlists/${wishlist.id}`} className="inline-block w-fit w-full max-w-[300px]">
+                            <WishlistCard wishlist={wishlist} />
+                        </Link>
+                    ))}
+                </div>
             </div>
         </div>
     );
