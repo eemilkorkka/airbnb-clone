@@ -13,10 +13,10 @@ import { useCreateListing } from "@/context/CreateListingContext";
 import addLocation from "@/app/actions/become-a-host/step1/addLocation";
 import { initialState } from "@/types/Listing";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
-import { ListingMap } from "@/components/Listing/Map/ListingMap";
 import { NextStepButton } from "../NextStepButton";
 import { CREATE_LISTING_FORM_ID } from "@/constants/general";
 import { useQuery } from "@tanstack/react-query";
+import ListingMap from "@/components/Listing/Map/ListingMap";
 
 export const Location = () => {
     const { listing } = useCreateListing();
