@@ -9,6 +9,7 @@ import { Guests } from "./Guests";
 interface Props {
     activeTab: HTMLDivElement | null;
     tabId: TabId;
+    destination: string;
     setDestination: (destination: string) => void;
     date: DateRange | undefined;
     setDate: (date: DateRange | undefined) => void;
@@ -16,7 +17,16 @@ interface Props {
     guests: GuestsType;
 }
 
-export const HeaderSearchPopover = ({ activeTab, tabId, setDestination, date, setDate, setGuests, guests }: Props) => {
+export const HeaderSearchPopover = ({ 
+    activeTab, 
+    tabId, 
+    destination, 
+    setDestination, 
+    date, 
+    setDate, 
+    setGuests, 
+    guests 
+}: Props) => {
     const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -59,7 +69,7 @@ export const HeaderSearchPopover = ({ activeTab, tabId, setDestination, date, se
 
     const renderContent = () => {
         if (tabId === "first") {
-            return <Destinations onSuggestionSelect={setDestination} />;
+            return <Destinations destination={destination} onSuggestionSelect={setDestination} />;
         } else if (tabId === "second") {
             return <Dates dateRange={date} onDateRangeSelect={setDate}  />;
         } else if (tabId === "third") {

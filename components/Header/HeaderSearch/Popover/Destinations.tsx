@@ -1,4 +1,8 @@
+import useDebounce from "@/hooks/useDebounce";
+import { PlaceSuggestion } from "@/types/PlaceSuggestion";
 import Image from "next/image";
+import { MapPin } from 'lucide-react';
+import { useQuery } from "@tanstack/react-query";
 
 const suggestions = [
     {
@@ -34,33 +38,89 @@ const suggestions = [
 ];
 
 interface DestinationsProps {
+    destination: string;
     onSuggestionSelect: (destination: string) => void;
 }
 
-export const Destinations = ({ onSuggestionSelect }: DestinationsProps) => {
+const fetchSuggestions = async (debouncedDestination: string) => {
+    const response = await fetch(`/api/places/suggest?q=${encodeURIComponent(debouncedDestination)}`, {
+        method: "POST"
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch suggestions");
+    }
+
+    const data = await response.json();
+    return Array.isArray(data) ? data : [];
+}
+
+export const Destinations = ({ destination, onSuggestionSelect }: DestinationsProps) => {
+    const debouncedDestination = useDebounce(destination, 300);
+
+    const { data } = useQuery<PlaceSuggestion[]>({
+        queryKey: ['suggestions', debouncedDestination],
+        queryFn: () => fetchSuggestions(debouncedDestination),
+        enabled: !!debouncedDestination,
+    });
+
     return (
         <div className="p-2">
             <p className="text-sm px-2 mb-1 text-nowrap">Suggested destinations</p>
-            {suggestions.map((suggestion) => (
-                <div
-                    key={suggestion.title}
-                    className="flex gap-4 items-center rounded-xl hover:bg-muted-foreground/10 p-2 hover:cursor-pointer"
-                    onClick={() => onSuggestionSelect(suggestion.title)}
-                >
-                    <Image
-                        src={suggestion.src}
-                        width={56}
-                        height={56}
-                        alt={suggestion.title}
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="rounded-lg"
+            {data ? (
+                data?.map((suggestion) => (
+                    <SearchSuggestion
+                        key={suggestion.mapbox_id}
+                        title={suggestion.name}
+                        onSuggestionSelect={onSuggestionSelect}
                     />
-                    <div>
-                        <p className="font-semibold text-nowrap">{suggestion.title}</p>
-                        <p className="text-muted-foreground text-nowrap">{suggestion.description}</p>
-                    </div>
+                ))
+            ) : (
+                suggestions.map((suggestion) => (
+                    <SearchSuggestion
+                        key={suggestion.title}
+                        title={suggestion.title}
+                        description={suggestion.description}
+                        src={suggestion.src}
+                        onSuggestionSelect={onSuggestionSelect}
+                    />
+                ))
+            )}
+        </div>
+    );
+}
+
+interface SearchSuggestionProps {
+    title: string;
+    description?: string | undefined;
+    src?: string | undefined;
+    onSuggestionSelect: (destination: string) => void;
+}
+
+const SearchSuggestion = ({ title, description, src, onSuggestionSelect }: SearchSuggestionProps) => {
+    return (
+        <div
+            className="flex gap-4 items-center rounded-xl hover:bg-muted-foreground/10 p-2 hover:cursor-pointer"
+            onClick={() => onSuggestionSelect(title)}
+        >
+            {src ? (
+                <Image
+                    src={src}
+                    width={56}
+                    height={56}
+                    alt={title}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="rounded-lg"
+                />
+            ) : (
+                <div className="shrink-0 w-[56px] h-[56px] bg-muted-foreground/10 rounded-lg flex items-center justify-center">
+                    <MapPin className="size-8 text-black" strokeWidth={1} />
                 </div>
-            ))}
+            )}
+            <div>
+                <p className="font-semibold">{title}</p>
+                {description && <p className="text-muted-foreground">{description}</p>}
+            </div>
         </div>
     );
 }

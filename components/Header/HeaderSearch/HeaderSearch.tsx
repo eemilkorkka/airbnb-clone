@@ -151,6 +151,7 @@ export const HeaderSearch = ({
             <HeaderSearchPopover
                 activeTab={activeTabEl}
                 tabId={activeTabId}
+                destination={destination}
                 setDestination={setDestination}
                 date={date}
                 setDate={setDate}
