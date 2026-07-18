@@ -7,11 +7,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useIsMounted } from "@/hooks/useIsMounted";
 
 interface RangePickerProps {
     dateRange: DateRange | undefined;
     children?: React.ReactNode;
-    bookedDates: { checkIn: Date; checkOut: Date }[];
+    bookedDates?: { checkIn: Date; checkOut: Date }[];
     numberOfMonths?: number;
     className?: string;
     onDateRangeSelect: (range: DateRange | undefined) => void;
@@ -19,7 +20,8 @@ interface RangePickerProps {
 
 export const DateRangePicker = ({ dateRange, children, bookedDates, numberOfMonths = 1, className, onDateRangeSelect }: RangePickerProps) => {
     const size = useWindowSize();
-    const useSingleMonth = size.width === null || size.width < 1088;
+    const mounted = useIsMounted();
+    const useSingleMonth = mounted && size.width && size.width < 1088;
 
     return (
         <Card className={cn("w-full p-0 m-0 ring-0", className)}>
@@ -34,12 +36,17 @@ export const DateRangePicker = ({ dateRange, children, bookedDates, numberOfMont
                     disabled={(date) => {
                         const currentDay = startOfDay(date);
 
-                        return bookedDates.some((bookedDate) => {
-                            const checkIn = startOfDay(new Date(bookedDate.checkIn));
-                            const checkOut = startOfDay(new Date(bookedDate.checkOut));
+                        if (bookedDates) {
 
-                            return date < startOfToday() || currentDay >= checkIn && currentDay <= checkOut;
-                        });
+                            return bookedDates.some((bookedDate) => {
+                                const checkIn = startOfDay(new Date(bookedDate.checkIn));
+                                const checkOut = startOfDay(new Date(bookedDate.checkOut));
+
+                                return date < startOfToday() || currentDay >= checkIn && currentDay <= checkOut;
+                            });
+                        } else {
+                            return date < startOfToday();
+                        }
                     }}
                     className="p-0 w-full"
                 />

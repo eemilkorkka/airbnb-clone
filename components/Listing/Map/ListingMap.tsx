@@ -16,7 +16,7 @@ interface ListingMapProps {
     className?: string;
 }
 
-export const ListingMap = ({ longLat, address, className }: ListingMapProps) => {
+export default function ListingMap({ longLat, address, className }: ListingMapProps) {
     return (
         <Card className={cn("h-120 p-0 overflow-hidden", className)}>
             <Map center={longLat} zoom={longLat[0] !== 0 && longLat[1] !== 0 ? 11 : 1}>

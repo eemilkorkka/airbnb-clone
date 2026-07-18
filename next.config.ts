@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         hostname: 'xqxyulynlgcdioxdrwec.supabase.co',
         pathname: '/storage/v1/object/public/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'a0.muscache.com',
+        pathname: '/im/pictures/airbnb-platform-assets/**',
+      }
     ]
   },
   experimental: {

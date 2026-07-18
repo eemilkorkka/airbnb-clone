@@ -1,89 +1,66 @@
 import Link from "next/link";
 import { Search } from 'lucide-react';
 import { HeaderSearchOption } from "./HeaderSearchOption";
-import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ActiveIndicator } from "./ActiveIndicator";
 import { HeaderSearchSeparator } from "./HeaderSearchSeparator";
 import Image from "next/image";
 import HouseIcon from "../../../public/house.avif";
 import { createPortal } from "react-dom";
-import { useParams } from "next/navigation";
+import { HeaderSearchPopover } from "./Popover/HeaderSearchPopover";
+import { TabId } from "./HeaderSearchContainer";
+import { useParams, usePathname } from "next/navigation";
+import { useState } from "react";
+import { DateRange } from "react-day-picker";
+import { format } from "date-fns";
 
-type TabId = "first" | "second" | "third" | null;
+interface HeaderSearchProps {
+    firstRef: React.RefObject<HTMLDivElement | null>;
+    secondRef: React.RefObject<HTMLDivElement | null>;
+    thirdRef: React.RefObject<HTMLDivElement | null>;
+    activeTabId: TabId;
+    onSearchOptionClick: (id: TabId) => void;
+    onSearchOptionHover: (id: TabId) => void;
+    activeTabEl: HTMLDivElement | null;
+    isMinimized: boolean;
+    hoveredOption: TabId;
+}
 
-export const HeaderSearch = ({ pathname }: { pathname: string }) => {
-    const [activeTabId, setActiveTabId] = useState<TabId>(null);
-    const [activeTabEl, setActiveTabEl] = useState<HTMLDivElement | null>(null);
-    const [hoveredOption, setHoveredOption] = useState<TabId>(null);
+export const HeaderSearch = ({
+    firstRef,
+    secondRef,
+    thirdRef,
+    activeTabId,
+    onSearchOptionClick,
+    onSearchOptionHover,
+    activeTabEl,
+    isMinimized,
+    hoveredOption
+}: HeaderSearchProps) => {
+    const [destination, setDestination] = useState("");
+    const [date, setDate] = useState<DateRange | undefined>({
+        from: undefined,
+        to: undefined,
+    });
+    const [guests, setGuests] = useState({
+        adults: 0,
+        children: 0,
+        infants: 0,
+    });
 
+    const guestsCount = guests.adults + guests.children + guests.infants;
+
+    const pathname = usePathname();
     const params = useParams();
     const isListingPage = pathname === `/rooms/${params.id}`;
-    const [isMinimized, setIsMinimized] = useState(isListingPage);
-
-    const activeTabIdRef = useRef<TabId>(null);
-    const containerRef = useRef<HTMLDivElement>(null);
-    const firstRef = useRef<HTMLDivElement>(null);
-    const secondRef = useRef<HTMLDivElement>(null);
-    const thirdRef = useRef<HTMLDivElement>(null);
-
-    const refMap: Record<NonNullable<TabId>, React.RefObject<HTMLDivElement | null>> = {
-        first: firstRef,
-        second: secondRef,
-        third: thirdRef,
-    }
-
-    const handleOptionClick = (id: TabId) => {
-        activeTabIdRef.current = id;
-        setActiveTabId(id);
-        setActiveTabEl(id ? (refMap[id].current ?? null) : null);
-        setIsMinimized(false);
-    }
-
-    const handleOptionHover = (id: TabId) => {
-        setHoveredOption(id);
-    }
 
     const shouldShowSeparator = (a: TabId, b: TabId) => {
         const relevantId = activeTabId ?? hoveredOption;
         return !relevantId || (relevantId !== a && relevantId !== b);
     }
 
-    useEffect(() => {
-        const handleOutsideClick = (event: MouseEvent) => {
-            if (containerRef.current?.contains(event.target as Node)) return;
-
-            activeTabIdRef.current = null;
-            setActiveTabId(null);
-            setActiveTabEl(null);
-            setIsMinimized(isListingPage || window.scrollY > 0);
-        };
-
-        document.addEventListener("mousedown", handleOutsideClick);
-        return () => document.removeEventListener("mousedown", handleOutsideClick);
-    }, [isListingPage]);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            if (isListingPage) return;
-            setIsMinimized(window.scrollY > 0 && !activeTabIdRef.current);
-        };
-
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, [isListingPage]);
-
-    if (pathname !== "/" && !isListingPage) return null;
-
     return (
-        <div
-            ref={containerRef}
-            className={cn(
-                "hidden lg:flex w-full items-center rounded-full border relative transition-all duration-400 ease-in-out",
-                isMinimized ? "max-w-[400px]" : "max-w-3xl",
-                activeTabId ? "bg-neutral-200" : "shadow-md",
-            )}
-        >
+        <>
             <HeaderSearchOption
                 ref={firstRef}
                 title={isMinimized ? "Anywhere" : "Where"}
@@ -91,9 +68,9 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
                 isMinimized={isMinimized}
                 className={cn("flex-row-reverse items-center justify-center")}
                 titleClassName={cn(isMinimized && "ml-10")}
-                onClick={() => handleOptionClick("first")}
-                onMouseEnter={() => handleOptionHover("first")}
-                onMouseLeave={() => handleOptionHover(null)}
+                onClick={() => onSearchOptionClick("first")}
+                onMouseEnter={() => onSearchOptionHover("first")}
+                onMouseLeave={() => onSearchOptionHover(null)}
             >
                 <Image
                     src={HouseIcon}
@@ -105,7 +82,9 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
                 <input
                     type="text"
                     placeholder="Search destinations"
-                    className={cn("w-full bg-transparent focus:outline-none placeholder:text-muted-foreground", isMinimized && "hidden")}
+                    value={destination}
+                    onChange={(e) => setDestination(e.target.value)}
+                    className={cn("w-full bg-transparent focus:outline-none placeholder:text-muted-foreground text-sm", isMinimized && "hidden")}
                 />
             </HeaderSearchOption>
 
@@ -118,13 +97,14 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
             <HeaderSearchOption
                 ref={secondRef}
                 title={isMinimized ? "Anytime" : "When"}
-                placeholder="Add dates"
+                placeholder={date && date.from && date.to ? `${format(date.from, "PP")} - ${format(date.to, "PP")}` : "Add dates"}
                 activeTabText={activeTabId ?? undefined}
                 isMinimized={isMinimized}
                 titleClassName={isMinimized ? "text-center" : ""}
-                onClick={() => handleOptionClick("second")}
-                onMouseEnter={() => handleOptionHover("second")}
-                onMouseLeave={() => handleOptionHover(null)}
+                placeholderClassName={date?.from && date?.to ? "text-foreground" : ""}
+                onClick={() => onSearchOptionClick("second")}
+                onMouseEnter={() => onSearchOptionHover("second")}
+                onMouseLeave={() => onSearchOptionHover(null)}
             />
 
             <HeaderSearchSeparator
@@ -136,12 +116,13 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
             <HeaderSearchOption
                 ref={thirdRef}
                 title={isMinimized ? "Add guests" : "Who"}
-                placeholder="Add guests"
+                placeholder={guestsCount > 0 ? `${guestsCount} guest${guestsCount > 1 ? "s" : ""}` : "Add guests"}
+                placeholderClassName={guestsCount > 0 ? "text-foreground" : ""}
                 activeTabText={activeTabId ?? undefined}
                 isMinimized={isMinimized}
-                onClick={() => handleOptionClick("third")}
-                onMouseEnter={() => handleOptionHover("third")}
-                onMouseLeave={() => handleOptionHover(null)}
+                onClick={() => onSearchOptionClick("third")}
+                onMouseEnter={() => onSearchOptionHover("third")}
+                onMouseLeave={() => onSearchOptionHover(null)}
             >
                 <Link href="/" className={cn(
                     "flex gap-2 items-center text-white absolute right-2 top-1/2 -translate-y-1/2",
@@ -166,6 +147,16 @@ export const HeaderSearch = ({ pathname }: { pathname: string }) => {
                     document.body
                 )
             }
-        </div>
+
+            <HeaderSearchPopover
+                activeTab={activeTabEl}
+                tabId={activeTabId}
+                setDestination={setDestination}
+                date={date}
+                setDate={setDate}
+                setGuests={setGuests}
+                guests={guests}
+            />
+        </>
     );
 };

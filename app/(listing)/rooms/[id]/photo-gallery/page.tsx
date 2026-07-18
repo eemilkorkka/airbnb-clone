@@ -1,7 +1,20 @@
-import { getPhotosByListingId } from "@/api/listings";
+import { getListingById, getPhotosByListingId } from "@/api/listings";
 import { Photo } from "@/types/Photo";
 import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
 import { GalleryPhotoBlur } from "@/components/Listing/Gallery/GalleryPhotoBlur";
+import { Metadata } from "next";
+
+export async function generateMetadata(
+    { params }: { params: Promise<{ id: string }> }
+): Promise<Metadata> {
+    const { id } = await params;
+    const listing = await getListingById(id);
+
+    return {
+        title: listing?.title,
+        description: listing?.description,
+    }
+}
 
 export default async function PhotoGalleryPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;

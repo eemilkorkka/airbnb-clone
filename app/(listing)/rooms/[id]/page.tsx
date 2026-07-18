@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Globe, Languages } from "lucide-react";
 import { formatDistance } from 'date-fns';
 import { ALL_AMENITIES } from "@/constants/amenities";
-import { ListingMap } from "@/components/Listing/Map/ListingMap";
 import { Separator } from "@/components/ui/separator";
 import { ProfileCard } from "@/components/Profile/ProfileCard";
 import { Metadata } from "next";
@@ -18,12 +17,12 @@ import { StickyListingHeader } from "@/components/Listing/StickyListingHeader";
 import { ReservationCalendar } from "@/components/Reservation/ReservationCalendar/ReservationCalendar";
 import { ReservationCard } from "@/components/Reservation/ReservationCard/ReservationCard";
 import { MobileBottomBar } from "@/components/Reservation/MobileBottomBar";
+import dynamic from "next/dynamic";
 
 export async function generateMetadata(
     { params }: { params: Promise<{ id: string }> }
 ): Promise<Metadata> {
     const { id } = await params;
-
     const listing = await getListingById(id);
 
     return {
@@ -31,6 +30,8 @@ export async function generateMetadata(
         description: listing?.description,
     }
 }
+
+const MapComponent = dynamic(() => import("@/components/Listing/Map/ListingMap"));
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
@@ -108,7 +109,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             <div id="location-section" className="space-y-4 px-6 md:px-0">
                 <h2 className="text-xl font-semibold">Where you&apos;ll be</h2>
                 <p>{listingData.location.address}, {listingData.location.city}, {listingData.location.country}</p>
-                <ListingMap
+                <MapComponent
                     longLat={[listingData.location.longitude, listingData.location.latitude]}
                     address={listingData.location.address}
                     className="h-80 md:h-120"

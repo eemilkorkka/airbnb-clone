@@ -11,12 +11,15 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { useInView } from "react-intersection-observer";
 import { createPortal } from "react-dom";
 import { ReservationButton } from "../ReservationButton";
+import { useIsMounted } from "@/hooks/useIsMounted";
 
 export const ReservationCard = ({ listing }: { listing: Listing }) => {
     const [reservationPopoverOpen, setReservationPopoverOpen] = useState(false);
+    const [guestsPopoverOpen, setGuestsPopoverOpen] = useState(false);
     const { currency, listingPrice } = useListingReservationContext();
     const searchParams = useSearchParams();
 
+    const mounted = useIsMounted();
     const { ref, inView } = useInView();
 
     const checkInValue = searchParams.get("check-in");
@@ -34,17 +37,22 @@ export const ReservationCard = ({ listing }: { listing: Listing }) => {
                     <div className="border border-foreground rounded-lg">
                         <ReservationDatesPicker
                             open={reservationPopoverOpen}
+                            guestsPopoverOpen={guestsPopoverOpen}
                             onOpenChange={setReservationPopoverOpen}
                         />
-                        <GuestsPopover maxGuestCount={listing.guests} />
+                        <GuestsPopover
+                            maxGuestCount={listing.guests}
+                            open={guestsPopoverOpen}
+                            onOpenChange={setGuestsPopoverOpen}
+                        />
                     </div>
                 </CardContent>
                 <CardFooter className="bg-transparent border-none">
                     <ReservationButton onClick={() => setReservationPopoverOpen(true)} className="w-full" />
                 </CardFooter>
             </Card >
-            {!inView &&
-                typeof document !== "undefined" &&
+            {mounted &&
+                !inView &&
                 document.getElementById("sticky-listing-header") &&
                 createPortal(
                     <div className="flex items-center gap-4 flex-shrink-0">

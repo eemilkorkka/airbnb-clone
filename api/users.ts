@@ -2,7 +2,7 @@ import { API_URL } from "@/constants/general";
 import { PatchDocument } from "@/types/PatchDocument";
 import { CreateUserDto, User } from "@/types/User";
 
-type endpoint = "/optional-user-info";
+type Endpoint = "/optional-user-info";
 
 export async function createUser(access_token: string | undefined, user: CreateUserDto): Promise<User> {
     const { id, email, firstName, lastName, dateOfBirth } = user;
@@ -40,7 +40,7 @@ export async function patch(
     access_token: string,
     userId: string,
     patchDocument: PatchDocument[],
-    endpoint?: endpoint,
+    endpoint?: Endpoint,
 ) {
     const response = await fetch(`${API_URL}/users/${userId}${endpoint ?? ""}`, {
         method: "PATCH",

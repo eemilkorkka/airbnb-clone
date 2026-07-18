@@ -17,6 +17,6 @@ export default async function Home() {
           ))}
         </ListingsRow>
       </div>
-    </div >
+    </div>
   );
 }

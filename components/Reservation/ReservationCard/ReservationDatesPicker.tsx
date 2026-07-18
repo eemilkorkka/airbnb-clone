@@ -13,13 +13,15 @@ import { DateInput } from "./DateInput";
 import { Separator } from "@/components/ui/separator";
 import { DateRangePicker } from "../ReservationCalendar/DateRangePicker";
 import { ReservationDetails } from "../ReservationDetails";
+import { cn } from "@/lib/utils";
 
 interface ReservationDatesPickerProps {
     open: boolean;
+    guestsPopoverOpen?: boolean;
     onOpenChange: (open: boolean) => void;
 }
 
-export const ReservationDatesPicker = ({ open, onOpenChange }: ReservationDatesPickerProps) => {
+export const ReservationDatesPicker = ({ open, guestsPopoverOpen, onOpenChange }: ReservationDatesPickerProps) => {
     const {
         dateRange,
         setDateRange,
@@ -30,8 +32,8 @@ export const ReservationDatesPicker = ({ open, onOpenChange }: ReservationDatesP
 
     return (
         <Popover open={open} onOpenChange={onOpenChange}>
-            <PopoverTrigger className="flex rounded-lg" nativeButton={false} render={
-                <div className={open ? "ring-2" : undefined}>
+            <PopoverTrigger className={cn("flex rounded-lg", !open && "rounded-b-none")} nativeButton={false} render={
+                <div className={cn(open ? "ring-2" : !guestsPopoverOpen && "border-b border-foreground")}>
                     <DateInput
                         title="CHECK-IN"
                         value={dateRange?.from ? format(dateRange.from, "M/d/yy") : ""}

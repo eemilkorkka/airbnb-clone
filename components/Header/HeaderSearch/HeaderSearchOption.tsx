@@ -8,6 +8,7 @@ interface HeaderSearchOptionProps {
     isMinimized?: boolean;
     className?: string;
     titleClassName?: string;
+    placeholderClassName?: string;
     ref: React.Ref<HTMLDivElement>;
     onClick: () => void;
     onMouseEnter: () => void;
@@ -22,6 +23,7 @@ export const HeaderSearchOption = ({
     isMinimized, 
     className, 
     titleClassName, 
+    placeholderClassName,
     ref, 
     onClick, 
     onMouseEnter: onHover,
@@ -44,7 +46,9 @@ export const HeaderSearchOption = ({
                 {title}
             </p>
             {!isMinimized && placeholder && (
-                <span className="text-sm text-muted-foreground">{placeholder}</span>
+                <span className={cn("text-sm text-muted-foreground", placeholderClassName)}>
+                    {placeholder}
+                </span>
             )}
             {children}
         </div>

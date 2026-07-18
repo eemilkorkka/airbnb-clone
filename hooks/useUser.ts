@@ -13,7 +13,7 @@ export const useUser = () => {
 
             if (!data?.claims || error) return null;
 
-            const res = await fetch(`${API_URL}/users/${data.claims.email}`);
+            const res = await fetch(`${API_URL}/users/${data.claims.sub}`);
             if (!res.ok) throw new Error("Failed to fetch user");
 
             return res.json();

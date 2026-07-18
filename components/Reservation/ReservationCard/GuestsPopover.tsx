@@ -11,36 +11,18 @@ import {
     InputGroupText
 } from "@/components/ui/input-group";
 
-import { useState } from "react";
-import { cn } from "@/lib/utils";
 import { Counter } from "@/components/ui/custom/Counter";
 import { Button } from "@/components/ui/button";
 import { parseAsInteger, useQueryStates } from "nuqs";
+import { guestTypes } from "@/types/Guests";
 
-export const guestTypes = [
-    {
-        index: 0,
-        type: "Adults",
-        ageSpecification: "Age 13+",
-        minValue: 1
-    },
-    {
-        index: 1,
-        type: "Children",
-        ageSpecification: "Ages 2-12",
-        minValue: 0
-    },
-    {
-        index: 2,
-        type: "Infants",
-        ageSpecification: "Under 2",
-        minValue: 0
-    }
-];
+interface GuestsPopoverProps {
+    maxGuestCount: number;
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+}
 
-export const GuestsPopover = ({ maxGuestCount }: { maxGuestCount: number }) => {
-    const [open, setOpen] = useState(false);
-
+export const GuestsPopover = ({ maxGuestCount, open, onOpenChange }: GuestsPopoverProps) => {
     const [guestCounts, setGuestCounts] = useQueryStates({
         adults: parseAsInteger.withDefault(1).withOptions({ clearOnDefault: false }),
         children: parseAsInteger.withDefault(0),
@@ -64,12 +46,10 @@ export const GuestsPopover = ({ maxGuestCount }: { maxGuestCount: number }) => {
     }
 
     return (
-        <Popover open={open} onOpenChange={setOpen}>
+        <Popover open={open} onOpenChange={onOpenChange}>
             <PopoverTrigger className="rounded-lg" nativeButton={false} render={
                 <div className={open ? "ring-2" : undefined}>
-                    <InputGroup className={cn("border-t border-t-foreground rounded-b-lg rounded-t-none focus-within:!rounded-lg !ring-0",
-                        open && "rounded-lg"
-                    )}>
+                    <InputGroup className="border-none">
                         <InputGroupInput
                             type="text"
                             value={`${totalGuests} guest${totalGuests > 1 ? "s" : ""}`}
@@ -82,12 +62,12 @@ export const GuestsPopover = ({ maxGuestCount }: { maxGuestCount: number }) => {
                 </div>
             }>
             </PopoverTrigger>
-            <PopoverContent className="p-1">
+            <PopoverContent className="px-4">
                 {guestTypes.map((guestType) => {
                     const guestKey = guestType.type.toLowerCase() as keyof typeof guestCounts;
 
                     return (
-                        <div key={guestType.index} className="flex justify-between items-center py-2 px-4">
+                        <div key={guestType.index} className="flex justify-between items-center py-2">
                             <div className="flex flex-col">
                                 <div className="font-semibold text-base">{guestType.type}</div>
                                 <div className="text-base text-muted-foreground">{guestType.ageSpecification}</div>
@@ -106,7 +86,8 @@ export const GuestsPopover = ({ maxGuestCount }: { maxGuestCount: number }) => {
                         </div>
                     );
                 })}
-                <Button variant="ghost" className="w-fit self-end m-4 text-base" onClick={() => setOpen(false)}>Close</Button>
+                <p className="text-sm">This place has a maximum of {maxGuestCount} guests, not including infants.</p>
+                <Button size="lg" variant="ghost" className="w-fit self-end text-base" onClick={() => onOpenChange(false)}>Close</Button>
             </PopoverContent>
         </Popover>
     );
