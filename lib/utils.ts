@@ -1,5 +1,4 @@
 import { clsx, type ClassValue } from "clsx"
-import { isWeekend } from "date-fns/isWeekend";
 import { twMerge } from "tailwind-merge"
 
 export function cn(...inputs: ClassValue[]) {
@@ -11,13 +10,24 @@ export function toDecade(year: number): string {
   return `${decade === 0 ? '00' : decade}s`;
 }
 
-export async function fileFromUrl(url: string, filename: string): Promise<File> {
-  const response = await fetch(url);
-  const blob = await response.blob();
-  return new File([blob], filename, { type: blob.type });
-}
-
 export const getCurrencySymbol = (currencyCode: string): string => {
   return (0).toLocaleString("en", { style: "currency", currency: currencyCode, minimumFractionDigits: 0 })
     .replace(/\d/g, "").trim();
+}
+
+import { format, isSameYear, isSameMonth } from 'date-fns';
+
+export function formatDateRange(start: Date, end: Date): string {
+  const sameYear = isSameYear(start, end);
+  const sameMonth = isSameMonth(start, end);
+
+  if (sameYear && sameMonth) {
+    return `${format(start, 'MMM d')} - ${format(end, 'd')}`;
+  }
+
+  if (sameYear) {
+    return `${format(start, 'MMM d')} - ${format(end, 'MMM d')}`;
+  }
+
+  return `${format(start, 'MMM d, yyyy')} - ${format(end, 'MMM d, yyyy')}`;
 }

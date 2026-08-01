@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server-client";
 import { getClaims } from "@/lib/claims";
 import { ListingMutationResponse } from "@/types/Listing";
 import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
 
 export default async function uploadPhotos(
     listingId: string,
@@ -21,7 +22,7 @@ export default async function uploadPhotos(
     const photos = data.getAll("photos-upload") as File[];
 
     try {
-        const uploadedPhotoUrls = await Promise.all(
+        const uploadedPhotoUrls = await Promise.allSettled(
             photos.map(async (photo) => {
                 const { data, error } = await supabase.storage
                     .from("Airbnb")
@@ -38,7 +39,9 @@ export default async function uploadPhotos(
             })
         );
 
-        return { success: true, photoUrls: uploadedPhotoUrls };
+        const successfulUploads = uploadedPhotoUrls.filter((result) => result.status === "fulfilled") as PromiseFulfilledResult<string>[];
+        
+        return { success: true, photoUrls: successfulUploads.map((result) => result.value) };
 
     } catch (error) {
         return { success: false, error: error instanceof Error ? error.message : "An error occurred while uploading photos." };

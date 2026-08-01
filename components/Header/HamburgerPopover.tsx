@@ -35,7 +35,7 @@ const links = [
         label: "Profile",
         icon: <CircleUserRound className="size-4.5" />
     }
-]
+];
 
 export const HamburgerPopover = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
     return (

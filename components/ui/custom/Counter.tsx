@@ -16,7 +16,7 @@ export const Counter = ({
     onIncrement,
     onDecrement,
     maxValue,
-    minValue = 1,
+    minValue = 0,
     showSuffix = false,
     disabled = false
 }: CounterProps) => {

@@ -14,7 +14,7 @@ export default async function addPhotos(
     data: FormData
 ): Promise<ListingMutationResponse> {
     const photos = data.get("photos") as string;
-    const photosArray = photos.split(",").filter(Boolean);
+    const photosArray = photos.split("&").filter(Boolean);
 
     const claimsData = await getClaims();
     const session = await getSession();

@@ -12,8 +12,8 @@ export default async function addLocation(
     data: FormData
 ): Promise<ListingMutationResponse> {
     const country = data.get("country") as string;
-    const city = data.get("city") as string;
-    const address = data.get("address") as string;
+    const city = (data.get("city") as string).trim();
+    const address = (data.get("address") as string).trim();
     const latitude = parseFloat(data.get("latitude") as string);
     const longitude = parseFloat(data.get("longitude") as string);
 

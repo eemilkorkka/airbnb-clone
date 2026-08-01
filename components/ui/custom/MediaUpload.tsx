@@ -3,28 +3,28 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { useCreateListing } from "@/context/CreateListingContext";
 
 interface FileUploadProps {
     inputRef: React.RefObject<HTMLInputElement | null>;
-    selectedFiles: File[];
     minFiles?: number;
-    onFileAdd: (files: File[]) => void;
-    onFileRemove: (file: File) => void;
 }
 
-export const MediaUpload = ({ inputRef, selectedFiles, minFiles = 1, onFileAdd, onFileRemove }: FileUploadProps) => {
+
+export const MediaUpload = ({ inputRef, minFiles = 1 }: FileUploadProps) => {
     const [isDragging, setIsDragging] = useState(false);
+    const { newPhotos, setNewPhotos } = useCreateListing();
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = Array.from(e.target.files ?? []);
-        onFileAdd(files);
+        setNewPhotos((prev) => [...prev, ...files]);
     }
 
     const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault();
         const droppedFiles = Array.from(e.dataTransfer.files);
 
-        onFileAdd(droppedFiles);
+        setNewPhotos((prev) => [...prev, ...droppedFiles]);
         setIsDragging(false);
     }
 
@@ -32,19 +32,35 @@ export const MediaUpload = ({ inputRef, selectedFiles, minFiles = 1, onFileAdd, 
         e.preventDefault();
     }
 
+    const handlePhotoRemove = (file: File) => {
+        setNewPhotos((prev) =>
+            prev.filter((f) => f !== file)
+        );
+
+        if (inputRef.current) {
+            const dt = new DataTransfer();
+
+            newPhotos
+                .filter((f) => f !== file)
+                .forEach((f) => dt.items.add(f));
+
+            inputRef.current.files = dt.files;
+        }
+    }
+
     return (
         <>
             <div
                 className={cn("mt-4 flex flex-col gap-3 justify-center items-center border-2 border-dashed rounded-md min-h-60 h-fit",
                     isDragging && "border-primary bg-muted-foreground/10",
-                    selectedFiles.length > 0 && "border-none"
+                    newPhotos.length > 0 && "border-none"
                 )}
                 onDrop={handleDrop}
                 onDragOver={handleDragOver}
                 onDragEnter={() => setIsDragging(true)}
                 onDragLeave={() => setIsDragging(false)}
             >
-                {selectedFiles.length === 0 ? (
+                {newPhotos.length === 0 ? (
                     <>
                         <Images size={50} strokeWidth="1.5" />
                         <p className="text-xl font-semibold">Drag and drop</p>
@@ -55,17 +71,17 @@ export const MediaUpload = ({ inputRef, selectedFiles, minFiles = 1, onFileAdd, 
                     </>
                 ) : (
                     <div className="grid grid-cols-2 gap-4 h-full">
-                        {selectedFiles.map((file, index) => (
-                            <div className="relative" key={`${file.name}-${file.size}-${file.lastModified}`}>
+                        {newPhotos.map((photo, index) => (
+                            <div className="relative" key={`${photo.name}`}>
                                 <Image
-                                    src={URL.createObjectURL(file)}
+                                    src={URL.createObjectURL(photo)}
                                     alt={`Preview ${index}`}
                                     width={252}
                                     height={252}
                                     sizes="(max-width: 768px) 100vw, 33vw"
                                     className="object-cover h-full rounded-md max-h-[252px]"
                                 />
-                                <Button size="icon-lg" className="absolute top-2 right-2 rounded-full" onClick={() => onFileRemove(file)}>
+                                <Button size="icon-lg" className="absolute top-2 right-2 rounded-full" onClick={() => handlePhotoRemove(photo)}>
                                     <TrashIcon />
                                 </Button>
                             </div>

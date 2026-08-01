@@ -26,6 +26,7 @@ export const Listing = ({ listing, rating }: ListingProps) => {
                         height={230}
                         alt="listing"
                         sizes="(max-width: 768px) 100vw, 50vw"
+                        loading="eager" 
                         className="rounded-3xl aspect-square object-cover"
                     />
                     <SaveButtonWrapper

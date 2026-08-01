@@ -27,7 +27,6 @@ export const SaveButton = ({ listingId, savedListingIds, wishlists, iconOnly, lo
     const router = useRouter();
 
     const isSaved = savedListingIds?.has(listingId) ?? false;
-
     const [optimisticSave, setOptimisticSave] = useOptimistic(isSaved);
 
     const handleSaveClick = async (event: React.MouseEvent) => {

@@ -1,11 +1,28 @@
 import { API_URL } from "@/constants/general";
 import { BookingConfirmationDTO, Listing } from "@/types/Listing";
 import { PatchDocument } from "@/types/PatchDocument";
-import { Photo } from "@/types/Photo";
+import { ListingPhoto } from "@/types/Photo";
 
 export async function getListings(): Promise<Listing[]> {
     const response = await fetch(`${API_URL}/listings`, {
         next: { tags: ["listings"] }
+    });
+    
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.title || "Failed to fetch listings");
+    }
+
+    return result;
+}
+
+export async function getOwnListings(bearerToken: string): Promise<Listing[]> {
+    const response = await fetch(`${API_URL}/listings/me`, {
+        headers: {
+            "Authorization": `Bearer ${bearerToken}`
+        },
+        next: { tags: ["own-listings"] }
     });
     
     const result = await response.json();
@@ -44,7 +61,7 @@ export function editListing(listingId: string, patchDocument: PatchDocument[], b
     return response;
 }
 
-export async function getPhotosByListingId(listingId: string): Promise<Photo[]> {
+export async function getPhotosByListingId(listingId: string): Promise<ListingPhoto[]> {
     const response = await fetch(`${API_URL}/listings/${listingId}/photos`, {
         next: { tags: [`listing-${listingId}-photos`] },
     });

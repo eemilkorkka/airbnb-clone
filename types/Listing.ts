@@ -1,4 +1,4 @@
-import { Photo } from "./Photo";
+import { ListingPhoto } from "./Photo";
 import { User } from "./User";
 
 export const initialState = {
@@ -24,11 +24,13 @@ export type Listing = {
     bathrooms: number;
     guests: number;
     amenities: string[];
-    photos: Photo[];
+    photos: ListingPhoto[];
     title: string;
     description: string;
     priceWeekday: number;
     priceWeekend: number;
+    isCompleted: boolean;
+    createdAt: string;
 }
 
 type Location = {

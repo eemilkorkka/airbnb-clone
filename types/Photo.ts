@@ -1,6 +1,7 @@
-export type Photo = {
-    id: string;
-    listingId: string;
+export type ListingPhoto = {
+    id?: string;
+    listingId?: string;
     url: string;
-    isCover: boolean;
+    name: string;
+    isCover?: boolean;
 }

@@ -27,7 +27,7 @@ export default async function addDescription(
     const response = await editListing(listingId, [{
         "op": "replace",
         "path": "/description",
-        "value": description
+        "value": description.trim()
     }], session.access_token);
 
     const result = await response.json();

@@ -27,7 +27,7 @@ export default async function addTitle(
     const response = await editListing(listingId, [{
         "op": "replace",
         "path": "/title",
-        "value": title
+        "value": title.trim()
     }], session.access_token);
 
     const result = await response.json();

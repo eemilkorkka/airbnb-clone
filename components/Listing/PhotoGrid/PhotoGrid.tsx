@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Images } from "lucide-react";
-import { Photo } from "@/types/Photo";
+import { ListingPhoto } from "@/types/Photo";
 import { PreviewImageBlur } from "./PreviewImageBlur";
 
 interface PhotoGridProps {
-    photos: Photo[];
+    photos: ListingPhoto[];
 }
 
 export const PhotoGrid = ({ photos }: PhotoGridProps) => {

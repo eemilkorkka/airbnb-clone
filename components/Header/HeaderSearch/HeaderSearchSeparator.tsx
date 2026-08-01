@@ -7,7 +7,7 @@ interface HeaderSearchSeparatorProps {
     isMinimized?: boolean;
 }
 
-export const HeaderSearchSeparator = ({ showSeparator, activeTab, isMinimized = false }: HeaderSearchSeparatorProps) => {
+export const HeaderSearchSeparator = ({ showSeparator = true, activeTab, isMinimized = false }: HeaderSearchSeparatorProps) => {
     return (
         <>
             {showSeparator && (

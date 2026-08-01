@@ -4,7 +4,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
 import camera from "../../../../public/camera.avif";
 import { AddPhotos } from "@/components/CreateListing/Step2/Photos/AddPhotos";
-import { PhotosGrid } from "./PhotosGrid";
 import uploadPhotos from "@/app/actions/become-a-host/step2/uploadPhotos";
 import { useParams } from "next/navigation";
 import { initialState } from "@/types/Listing";
@@ -16,9 +15,10 @@ import { PlusIcon } from "lucide-react";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 import { NextStepButton } from "../../NextStepButton";
 import { CREATE_LISTING_FORM_ID } from "@/constants/general";
+import { PhotosGrid } from "./PhotosGrid/PhotosGrid";
 
 export const Photos = () => {
-    const { listing, selectedPhotos } = useCreateListing();
+    const { existingPhotos } = useCreateListing();
     const params = useParams();
 
     const uploadPhotosAction = uploadPhotos.bind(null, params.id as string);
@@ -26,14 +26,14 @@ export const Photos = () => {
     const [state, action, pending] = useActionState(uploadPhotosAction, {
         success: false,
         error: "",
-        photoUrls: listing?.photos.map(photo => photo.url) ?? [],
+        photoUrls: [],
     });
 
     const addPhotosAction = addPhotos.bind(null, params.id as string);
     const [addPhotosState, addPhotosActionTrigger, isAddingPhotos] = useActionState(addPhotosAction, initialState);
     useFormStateRedirect(addPhotosState);
 
-    return state.photoUrls?.length === 0 ? (
+    return existingPhotos.length === 0 ? (
         <>
             <div className="space-y-2">
                 <h1 className="text-3xl font-semibold">Add some photos of your house</h1>
@@ -51,6 +51,7 @@ export const Photos = () => {
                     />
                 </CardContent>
             </Card>
+            <NextStepButton disabled={true} />
         </>
     ) : (
         <>
@@ -62,6 +63,7 @@ export const Photos = () => {
                     </p>
                 </div>
                 <AddPhotos
+                    key={state.photoUrls?.join()}
                     uploadState={state}
                     uploadPending={pending}
                     uploadAction={action}
@@ -72,8 +74,8 @@ export const Photos = () => {
                 </AddPhotos>
             </div>
             <form action={addPhotosActionTrigger} id={CREATE_LISTING_FORM_ID}>
-                <PhotosGrid uploadState={state} />
-                <NextStepButton disabled={selectedPhotos.length < 5} pending={isAddingPhotos} />
+                <PhotosGrid key={existingPhotos.map(p => p.url).join()} />
+                <NextStepButton disabled={existingPhotos.length < 5} pending={isAddingPhotos} />
             </form>
         </>
     );

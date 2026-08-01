@@ -1,12 +1,15 @@
 'use client';
 
 import { Listing } from '@/types/Listing';
+import { ListingPhoto } from '@/types/Photo';
 import React, { createContext, use, useContext, useState } from 'react';
 
 type CreateListingContextType = {
     listing: Listing | null;
-    selectedPhotos: File[];
-    setSelectedPhotos: React.Dispatch<React.SetStateAction<File[]>>;
+    existingPhotos: ListingPhoto[];
+    newPhotos: File[];
+    setExistingPhotos: React.Dispatch<React.SetStateAction<ListingPhoto[]>>;
+    setNewPhotos: React.Dispatch<React.SetStateAction<File[]>>;
     bottomNavButtonsNode: HTMLDivElement | null;
     setBottomNavButtonsNode?: (node: HTMLDivElement | null) => void;
 }
@@ -28,15 +31,19 @@ export default function CreateListingProvider({
 }: {
     children: React.ReactNode
     listingPromise: Promise<Listing | null>
-    photosPromise: Promise<File[]>
+    photosPromise: Promise<(ListingPhoto | null)[]>
 }) {
     const listing = use(listingPromise);
     const photos = use(photosPromise);
-    const [selectedPhotos, setSelectedPhotos] = useState<File[]>(photos);
+    const cover = photos.find(p => p?.isCover);
+    const rest = photos.filter((p): p is ListingPhoto => !!p && !p.isCover);
+    const [existingPhotos, setExistingPhotos] = useState<ListingPhoto[]>(cover ? [cover, ...rest] : rest);
+    
+    const [newPhotos, setNewPhotos] = useState<File[]>([]);
     const [bottomNavButtonsNode, setBottomNavButtonsNode] = useState<HTMLDivElement | null>(null);
 
     return (
-        <CreateListingContext value={{ listing, selectedPhotos, setSelectedPhotos, bottomNavButtonsNode, setBottomNavButtonsNode }}>
+        <CreateListingContext value={{ listing, existingPhotos, setExistingPhotos, newPhotos, setNewPhotos, bottomNavButtonsNode, setBottomNavButtonsNode }}>
             {children}
         </CreateListingContext>
     );

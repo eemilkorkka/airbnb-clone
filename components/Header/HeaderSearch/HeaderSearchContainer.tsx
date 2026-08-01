@@ -15,7 +15,8 @@ export const HeaderSearchContainer = () => {
     const pathname = usePathname();
 
     const isListingPage = pathname === `/rooms/${params.id}`;
-    const [isMinimized, setIsMinimized] = useState(isListingPage);
+    const isSearchPage = pathname.startsWith("/search");
+    const [isMinimized, setIsMinimized] = useState(isListingPage || isSearchPage);
 
     const activeTabIdRef = useRef<TabId>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -47,30 +48,30 @@ export const HeaderSearchContainer = () => {
             activeTabIdRef.current = null;
             setActiveTabId(null);
             setActiveTabEl(null);
-            setIsMinimized(isListingPage || window.scrollY > 0);
+            setIsMinimized(isListingPage || isSearchPage || window.scrollY > 0);
         };
 
         document.addEventListener("mousedown", handleOutsideClick);
         return () => document.removeEventListener("mousedown", handleOutsideClick);
-    }, [isListingPage]);
+    }, [isListingPage, isSearchPage]);
 
     useEffect(() => {
         const handleScroll = () => {
-            if (isListingPage) return;
+            if (isListingPage || isSearchPage) return;
             setIsMinimized(window.scrollY > 0 && !activeTabIdRef.current);
         };
 
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
-    }, [isListingPage]);
+    }, [isListingPage, isSearchPage]);
 
-    if (pathname !== "/" && !isListingPage) return null;
+    if (pathname !== "/" && !isSearchPage && !isListingPage) return null;
 
     return (
         <div
             ref={containerRef}
             className={cn("hidden lg:flex w-full items-center rounded-full border relative transition-all duration-400 ease-in-out",
-                isMinimized ? "max-w-[400px]" : "max-w-3xl",
+                isMinimized ? "min-w-[400px] max-w-[450px] hover:shadow-lg" : "max-w-3xl",
                 activeTabId ? "bg-neutral-200" : "shadow-md")}
         >
             <HeaderSearch
