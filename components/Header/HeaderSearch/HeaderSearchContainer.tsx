@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useParams, usePathname } from "next/navigation";
 import { HeaderSearch } from "./HeaderSearch";
 import { cn } from "@/lib/utils";
+import { useHeaderContext } from "@/context/HeaderContext";
 
 export type TabId = "first" | "second" | "third" | null;
 
@@ -11,12 +11,14 @@ export const HeaderSearchContainer = () => {
     const [activeTabId, setActiveTabId] = useState<TabId>(null);
     const [activeTabEl, setActiveTabEl] = useState<HTMLDivElement | null>(null);
     const [hoveredOption, setHoveredOption] = useState<TabId>(null);
-    const params = useParams();
-    const pathname = usePathname();
-
-    const isListingPage = pathname === `/rooms/${params.id}`;
-    const isSearchPage = pathname.startsWith("/search");
-    const [isMinimized, setIsMinimized] = useState(isListingPage || isSearchPage);
+    
+    const { 
+        isMinimized, 
+        setIsMinimized, 
+        isListingPage, 
+        isSearchPage, 
+        pathname 
+    } = useHeaderContext();
 
     const activeTabIdRef = useRef<TabId>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -43,6 +45,7 @@ export const HeaderSearchContainer = () => {
 
     useEffect(() => {
         const handleOutsideClick = (event: MouseEvent) => {
+            if (event.target instanceof Element && event.target.closest('[data-header-category="true"]')) return;
             if (containerRef.current?.contains(event.target as Node)) return;
 
             activeTabIdRef.current = null;
@@ -53,7 +56,7 @@ export const HeaderSearchContainer = () => {
 
         document.addEventListener("mousedown", handleOutsideClick);
         return () => document.removeEventListener("mousedown", handleOutsideClick);
-    }, [isListingPage, isSearchPage]);
+    }, [isListingPage, isSearchPage, setIsMinimized]);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -63,19 +66,18 @@ export const HeaderSearchContainer = () => {
 
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
-    }, [isListingPage, isSearchPage]);
+    }, [isListingPage, isSearchPage, setIsMinimized]);
 
     if (pathname !== "/" && !isSearchPage && !isListingPage) return null;
 
     return (
         <div
             ref={containerRef}
-            className={cn("hidden lg:flex w-full items-center rounded-full border relative transition-all duration-400 ease-in-out",
-                isMinimized ? "min-w-[400px] max-w-[450px] hover:shadow-lg" : "max-w-3xl",
+            className={cn("hidden lg:flex w-full items-center rounded-full border relative left-1/2 -translate-x-1/2 transition-all duration-400 ease-in-out",
+                isMinimized ? "min-w-[400px] max-w-[450px] hover:shadow-lg mt-0 -mt-20" : "max-w-3xl",
                 activeTabId ? "bg-neutral-200" : "shadow-md")}
         >
             <HeaderSearch
-                key={pathname}
                 firstRef={firstRef}
                 secondRef={secondRef}
                 thirdRef={thirdRef}

@@ -4,7 +4,7 @@ import { cn, formatDateRange } from "@/lib/utils";
 import { ActiveIndicator } from "./ActiveIndicator";
 import { HeaderSearchSeparator } from "./HeaderSearchSeparator";
 import Image from "next/image";
-import HouseIcon from "../../../public/house.avif";
+import HouseIcon from "../../../public/airbnb/house.avif";
 import { createPortal } from "react-dom";
 import { HeaderSearchPopover } from "./Popover/HeaderSearchPopover";
 import { TabId } from "./HeaderSearchContainer";
@@ -76,7 +76,8 @@ export const HeaderSearch = ({
 
     const handleSearch = () => {
         if (destination && date?.from && date?.to) {
-            const searchURL = `/search/${encodeURIComponent(destination)}?check-in=${date?.from && format(date?.from, "yyyy/MM/dd")}&check-out=${date?.to && format(date?.to, "yyyy/MM/dd")}&adults=${guests.adults}&children=${guests.children}&infants=${guests.infants}`;
+            const guestsQuery = `&adults=${guests.adults}&children=${guests.children}&infants=${guests.infants}`;
+            const searchURL = `/search/${encodeURIComponent(destination)}?check-in=${date?.from && format(date?.from, "yyyy/MM/dd")}&check-out=${date?.to && format(date?.to, "yyyy/MM/dd")}${guestsCount > 0 && guestsQuery}`;
             router.push(searchURL);
         }
     }
@@ -88,6 +89,7 @@ export const HeaderSearch = ({
                 title={isMinimized && pathname !== "/" ? (params.destination ? `Homes in ${destinationParam}` : "Anywhere") : "Where"}
                 activeTabText={activeTabId ?? undefined}
                 isMinimized={isMinimized}
+                titleClassName={isMinimized ? "mr-6" : ""}
                 className={cn("flex-row-reverse items-center justify-center", params.destination && isMinimized && "grow-2")}
                 onClick={() => onSearchOptionClick("first")}
                 onMouseEnter={() => onSearchOptionHover("first")}
@@ -146,8 +148,8 @@ export const HeaderSearch = ({
                 onMouseEnter={() => onSearchOptionHover("third")}
                 onMouseLeave={() => onSearchOptionHover(null)}
             >
-                <div onClick={handleSearch} className={cn(
-                    "flex gap-2 items-center justify-center text-white mx-auto",
+                <button onClick={handleSearch} className={cn(
+                    "flex gap-2 items-center justify-center text-white mx-auto hover:cursor-pointer",
                     "rounded-full bg-rose-600 hover:bg-rose-500",
                     "overflow-hidden transition-all duration-500 ease-in-out",
                     isMinimized ? "size-8 inline-flex" : "p-3 max-w-40 absolute right-2 top-1/2 -translate-y-1/2",
@@ -157,7 +159,7 @@ export const HeaderSearch = ({
                     <span className={cn("font-semibold", (isMinimized || !activeTabId) && "hidden")}>
                         Search
                     </span>
-                </div>
+                </button>
             </HeaderSearchOption>
 
             {activeTabEl && <ActiveIndicator activeTab={activeTabEl} />}

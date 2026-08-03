@@ -20,7 +20,8 @@ export const PreviewImageBlur = async ({ src, className }: PreviewImageBlurProps
             placeholder="blur"
             className={cn("object-cover hover:brightness-90", className)}
             blurDataURL={base64}
-            priority
+            loading="eager"
+            fetchPriority="high"
         />
     );
 }

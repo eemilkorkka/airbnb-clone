@@ -4,7 +4,6 @@ import { createClient } from "@/lib/supabase/server-client";
 import { getClaims } from "@/lib/claims";
 import { ListingMutationResponse } from "@/types/Listing";
 import { cookies } from "next/headers";
-import { revalidatePath } from "next/cache";
 
 export default async function uploadPhotos(
     listingId: string,

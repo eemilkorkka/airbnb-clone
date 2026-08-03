@@ -8,9 +8,10 @@ import { Heart, CircleUserRound, Menu } from "lucide-react";
 import { LogoutButton } from "./LogoutButton";
 import Link from "next/link";
 import { Button } from "../ui/button";
-import airbnbLogoBlack from "../../public/airbnb-symbol-black.png";
+import airbnbLogoBlack from "../../public/airbnb/airbnb-symbol-black.png";
 import Image from "next/image";
 import { Separator } from "../ui/separator";
+import { HostingToggle } from "./HostingToggle";
 
 const links = [
     {
@@ -48,7 +49,17 @@ export const HamburgerPopover = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     </div>
                 )}>
             </PopoverTrigger>
-            <PopoverContent align="start" className="px-0 py-4 gap-0">
+            <PopoverContent align="start" className="px-0 py-4 gap-0 ring-0">
+                <div className="w-full xl:hidden">
+                    <HostingToggle
+                        isLoggedIn={isLoggedIn}
+                        linkClassName="w-full inline-flex"
+                        className="w-full rounded-none justify-start py-4.5 px-5"
+                    />
+                    <div className="px-5 my-2">
+                        <Separator />
+                    </div>
+                </div>
                 {isLoggedIn && links.map((link) => (
                     <Link
                         key={link.href}
@@ -61,11 +72,13 @@ export const HamburgerPopover = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     </Link>
                 ))}
                 {isLoggedIn && (
-                    <div className="px-5 my-2">
-                        <Separator />
+                    <div>
+                        <div className="px-5 my-2">
+                            <Separator />
+                        </div>
+                        <LogoutButton />
                     </div>
                 )}
-                <LogoutButton />
             </PopoverContent>
         </Popover>
     );

@@ -1,4 +1,4 @@
-import book from "../../../public/book.png";
+import book from "../../../public/airbnb/book.png";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import createListing from "@/app/actions/become-a-host/createListing";

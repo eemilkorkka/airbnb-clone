@@ -14,7 +14,7 @@ export const HostingNav = () => {
     const pathname = usePathname();
 
     return (
-        <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center gap-10">
+        <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center gap-10 mt-2">
             {links.map((link) => {
                 const isActive = pathname === link.href;
 

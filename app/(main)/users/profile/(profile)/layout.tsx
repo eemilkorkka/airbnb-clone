@@ -1,7 +1,7 @@
 import { ProfileNavLink } from "@/components/Profile/ProfileNavLink";
 import { OwnAvatar } from "@/components/User/OwnAvatar";
 import Image from "next/image";
-import briefcase from "../../../../../public/briefcase.avif";
+import briefcase from "../../../../../public/airbnb/briefcase.avif";
 
 export default function OwnProfileLayout({ children }: { children: React.ReactNode }) {
     return (

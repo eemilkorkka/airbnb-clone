@@ -2,9 +2,9 @@ import { FooterSection } from "./FooterSection";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import facebook from "../../public/facebook.svg";
-import x from "../../public/x.svg";
-import instagram from "../../public/instagram.svg";
+import facebook from "../../public/socials/facebook.svg";
+import x from "../../public/socials/x.svg";
+import instagram from "../../public/socials/instagram.svg";
 import { AirbnbFooterLinks, HostingFooterLinks, SupportFooterLinks } from "@/constants/footer";
 import { cn } from "@/lib/utils";
 

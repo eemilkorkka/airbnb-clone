@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
-import camera from "../../../../public/camera.avif";
+import camera from "../../../../public/airbnb/camera.avif";
 import { AddPhotos } from "@/components/CreateListing/Step2/Photos/AddPhotos";
 import uploadPhotos from "@/app/actions/become-a-host/step2/uploadPhotos";
 import { useParams } from "next/navigation";

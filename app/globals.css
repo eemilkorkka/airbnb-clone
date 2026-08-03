@@ -9,6 +9,12 @@
   --color-gradient: linear-gradient(to right, #FF385C, #E61E4D, #BD1E59);
 }
 
+@layer components {
+  .page-container {
+    @apply py-12 px-4 md:px-8 lg:px-12 max-w-[1800px] mx-auto;
+  }
+}
+
 @layer utilities {
   .bg-airbnb {
     background: var(--color-gradient);
@@ -130,28 +136,26 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   .maplibregl-popup-content {
     @apply bg-transparent! shadow-none! p-0! rounded-none!;
   }
+
   .maplibregl-popup-tip {
     @apply hidden!;
   }
 }
 
 @layer utilities {
+
   input[type="number"]::-webkit-inner-spin-button,
   input[type="number"]::-webkit-outer-spin-button {
     @apply appearance-none;
   }
-}
-
-.app-container {
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
 }
 
 ::view-transition-old(.nav-forward) {
@@ -160,30 +164,33 @@
     150ms ease-in both fade reverse,
     400ms ease-in-out both slide reverse;
 }
+
 ::view-transition-new(.nav-forward) {
   --slide-offset: 60px;
   animation:
     210ms ease-out 150ms both fade,
     400ms ease-in-out both slide;
 }
- 
+
 ::view-transition-old(.nav-back) {
   --slide-offset: 60px;
   animation:
     150ms ease-in both fade reverse,
     400ms ease-in-out both slide reverse;
 }
+
 ::view-transition-new(.nav-back) {
   --slide-offset: -60px;
   animation:
     210ms ease-out 150ms both fade,
     400ms ease-in-out both slide;
 }
- 
+
 @keyframes slide {
   from {
     translate: var(--slide-offset);
   }
+
   to {
     translate: 0;
   }
@@ -193,6 +200,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }

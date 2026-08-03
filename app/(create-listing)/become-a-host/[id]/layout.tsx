@@ -1,5 +1,5 @@
 import Image from "next/image";
-import airBnbSymbol from "../../../../public/airbnb-symbol-black.png";
+import airBnbSymbol from "../../../../public/airbnb/airbnb-symbol-black.png";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { getListingById } from "@/api/listings";

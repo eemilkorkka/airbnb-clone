@@ -16,7 +16,7 @@ import { SaveButtonWrapper } from "@/components/Listing/SaveButtonWrapper";
 import { StickyListingHeader } from "@/components/Listing/StickyListingHeader";
 import { ReservationCalendar } from "@/components/Reservation/ReservationCalendar/ReservationCalendar";
 import { ReservationCard } from "@/components/Reservation/ReservationCard/ReservationCard";
-import { MobileBottomBar } from "@/components/Reservation/MobileBottomBar";
+import { MobileListingBottomBar } from "@/components/Reservation/MobileListingBottomBar";
 import dynamic from "next/dynamic";
 
 export async function generateMetadata(
@@ -141,7 +141,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                     </div>
                 )}
             </div>
-            <MobileBottomBar />
+            <MobileListingBottomBar />
         </ListingReservationProvider>
     );
 }

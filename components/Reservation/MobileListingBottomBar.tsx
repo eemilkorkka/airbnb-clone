@@ -7,7 +7,7 @@ import { useListingReservationContext } from "@/context/ListingReservationContex
 import { cn } from "@/lib/utils";
 import { useIsMounted } from "@/hooks/useIsMounted";
 
-export const MobileBottomBar = () => {
+export const MobileListingBottomBar = () => {
     const searchParams = useSearchParams();
     const { listingPrice, currency } = useListingReservationContext();
     const checkInValue = searchParams.get("check-in");

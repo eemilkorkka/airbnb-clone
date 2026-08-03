@@ -14,9 +14,9 @@ import {
 import { useRouter } from "next/navigation";
 import { Button } from "../../ui/button";
 import { X } from "lucide-react";
-import { Photo } from "@/types/Photo";
+import { ListingPhoto } from "@/types/Photo";
 
-export const GalleryDialog = ({ photos }: { photos: Photo[] }) => {
+export const GalleryDialog = ({ photos }: { photos: ListingPhoto[] }) => {
     const router = useRouter();
 
     return (

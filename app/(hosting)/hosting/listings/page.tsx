@@ -21,7 +21,7 @@ export default async function ListingsPage() {
     const listings = await getOwnListings(session.access_token);
 
     return (
-        <div className="max-w-[1800px] mx-auto py-12">
+        <div className="page-container">
             <div className="space-y-8">
                 <h1 className="text-3xl font-semibold">Your listings</h1>
                 <div className="flex flex-wrap gap-4">

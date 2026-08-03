@@ -7,7 +7,7 @@ export default async function Home() {
   const listings = await getListings();
 
   return (
-    <div className="py-12 px-4 md:px-8 lg:px-12 max-w-[1800px] mx-auto">
+    <div className="page-container">
       <div className="space-y-4">
         <ListingsRow title="Available for similar dates">
           {listings.map((listing) => (
