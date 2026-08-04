@@ -8,19 +8,18 @@ import { BookingConfirmationDTO } from "@/types/Listing";
 import Image from "next/image";
 import { useParams, useSearchParams } from "next/navigation";
 import { getListingPrice, getNumberOfNights } from "@/lib/listing";
-import { useMutation } from "@tanstack/react-query";
-import { reserveListing } from "@/api/reservations";
-import { toastError, toastSuccess } from "@/lib/toast";
-import { createClient } from "@/lib/supabase/browser-client";
-import { ConfirmReservationMutation } from "@/types/Reservation";
+import { toastSuccess } from "@/lib/toast";
 import { Spinner } from "../ui/spinner";
 import { ErrorAlert } from "../ui/custom/ErrorAlert";
-
-const supabase = createClient();
+import { useActionState, useEffect } from "react";
+import { reserveListingAction } from "@/app/actions/reserveListing";
 
 export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetails: BookingConfirmationDTO }) => {
     const params = useParams();
     const searchParams = useSearchParams();
+
+    const reserveListing = reserveListingAction.bind(null, params.id as string);
+    const [state, action, isPending] = useActionState(reserveListing, { success: false, error: "" });
 
     const checkIn = searchParams.get("check-in") as string;
     const checkOut = searchParams.get("check-out") as string;
@@ -37,30 +36,11 @@ export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetail
     const currencySymbol = getCurrencySymbol(currency);
     const listingPrice = getListingPrice(checkInDate, numberOfNights, confirmationDetails?.priceWeekday ?? 0, confirmationDetails?.priceWeekend ?? 0);
 
-    const { mutate, error, isPending } = useMutation({
-        mutationFn: ({ listingId, formData, bearerToken }: ConfirmReservationMutation) =>
-            reserveListing(listingId, formData, bearerToken),
-        onSuccess: () => {
+    useEffect(() => {
+        if (state.success) {
             toastSuccess("Success!");
         }
-    });
-
-    const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-
-        const claimsData = await supabase.auth.getClaims();
-
-        if (!claimsData?.data?.claims) {
-            toastError("Unathorized.");
-            return;
-        }
-
-        const { data: { session } } = await supabase.auth.getSession();
-        const bearerToken = session?.access_token ?? "";
-
-        mutate({ listingId: params.id as string, formData, bearerToken });
-    }
+    }, [state]);
 
     const confirmReservationButton = (
         <Button disabled={isPending} type="submit" className="w-full py-5">
@@ -69,7 +49,7 @@ export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetail
     );
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form action={action}>
             <Card className="max-w-md mx-auto gap-0 p-0 border-none justify-between ring-0 md:border-1 md:ring-1 md:p-6">
                 <CardHeader className="flex gap-4 p-0">
                     <div className="relative h-28 w-28">
@@ -119,8 +99,8 @@ export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetail
                             <span>{getCurrencySymbol(currency)}{listingPrice.toFixed(2)}</span>
                         </div>
                     </div>
-                    {error && (
-                        <ErrorAlert error={error.message} />
+                    {state.error && (
+                        <ErrorAlert error={state.error} />
                     )}
                 </CardContent>
                 <CardFooter className="hidden md:inline bg-transparent border-none p-0 pb-6 pt-4">

@@ -3,28 +3,30 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { useCreateListing } from "@/context/CreateListingContext";
 
 interface FileUploadProps {
     inputRef: React.RefObject<HTMLInputElement | null>;
     minFiles?: number;
+    uploadedPhotos: File[];
+    onChange: (files: File[]) => void;
+    onRemove: (file: File) => void;
+    onDrop: (files: File[]) => void;
 }
 
 
-export const MediaUpload = ({ inputRef, minFiles = 1 }: FileUploadProps) => {
+export const MediaUpload = ({ inputRef, minFiles = 1, uploadedPhotos, onChange, onRemove, onDrop }: FileUploadProps) => {
     const [isDragging, setIsDragging] = useState(false);
-    const { newPhotos, setNewPhotos } = useCreateListing();
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = Array.from(e.target.files ?? []);
-        setNewPhotos((prev) => [...prev, ...files]);
+        onChange(files);
     }
 
     const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault();
         const droppedFiles = Array.from(e.dataTransfer.files);
 
-        setNewPhotos((prev) => [...prev, ...droppedFiles]);
+        onDrop(droppedFiles);
         setIsDragging(false);
     }
 
@@ -33,14 +35,12 @@ export const MediaUpload = ({ inputRef, minFiles = 1 }: FileUploadProps) => {
     }
 
     const handlePhotoRemove = (file: File) => {
-        setNewPhotos((prev) =>
-            prev.filter((f) => f !== file)
-        );
+        onRemove(file);
 
         if (inputRef.current) {
             const dt = new DataTransfer();
 
-            newPhotos
+            uploadedPhotos
                 .filter((f) => f !== file)
                 .forEach((f) => dt.items.add(f));
 
@@ -53,14 +53,14 @@ export const MediaUpload = ({ inputRef, minFiles = 1 }: FileUploadProps) => {
             <div
                 className={cn("mt-4 flex flex-col gap-3 justify-center items-center border-2 border-dashed rounded-md min-h-60 h-fit",
                     isDragging && "border-primary bg-muted-foreground/10",
-                    newPhotos.length > 0 && "border-none"
+                    uploadedPhotos.length > 0 && "border-none"
                 )}
                 onDrop={handleDrop}
                 onDragOver={handleDragOver}
                 onDragEnter={() => setIsDragging(true)}
                 onDragLeave={() => setIsDragging(false)}
             >
-                {newPhotos.length === 0 ? (
+                {uploadedPhotos.length === 0 ? (
                     <>
                         <Images size={50} strokeWidth="1.5" />
                         <p className="text-xl font-semibold">Drag and drop</p>
@@ -71,7 +71,7 @@ export const MediaUpload = ({ inputRef, minFiles = 1 }: FileUploadProps) => {
                     </>
                 ) : (
                     <div className="grid grid-cols-2 gap-4 h-full">
-                        {newPhotos.map((photo, index) => (
+                        {uploadedPhotos.map((photo, index) => (
                             <div className="relative" key={`${photo.name}`}>
                                 <Image
                                     src={URL.createObjectURL(photo)}
@@ -79,6 +79,7 @@ export const MediaUpload = ({ inputRef, minFiles = 1 }: FileUploadProps) => {
                                     width={252}
                                     height={252}
                                     sizes="(max-width: 768px) 100vw, 33vw"
+                                    draggable={false}
                                     className="object-cover h-full rounded-md max-h-[252px]"
                                 />
                                 <Button size="icon-lg" className="absolute top-2 right-2 rounded-full" onClick={() => handlePhotoRemove(photo)}>

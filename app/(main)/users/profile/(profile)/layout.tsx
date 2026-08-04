@@ -3,11 +3,11 @@ import { OwnAvatar } from "@/components/User/OwnAvatar";
 import Image from "next/image";
 import briefcase from "../../../../../public/airbnb/briefcase.avif";
 
-export default function OwnProfileLayout({ children }: { children: React.ReactNode }) {
+export default function OwnProfileLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <div className="flex h-[90vh] pb-6">
-            <aside className="hidden md:inline flex justify-center w-[45%] border-r px-12">
-                <nav className="py-9 space-y-6">
+        <div className="flex h-[90vh]">
+            <aside className="hidden md:flex justify-center w-[45%] border-r px-12">
+                <nav className="py-9 space-y-6 w-fit">
                     <h1 className="text-3xl font-semibold">Profile</h1>
                     <div>
                         <ProfileNavLink

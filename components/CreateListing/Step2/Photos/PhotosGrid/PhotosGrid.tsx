@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { useCreateListing } from "@/context/CreateListingContext";
 import { PhotosGridItem } from "./PhotosGridItem";
+import { ListingPhoto } from "@/types/Photo";
 
-export const PhotosGrid = () => {
-    const { existingPhotos, setExistingPhotos } = useCreateListing();
+interface PhotosGridProps {
+    photos: ListingPhoto[];
+    setExistingPhotos: React.Dispatch<React.SetStateAction<ListingPhoto[]>>;
+}
+
+export const PhotosGrid = ({ photos, setExistingPhotos }: PhotosGridProps) => {
     const [dragIndex, setDragIndex] = useState<number | null>(null);
     const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
 
@@ -43,12 +47,14 @@ export const PhotosGrid = () => {
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
-            {existingPhotos.map((photo, index) => (
+            {photos.map((photo, index) => (
                 <PhotosGridItem
                     key={photo.url}
                     src={photo.url}
                     index={index}
                     isCover={index === 0}
+                    existingPhotos={photos}
+                    setExistingPhotos={setExistingPhotos}
                     dragHandlers={{
                         handleDragStart,
                         handleDragOver,
@@ -60,7 +66,7 @@ export const PhotosGrid = () => {
                     }}
                 />
             ))}
-            <input type="hidden" name="photos" defaultValue={existingPhotos.map(p => p.url).join("&")} />
+            <input type="hidden" name="photos" defaultValue={photos.map(p => p.url).join("&")} />
         </div>
     );
 }

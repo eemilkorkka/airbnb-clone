@@ -10,7 +10,13 @@ import { createClient } from "@/lib/supabase/server-client";
 import { getClaims } from "@/lib/claims";
 import { ListingPhoto } from "@/types/Photo";
 
-export default async function CreateListingLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
+export default async function CreateListingLayout({
+    children,
+    params
+}: Readonly<{
+    children: React.ReactNode;
+    params: Promise<{ id: string }>
+}>) {
     const { id } = await params;
     const claimsData = await getClaims();
     const cookieStore = await cookies();

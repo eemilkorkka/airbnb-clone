@@ -12,8 +12,8 @@ import { useState, useTransition } from "react";
 import { Button } from "../ui/button";
 import { createClient } from "@/lib/supabase/browser-client";
 import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
 import { Spinner } from "../ui/spinner";
+import { getQueryClient } from "@/lib/getQueryClient";
 
 interface OtpVerifyProps {
     email: string;
@@ -23,13 +23,13 @@ interface OtpVerifyProps {
 }
 
 const supabase = createClient();
+const queryClient = getQueryClient();
 
 export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSuccess }: OtpVerifyProps) => {
 
     const [verificationCode, setVerificationCode] = useState("");
     const [error, setError] = useState<string | null>(null);
     const [isPending, startTransition] = useTransition();
-    const queryClient = useQueryClient();
     const router = useRouter();
 
     const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {

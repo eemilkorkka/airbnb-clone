@@ -13,12 +13,10 @@ export async function deletePhoto(listingId: string, photoURL: string) {
     const supabase = createClient(cookieStore);
 
     if (!claimsData?.claims || !session) {
-        throw new Error("Unauthorized");
+        return { success: false, error: "Unauthorized." };
     }
 
     try {
-        await deletePhotoByURL(photoURL, session.access_token);
-
         const { error } = await supabase.storage
             .from("Airbnb")
             .remove([`${claimsData?.claims.sub}/${listingId}/${photoURL.split("/").pop()}`]);
@@ -27,6 +25,8 @@ export async function deletePhoto(listingId: string, photoURL: string) {
             console.error("Error deleting photo from Supabase storage:", error);
             return { success: false, error: error.message };
         }
+        
+        await deletePhotoByURL(photoURL, session.access_token);
     } catch (error) {
         console.error("Error deleting photo:", error);
         return { success: false, error: error instanceof Error ? error.message : "Unknown error" };

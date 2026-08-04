@@ -11,7 +11,7 @@ type CreateListingContextType = {
     setExistingPhotos: React.Dispatch<React.SetStateAction<ListingPhoto[]>>;
     setNewPhotos: React.Dispatch<React.SetStateAction<File[]>>;
     bottomNavButtonsNode: HTMLDivElement | null;
-    setBottomNavButtonsNode?: (node: HTMLDivElement | null) => void;
+    setBottomNavButtonsNode: (node: HTMLDivElement | null) => void;
 }
 
 export const CreateListingContext = createContext<CreateListingContextType | null>(null)

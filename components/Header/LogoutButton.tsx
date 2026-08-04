@@ -7,15 +7,15 @@ import { createClient } from "@/lib/supabase/browser-client";
 import { useRouter } from "next/navigation";
 
 const supabase = createClient();
+const queryClient = getQueryClient();
 
 export const LogoutButton = () => {
     const router = useRouter();
     const { data: user } = useUser();
-    const queryClient = getQueryClient();
-    
+
     const logOut = async () => {
         await supabase.auth.signOut();
-        queryClient.invalidateQueries({ queryKey: ["authenticated-user" ]});
+        queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
         router.refresh();
         router.push("/login");
     }

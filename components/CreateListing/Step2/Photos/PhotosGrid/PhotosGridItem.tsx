@@ -1,10 +1,11 @@
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { GridItemPopover } from "./GridItemPopover";
-import { useCreateListing } from "@/context/CreateListingContext";
 import { startTransition } from "react";
 import { deletePhoto } from "@/app/actions/deletePhoto";
 import { useParams } from "next/navigation";
+import { toastError } from "@/lib/toast";
+import { ListingPhoto } from "@/types/Photo";
 
 interface DragHandlers {
     handleDragStart: (index: number) => (e: React.DragEvent<HTMLDivElement>) => void;
@@ -21,15 +22,18 @@ interface PhotosGridItemProps {
     index: number;
     isCover?: boolean;
     dragHandlers: DragHandlers;
+    existingPhotos: ListingPhoto[];
+    setExistingPhotos: React.Dispatch<React.SetStateAction<ListingPhoto[]>>;
 }
 
 export const PhotosGridItem = ({
     src,
     index,
     isCover,
-    dragHandlers
+    dragHandlers,
+    existingPhotos,
+    setExistingPhotos
 }: PhotosGridItemProps) => {
-    const { existingPhotos, setExistingPhotos } = useCreateListing();
     const params = useParams();
 
     const {
@@ -95,6 +99,7 @@ export const PhotosGridItem = ({
             const result = await deletePhoto(params.id as string, src);
 
             if (result?.error) {
+                toastError(result.error);
                 setExistingPhotos(previousPhotos);
             }
         });
@@ -119,7 +124,7 @@ export const PhotosGridItem = ({
                 alt={`Selected photo ${index + 1}`}
                 sizes="(max-width: 768px) 100vw, 33vw"
                 fill
-                className={cn(isCover ? "object-cover" : "object-cover md:object-contain", "pointer-events-none")}
+                className="object-cover pointer-events-none"
             />
             <GridItemPopover
                 onMoveBackward={handleMoveBackward}

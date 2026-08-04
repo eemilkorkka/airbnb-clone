@@ -65,6 +65,7 @@ export const HeaderSearch = ({
     const guestsCount = guests.adults + guests.children + guests.infants;
     const guestsCountText = guestsCount > 0 ? `${guestsCount} guest${guestsCount > 1 ? "s" : ""}` : "Add guests";
     const isListingPage = pathname === `/rooms/${params.id}`;
+    const isSearchPage = pathname.startsWith("/search");
 
     const shouldShowSeparator = (a: TabId, b: TabId) => {
         if (isMinimized) return true;
@@ -86,7 +87,7 @@ export const HeaderSearch = ({
         <>
             <HeaderSearchOption
                 ref={firstRef}
-                title={isMinimized && pathname !== "/" ? (params.destination ? `Homes in ${destinationParam}` : "Anywhere") : "Where"}
+                title={isMinimized && isSearchPage ? (params.destination ? `Homes in ${destinationParam}` : "Anywhere") : "Where"}
                 activeTabText={activeTabId ?? undefined}
                 isMinimized={isMinimized}
                 titleClassName={isMinimized ? "mr-6" : ""}
@@ -119,7 +120,7 @@ export const HeaderSearch = ({
 
             <HeaderSearchOption
                 ref={secondRef}
-                title={isMinimized && pathname !== "/" ? (checkIn && checkOut ? formatDateRange(checkIn, checkOut) : "Anytime") : "When"}
+                title={isMinimized && isSearchPage ? (checkIn && checkOut ? formatDateRange(checkIn, checkOut) : "Anytime") : "When"}
                 placeholder={date && date.from && date.to ? formatDateRange(date.from, date.to) : "Add dates"}
                 activeTabText={activeTabId ?? undefined}
                 isMinimized={isMinimized}
@@ -138,7 +139,7 @@ export const HeaderSearch = ({
 
             <HeaderSearchOption
                 ref={thirdRef}
-                title={isMinimized && pathname != "/" ? (guestsCount > 0 ? guestsCountText : "Add guests") : "Who"}
+                title={isMinimized && isSearchPage ? (guestsCount > 0 ? guestsCountText : "Add guests") : "Who"}
                 placeholder={guestsCount > 0 ? guestsCountText : "Add guests"}
                 placeholderClassName={guestsCount > 0 ? "text-foreground" : ""}
                 activeTabText={activeTabId ?? undefined}

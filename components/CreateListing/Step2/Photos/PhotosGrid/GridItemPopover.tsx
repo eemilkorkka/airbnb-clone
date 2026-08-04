@@ -52,7 +52,7 @@ export const GridItemPopover = ({ onMoveBackward, onMoveForward, onMakeCoverPhot
     return (
         <Popover>
             <PopoverTrigger nativeButton={true} render={
-                <Button size="icon" className="absolute top-3 right-3 rounded-full bg-white shadow-lg border border-border">
+                <Button size="icon" className="absolute top-4 right-4 rounded-full bg-white shadow-lg border border-border opacity-75">
                     <Ellipsis className="text-foreground" />
                 </Button>
             }>

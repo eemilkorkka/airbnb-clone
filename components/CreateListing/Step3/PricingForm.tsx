@@ -40,13 +40,6 @@ export const PricingForm = () => {
         setPrices();
     }, []);
 
-    useEffect(() => {
-        if (state.success) {
-            console.log("listing created");
-        }
-    }, [state]);
-
-
     return (
         <form id={CREATE_LISTING_FORM_ID} className="space-y-6" action={action}>
             <input type="hidden" name="priceWeekday" value={priceWeekday} />

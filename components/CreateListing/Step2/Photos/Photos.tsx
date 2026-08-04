@@ -18,7 +18,13 @@ import { CREATE_LISTING_FORM_ID } from "@/constants/general";
 import { PhotosGrid } from "./PhotosGrid/PhotosGrid";
 
 export const Photos = () => {
-    const { existingPhotos } = useCreateListing();
+    const {
+        existingPhotos,
+        setExistingPhotos,
+        newPhotos,
+        setNewPhotos
+    } = useCreateListing();
+
     const params = useParams();
 
     const uploadPhotosAction = uploadPhotos.bind(null, params.id as string);
@@ -32,6 +38,25 @@ export const Photos = () => {
     const addPhotosAction = addPhotos.bind(null, params.id as string);
     const [addPhotosState, addPhotosActionTrigger, isAddingPhotos] = useActionState(addPhotosAction, initialState);
     useFormStateRedirect(addPhotosState);
+
+    const handleUploadSuccess = () => {
+        setExistingPhotos((prev) => {
+            const newUrls = state.photoUrls!.filter(
+                (url) => !prev.some((p) => p.url === url)
+            );
+
+            if (newUrls.length === 0) return prev;
+
+            return [
+                ...prev,
+                ...newUrls.map((url) => ({
+                    url,
+                    name: url.split("/").pop() ?? "",
+                    isCover: false,
+                })),
+            ];
+        });
+    }
 
     return existingPhotos.length === 0 ? (
         <>
@@ -47,6 +72,8 @@ export const Photos = () => {
                     <AddPhotos
                         uploadState={state}
                         uploadPending={pending}
+                        newPhotos={newPhotos}
+                        setNewPhotos={setNewPhotos}
                         uploadAction={action}
                     />
                 </CardContent>
@@ -67,6 +94,9 @@ export const Photos = () => {
                     uploadState={state}
                     uploadPending={pending}
                     uploadAction={action}
+                    newPhotos={newPhotos}
+                    setNewPhotos={setNewPhotos}
+                    onSuccess={handleUploadSuccess}
                 >
                     <Button className="bg-muted-foreground/10 rounded-full size-10">
                         <PlusIcon color="black" className="size-5" />
@@ -74,7 +104,11 @@ export const Photos = () => {
                 </AddPhotos>
             </div>
             <form action={addPhotosActionTrigger} id={CREATE_LISTING_FORM_ID}>
-                <PhotosGrid key={existingPhotos.map(p => p.url).join()} />
+                <PhotosGrid
+                    key={existingPhotos.map(p => p.url).join()}
+                    photos={existingPhotos}
+                    setExistingPhotos={setExistingPhotos}
+                />
                 <NextStepButton disabled={existingPhotos.length < 5} pending={isAddingPhotos} />
             </form>
         </>

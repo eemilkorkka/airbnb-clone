@@ -33,6 +33,8 @@ const CATEGORIES = [
     }
 ];
 
+// Not functional, purely for visual.
+
 export const Categories = () => {
     const activeItemRef = useRef<HTMLDivElement | null>(null);
     const [activeIndex, setActiveIndex] = useState(0);
@@ -51,8 +53,10 @@ export const Categories = () => {
         }
     }, [activeIndex, isMinimized]);
 
-    return !isMinimized && show && (
-        <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 gap-6">
+    return show && (
+        <div className={cn("hidden lg:flex absolute left-1/2 -translate-x-1/2 gap-6 -top-50 transition-position duration-300 ease-in-out",
+            { "top-4": !isMinimized }   
+        )}>
             {CATEGORIES.map((category) => (
                 <div
                     ref={activeIndex === category.id ? activeItemRef : null}

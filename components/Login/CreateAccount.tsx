@@ -16,7 +16,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { createAccountFormSchema } from "@/lib/schema";
 import { PasswordInput } from "../ui/custom/PasswordInput";
-import { useQueryClient } from "@tanstack/react-query";
+import { getQueryClient } from "@/lib/getQueryClient";
 
 interface CreateAccountFormProps {
     id?: string | undefined;
@@ -24,10 +24,10 @@ interface CreateAccountFormProps {
 }
 
 const supabase = createClient();
+const queryClient = getQueryClient();
 
 export const CreateAccountForm = ({ id, email }: CreateAccountFormProps) => {
     const router = useRouter();
-    const queryClient = useQueryClient();
     const datePickerRef = useRef<HTMLInputElement | null>(null);
     const [isPending, startTransition] = useTransition();
 
@@ -49,7 +49,7 @@ export const CreateAccountForm = ({ id, email }: CreateAccountFormProps) => {
                 toastSuccess("Unathorized.");
                 return;
             }
-            
+
             const { data: { session } } = await supabase.auth.getSession();
 
             const user: CreateUserDto = {
