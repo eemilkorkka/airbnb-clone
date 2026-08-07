@@ -71,6 +71,7 @@ export default async function addPhotos(
     }
 
     revalidateTag(`listing-${listingId}`, "max");
+    revalidateTag(`listing-${listingId}-photos`, "max");
     revalidatePath(`/become-a-host/${listingId}/photos`);
 
     return { success: true, redirectUrl: `/become-a-host/${listingId}/title` };

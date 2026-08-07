@@ -4,6 +4,7 @@ import { deletePhotoByURL } from "@/api/photos";
 import { getClaims } from "@/lib/claims";
 import { getSession } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server-client";
+import { updateTag } from "next/cache";
 import { cookies } from "next/headers";
 
 export async function deletePhoto(listingId: string, photoURL: string) {
@@ -27,6 +28,10 @@ export async function deletePhoto(listingId: string, photoURL: string) {
         }
         
         await deletePhotoByURL(photoURL, session.access_token);
+        updateTag(`listing-${listingId}`);
+        updateTag(`listing-${listingId}-photos`);
+
+        return { success: true };
     } catch (error) {
         console.error("Error deleting photo:", error);
         return { success: false, error: error instanceof Error ? error.message : "Unknown error" };

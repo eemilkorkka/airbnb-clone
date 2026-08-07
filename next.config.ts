@@ -24,7 +24,6 @@ const nextConfig: NextConfig = {
     ]
   },
   experimental: {
-    viewTransition: true,
     serverActions: {
       bodySizeLimit: "10mb"
     },

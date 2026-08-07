@@ -1,6 +1,5 @@
 "use client";
 
-import { DoorClosed, House } from "lucide-react";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useActionState, useState } from "react";
@@ -11,24 +10,7 @@ import { initialState } from "@/types/Listing";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 import { NextStepButton } from "../NextStepButton";
 import { CREATE_LISTING_FORM_ID } from "@/constants/general";
-
-const placeTypes = [
-    {
-        title: "An entire place",
-        description: "Guests have the whole place to themselves.",
-        icon: <House className="size-7" strokeWidth="1.5" />
-    },
-    {
-        title: "A room",
-        description: "Guests have their own room in a home, plus access to shared spaces.",
-        icon: <DoorClosed className="size-7" strokeWidth="1.5" />
-    },
-    {
-        title: "A shared room in a hostel",
-        description: "Guests sleep in a shared room in a professionally managed hostel with staff onsite 24/7.",
-        icon: <House className="size-7" strokeWidth="1.5" />
-    }
-];
+import { placeTypes } from "@/constants/place-types";
 
 export const PrivacyType = () => {
     const { listing } = useCreateListing();

@@ -16,6 +16,7 @@ export async function saveListing(wishlistId: string, listingId: string) {
     try {
         await saveListingToWishlist(listingId, wishlistId, session.access_token);
         updateTag("wishlists");
+        updateTag(`wishlist-${wishlistId}`);
     } catch (error) {
         throw new Error(error instanceof Error ? error.message : "An error occurred while saving the listing.");
     }

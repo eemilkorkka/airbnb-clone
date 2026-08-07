@@ -101,7 +101,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                         </div>
                     </div>
                     <div className="flex-1 hidden md:inline ml-25 mt-4">
-                        <ReservationCard listing={listingData} />
+                        <ReservationCard />
                     </div>
                     <MobileListingBottomBar />
                 </div>

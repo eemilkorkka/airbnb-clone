@@ -16,8 +16,8 @@ export async function reserveListing(listingId: string, formData: FormData, bear
         },
         body: JSON.stringify({
             listingId,
-            checkIn: new Date(checkIn),
-            checkOut: new Date(checkOut),
+            checkIn: checkIn,
+            checkOut: checkOut,
             adults,
             children,
             infants,

@@ -22,7 +22,7 @@ export const Footer = ({ className }: { className?: string }) => {
             </div>
             <div className="flex flex-wrap mx-12 text-zinc-800 items-center justify-between py-6 border-t">
                 <div className="flex flex-wrap items-center gap-1">
-                    <p className="text-nowrap">© 2026 Airbnb, Inc.</p>
+                    <p className="text-nowrap">© 2026 Airbnb Clone, Inc.</p>
                     <span className="inline-flex h-4 w-4 items-center justify-center leading-none">&middot;</span>
                     <p className="text-nowrap">Privacy</p>
                     <span className="inline-flex h-4 w-4 items-center justify-center leading-none">&middot;</span>

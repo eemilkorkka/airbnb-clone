@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { GridItemPopover } from "./GridItemPopover";
 import { startTransition } from "react";
-import { deletePhoto } from "@/app/actions/deletePhoto";
+import { deletePhoto } from "@/app/actions/listing/deletePhoto";
 import { useParams } from "next/navigation";
 import { toastError } from "@/lib/toast";
 import { ListingPhoto } from "@/types/Photo";

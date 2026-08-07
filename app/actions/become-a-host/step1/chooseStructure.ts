@@ -9,9 +9,9 @@ import { revalidateTag, revalidatePath } from "next/cache";
 export default async function chooseStructure(
     listingId: string,
     initialState: ListingMutationResponse,
-    data: FormData
+    data: FormData | string
 ): Promise<ListingMutationResponse> {
-    const structure = data.get("structure") as string;
+    const structure = typeof data === "string" ? data : data.get("structure") as string;
 
     const claimsData = await getClaims();
     const session = await getSession();

@@ -11,10 +11,9 @@ interface SaveButtonWrapperProps {
 }
 
 const savedListingIdsSet = cache(async (accessToken: string) => {
-    console.log("getSavedListingIds ran");
     const wishlists = await getOwnWishlists(accessToken);
     const set = new Set<string>();
-    wishlists?.forEach(w => w.listings.forEach(l => set.add(l.id)));
+    wishlists?.forEach(w => w.listings.map(l => set.add(l.id)));
     return set;
 });
 

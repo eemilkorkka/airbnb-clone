@@ -2,7 +2,6 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { countryCodes, countryToCurrency } from "@/constants/regions";
 import { getCurrencySymbol } from "@/lib/utils";
 import { BookingConfirmationDTO } from "@/types/Listing";
 import Image from "next/image";
@@ -12,7 +11,7 @@ import { toastSuccess } from "@/lib/toast";
 import { Spinner } from "../ui/spinner";
 import { ErrorAlert } from "../ui/custom/ErrorAlert";
 import { useActionState, useEffect } from "react";
-import { reserveListingAction } from "@/app/actions/reserveListing";
+import { reserveListingAction } from "@/app/actions/listing/reserveListing";
 
 export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetails: BookingConfirmationDTO }) => {
     const params = useParams();
@@ -31,9 +30,7 @@ export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetail
     const checkOutDate = new Date(searchParams.get("check-out") as string);
     const numberOfNights = getNumberOfNights(checkInDate, checkOutDate);
 
-    const countryCode = countryCodes[confirmationDetails?.country ?? ""];
-    const currency = countryToCurrency[countryCode as keyof typeof countryToCurrency];
-    const currencySymbol = getCurrencySymbol(currency);
+    const currency = getCurrencySymbol(confirmationDetails?.country ?? "");
     const listingPrice = getListingPrice(checkInDate, numberOfNights, confirmationDetails?.priceWeekday ?? 0, confirmationDetails?.priceWeekend ?? 0);
 
     useEffect(() => {
@@ -87,16 +84,16 @@ export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetail
                             <div>{numberOfNights} nights</div>
                             <div className="flex justify-between">
                                 <span>Weekday price</span>
-                                <span className="text-foreground">{currencySymbol}{confirmationDetails?.priceWeekday?.toFixed(2)} / night</span>
+                                <span className="text-foreground">{currency}{confirmationDetails?.priceWeekday?.toFixed(2)} / night</span>
                             </div>
                             <div className="flex justify-between">
                                 <span>Weekend price</span>
-                                <span className="text-foreground">{currencySymbol}{confirmationDetails?.priceWeekend?.toFixed(2)} / night</span>
+                                <span className="text-foreground">{currency}{confirmationDetails?.priceWeekend?.toFixed(2)} / night</span>
                             </div>
                         </div>
                         <div className="py-4 flex justify-between text-sm font-medium">
                             <span>Total</span>
-                            <span>{getCurrencySymbol(currency)}{listingPrice.toFixed(2)}</span>
+                            <span>{currency}{listingPrice.toFixed(2)}</span>
                         </div>
                     </div>
                     {state.error && (

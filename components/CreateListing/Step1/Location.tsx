@@ -2,10 +2,10 @@
 
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/custom/Input";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { NativeSelectOption } from "@/components/ui/native-select";
+import { NativeSelect } from "@/components/ui/custom/NativeSelect";
 import { ISO_COUNTRIES } from "@/constants/regions";
 import { useActionState, useState } from "react";
-import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 import useDebounce from "@/hooks/useDebounce";
 import { useParams } from "next/navigation";
@@ -45,27 +45,17 @@ export const Location = () => {
 
     return (
         <form id={CREATE_LISTING_FORM_ID} action={action} className="w-full max-w-xl mt-8">
-            <div className="group relative">
-                <NativeSelect
-                    size="lg"
-                    className="w-full text-lg"
-                    selectClassName="pt-3 focus-visible:ring-0 focus-visible:border-primary hover:cursor-pointer"
-                    onChange={(e) => setCountry(e.target.value)}
-                    value={country}
-                >
-                    <NativeSelectOption value=""></NativeSelectOption>
-                    {Object.entries(ISO_COUNTRIES).map(([code, name]) => (
-                        <NativeSelectOption key={code} value={name} className="text-base">
-                            {name} - {code}
-                        </NativeSelectOption>
-                    ))}
-                </NativeSelect>
-                <label className={cn("absolute top-1/2 -translate-y-1/2 group-focus-within:top-3 group-focus-within:text-xs transition-all duration-200 ease-in-out left-4 text-sm text-muted-foreground",
-                    country && "top-3 text-xs"
-                )}>
-                    Country / region
-                </label>
-            </div>
+            <NativeSelect
+                placeholder="Country / region"
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+            >
+                {Object.entries(ISO_COUNTRIES).map(([code, name]) => (
+                    <NativeSelectOption key={code} value={name} className="text-base">
+                        {name} - {code}
+                    </NativeSelectOption>
+                ))}
+            </NativeSelect>
             <FieldGroup className="mt-4">
                 <Field>
                     <Input

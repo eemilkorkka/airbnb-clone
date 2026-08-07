@@ -7,7 +7,7 @@ export async function getListings(): Promise<Listing[]> {
     const response = await fetch(`${API_URL}/listings`, {
         next: { tags: ["listings"] }
     });
-    
+
     const result = await response.json();
 
     if (!response.ok) {
@@ -24,7 +24,7 @@ export async function getOwnListings(bearerToken: string): Promise<Listing[]> {
         },
         next: { tags: ["own-listings"] }
     });
-    
+
     const result = await response.json();
 
     if (!response.ok) {
@@ -36,7 +36,7 @@ export async function getOwnListings(bearerToken: string): Promise<Listing[]> {
 
 export async function getListingById(listingId: string): Promise<Listing> {
     const response = await fetch(`${API_URL}/listings/${listingId}`, {
-        next: { tags: [`listing-${listingId}`] },
+        next: { tags: [`listing-${listingId}`], revalidate: 3600 }
     });
 
     const result = await response.json();
@@ -63,7 +63,7 @@ export function editListing(listingId: string, patchDocument: PatchDocument[], b
 
 export async function getPhotosByListingId(listingId: string): Promise<ListingPhoto[]> {
     const response = await fetch(`${API_URL}/listings/${listingId}/photos`, {
-        next: { tags: [`listing-${listingId}-photos`] },
+        next: { tags: [`listing-${listingId}-photos`], revalidate: 3600 },
     });
 
     return response.json();
@@ -79,6 +79,6 @@ export async function getBookingConfirmationByListingId(listingId: string): Prom
     if (!response.ok) {
         throw new Error(result.title || "Failed to fetch booking confirmation details");
     }
-    
+
     return result;
 }

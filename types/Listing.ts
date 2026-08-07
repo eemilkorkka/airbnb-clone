@@ -48,7 +48,7 @@ export type ListingMutationResponse = {
     error?: string;
     redirectUrl?: string;
     photoUrls?: string[];
-}
+} | undefined;
 
 export type BookingConfirmationDTO = {
     priceWeekday: number;

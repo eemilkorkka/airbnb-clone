@@ -1,6 +1,5 @@
 "use client";
 
-import { countryCodes, countryToCurrency } from "@/constants/regions";
 import { getListingPrice, getNumberOfNights } from "@/lib/listing";
 import { getCurrencySymbol } from "@/lib/utils";
 import { Listing } from "@/types/Listing";
@@ -67,8 +66,7 @@ export const ListingReservationProvider = ({ children, bookedDates, listing}: Li
 
     const numberOfNights = getNumberOfNights(checkInDate, checkOutDate);
     const listingPrice = getListingPrice(new Date(checkInDate ?? ""), numberOfNights, listing.priceWeekday, listing.priceWeekend);
-    const countryCode = countryCodes[listing.location?.country ?? ""];
-    const currency = getCurrencySymbol(countryToCurrency[countryCode as keyof typeof countryToCurrency]);
+    const currency = getCurrencySymbol(listing.location.country);
     
     return (
         <ListingReservationContext.Provider value={{

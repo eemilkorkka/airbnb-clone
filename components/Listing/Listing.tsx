@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Star } from 'lucide-react';
 import Link from "next/link";
 import { Listing as ListingType } from "@/types/Listing";
-import { countryCodes, countryToCurrency } from "@/constants/regions";
 import { getCurrencySymbol } from "@/lib/utils";
 import { SaveButtonWrapper } from "./SaveButtonWrapper";
 
@@ -12,9 +11,7 @@ interface ListingProps {
 }
 
 export const Listing = ({ listing, rating }: ListingProps) => {
-    const countryCode = countryCodes[listing.location.country];
-    const currency = countryToCurrency[countryCode as keyof typeof countryToCurrency];
-    const symbol = getCurrencySymbol(currency);
+    const currency = getCurrencySymbol(listing.location.country);
 
     return (
         <Link href={`/rooms/${listing.id}`} className="inline-block w-fit">
@@ -42,7 +39,7 @@ export const Listing = ({ listing, rating }: ListingProps) => {
                         <span>Individual host</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-zinc-600">
-                        <span>{symbol}{listing.priceWeekday} - {symbol}{listing.priceWeekend} / night</span>
+                        <span>{currency}{listing.priceWeekday} - {currency}{listing.priceWeekend} / night</span>
                         <span>&middot;</span>
                         <span className="flex items-center gap-1"><Star size="12" className="fill-zinc-500" /> {rating}</span>
                     </div>

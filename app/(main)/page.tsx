@@ -2,6 +2,11 @@ import { Listing } from "@/components/Listing/Listing";
 import { getListings } from "@/api/listings";
 import { CarouselItem } from "@/components/ui/carousel";
 import { ListingsRow } from "@/components/Listing/ListingsRow";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  description: "Welcome to Airbnb Clone, your go-to platform for booking unique accommodations around the world.",
+}
 
 export default async function Home() {
   const listings = await getListings();

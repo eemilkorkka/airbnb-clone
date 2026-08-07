@@ -4,8 +4,8 @@ import { API_URL } from "@/constants/general";
 import { CreateWishlistDto, SaveToWishlistResponse, Wishlist } from "@/types/Wishlist";
 
 export async function getOwnWishlists(accessToken: string): Promise<Wishlist[] | undefined> {
-    if (!accessToken) return; 
-    
+    if (!accessToken) return;
+
     const response = await fetch(`${API_URL}/wishlists/me`, {
         headers: {
             "Authorization": `Bearer ${accessToken}`
@@ -48,7 +48,7 @@ export async function createWishlist(wishList: CreateWishlistDto, accessToken: s
         },
         body: JSON.stringify(wishList),
     });
-    
+
     const result = await response.json();
 
     if (!response.ok) {

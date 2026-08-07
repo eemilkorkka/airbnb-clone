@@ -2,18 +2,18 @@
 
 import { createClient } from "@/lib/supabase/server-client";
 import { getClaims } from "@/lib/claims";
-import { ListingMutationResponse } from "@/types/Listing";
+import { ListingMutationResponse, uploadPhotosInitialState } from "@/types/Listing";
 import { cookies } from "next/headers";
 
 export default async function uploadPhotos(
     listingId: string,
     prevState: ListingMutationResponse,
     data: FormData
-): Promise<ListingMutationResponse> {
+): Promise<typeof uploadPhotosInitialState> {
     const claimsData = await getClaims();
 
     if (!claimsData?.claims) {
-        return { success: false, error: "Unauthorized." };
+        return { success: false, error: "Unauthorized.", photoUrls: [] };
     }
 
     const cookieStore = await cookies();
@@ -40,9 +40,9 @@ export default async function uploadPhotos(
 
         const successfulUploads = uploadedPhotoUrls.filter((result) => result.status === "fulfilled") as PromiseFulfilledResult<string>[];
         
-        return { success: true, photoUrls: successfulUploads.map((result) => result.value) };
+        return { success: true, photoUrls: successfulUploads.map((result) => result.value), error: "" };
 
     } catch (error) {
-        return { success: false, error: error instanceof Error ? error.message : "An error occurred while uploading photos." };
+        return { success: false, error: error instanceof Error ? error.message : "An error occurred while uploading photos.", photoUrls: [] };
     }
 }

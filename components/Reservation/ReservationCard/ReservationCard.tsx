@@ -2,7 +2,6 @@
 
 import { useSearchParams } from "next/navigation";
 import { ReservationDatesPicker } from "./ReservationDatesPicker";
-import { Listing } from "@/types/Listing";
 import { cn } from "@/lib/utils";
 import { GuestsPopover } from "./GuestsPopover";
 import { useState } from "react";
@@ -13,10 +12,10 @@ import { createPortal } from "react-dom";
 import { ReservationButton } from "../ReservationButton";
 import { useIsMounted } from "@/hooks/useIsMounted";
 
-export const ReservationCard = ({ listing }: { listing: Listing }) => {
+export const ReservationCard = () => {
     const [reservationPopoverOpen, setReservationPopoverOpen] = useState(false);
     const [guestsPopoverOpen, setGuestsPopoverOpen] = useState(false);
-    const { currency, listingPrice } = useListingReservationContext();
+    const { listing, currency, listingPrice } = useListingReservationContext();
     const searchParams = useSearchParams();
 
     const mounted = useIsMounted();

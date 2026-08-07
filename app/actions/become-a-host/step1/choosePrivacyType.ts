@@ -9,9 +9,9 @@ import { revalidateTag, revalidatePath } from "next/cache";
 export default async function choosePrivacyType(
     listingId: string,
     initialState: ListingMutationResponse,
-    data: FormData
+    data: FormData | string
 ): Promise<ListingMutationResponse> {
-    const privacyType = data.get("privacyType") as string;
+    const privacyType = typeof data === "string" ? data : data.get("privacyType") as string;
 
     const claimsData = await getClaims();
     const session = await getSession();

@@ -22,7 +22,8 @@ export const Photos = () => {
         existingPhotos,
         setExistingPhotos,
         newPhotos,
-        setNewPhotos
+        setNewPhotos,
+        handleUploadSuccess
     } = useCreateListing();
 
     const params = useParams();
@@ -38,25 +39,6 @@ export const Photos = () => {
     const addPhotosAction = addPhotos.bind(null, params.id as string);
     const [addPhotosState, addPhotosActionTrigger, isAddingPhotos] = useActionState(addPhotosAction, initialState);
     useFormStateRedirect(addPhotosState);
-
-    const handleUploadSuccess = () => {
-        setExistingPhotos((prev) => {
-            const newUrls = state.photoUrls!.filter(
-                (url) => !prev.some((p) => p.url === url)
-            );
-
-            if (newUrls.length === 0) return prev;
-
-            return [
-                ...prev,
-                ...newUrls.map((url) => ({
-                    url,
-                    name: url.split("/").pop() ?? "",
-                    isCover: false,
-                })),
-            ];
-        });
-    }
 
     return existingPhotos.length === 0 ? (
         <>
@@ -90,13 +72,12 @@ export const Photos = () => {
                     </p>
                 </div>
                 <AddPhotos
-                    key={state.photoUrls?.join()}
                     uploadState={state}
                     uploadPending={pending}
                     uploadAction={action}
                     newPhotos={newPhotos}
                     setNewPhotos={setNewPhotos}
-                    onSuccess={handleUploadSuccess}
+                    onSuccess={() => handleUploadSuccess(state)}
                 >
                     <Button className="bg-muted-foreground/10 rounded-full size-10">
                         <PlusIcon color="black" className="size-5" />

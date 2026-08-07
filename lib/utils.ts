@@ -10,13 +10,16 @@ export function toDecade(year: number): string {
   return `${decade === 0 ? '00' : decade}s`;
 }
 
-export const getCurrencySymbol = (currencyCode: string): string => {
-  return (0).toLocaleString("en", { style: "currency", currency: currencyCode, minimumFractionDigits: 0 })
+export const getCurrencySymbol = (country: string): string => {
+  const countryCode = countryCodes[country];
+  const currency = countryToCurrency[countryCode as keyof typeof countryToCurrency];
+  return (0).toLocaleString("en", { style: "currency", currency: currency, minimumFractionDigits: 0 })
     .replace(/\d/g, "").trim();
 }
 
 import { format, isSameYear, isSameMonth } from 'date-fns';
 
+import { countryCodes, countryToCurrency } from "@/constants/regions";
 export function formatDateRange(start: Date, end: Date): string {
   const sameYear = isSameYear(start, end);
   const sameMonth = isSameMonth(start, end);
