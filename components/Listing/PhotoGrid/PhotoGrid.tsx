@@ -41,3 +41,16 @@ export const PhotoGrid = ({ photos }: PhotoGridProps) => {
         </div>
     );
 }
+
+export const PhotoGridSkeleton = () => {
+    return (
+        <div id="photos-section" className="relative md:grid grid-cols-2 gap-2 md:rounded-xl overflow-hidden">
+            <div className="relative aspect-square md:aspect-[5/4] bg-muted-foreground/10"></div>
+            <div className="hidden md:grid h-full grid-cols-2 grid-rows-2 gap-2">
+                {[...Array(4)].map((_, index) => (
+                    <div key={index} className="relative h-full w-full bg-muted-foreground/10"></div>
+                ))}
+            </div>
+        </div>
+    );
+}

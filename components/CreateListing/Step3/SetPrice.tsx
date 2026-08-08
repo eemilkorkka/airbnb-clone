@@ -21,24 +21,44 @@ import {
     DrawerTrigger,
 } from "@/components/ui/drawer";
 
-import { countryCodes, countryToCurrency } from "@/constants/regions";
-import { useCreateListing } from "@/context/CreateListingContext";
 import { useWindowSize } from "@uidotdev/usehooks";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface PriceDialogProps {
     title: string;
+    basePrice?: number | null;
     price: number;
+    currency: string;
     onChange: (value: number) => void;
+    onPriceConverted?: (convertedPrice: number) => void;
 }
 
-export const SetPrice = ({ title, price, onChange }: PriceDialogProps) => {
-    const { listing } = useCreateListing();
+export const SetPrice = ({ title, basePrice, price, currency, onChange, onPriceConverted }: PriceDialogProps) => {
     const size = useWindowSize();
     const [open, setOpen] = useState(false);
 
-    const countryCode = countryCodes[listing?.location?.country ?? ""];
-    const currency = countryToCurrency[countryCode as keyof typeof countryToCurrency];
+    useEffect(() => {
+        if (!basePrice || !currency) return;
+
+        const convertToCurrency = async (from: string, to: string, amount: number): Promise<number> => {
+            const response = await fetch(`https://api.frankfurter.dev/v1/latest?base=${from}&symbols=${to}`);
+            const data = await response.json();
+
+            if (!data.rates || !data.rates[to]) {
+                throw new Error(`Unable to convert from ${from} to ${to}`);
+            }
+
+            const convertedAmount = parseFloat((amount * data.rates[to]).toFixed(2));
+            return convertedAmount;
+        }
+
+        const setPrices = async () => {
+            const convertedPrice = await convertToCurrency("USD", currency, basePrice);
+            onPriceConverted?.(convertedPrice);
+        }
+
+        setPrices();
+    }, [currency, basePrice]);
 
     const CardJSX = (
         <Card className="gap-2">

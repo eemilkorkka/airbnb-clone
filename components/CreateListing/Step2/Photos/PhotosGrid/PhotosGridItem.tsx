@@ -38,7 +38,8 @@ export const PhotosGridItem = ({
 
     const {
         handleDragStart,
-        handleDragOver, handleDrop,
+        handleDragOver, 
+        handleDrop,
         dragIndex,
         setDragIndex,
         dragOverIndex,
@@ -127,6 +128,7 @@ export const PhotosGridItem = ({
                 className="object-cover pointer-events-none"
             />
             <GridItemPopover
+                src={src}
                 onMoveBackward={handleMoveBackward}
                 onMoveForward={handleMoveForward}
                 onMakeCoverPhoto={handleMakeCoverPhoto}

@@ -9,8 +9,6 @@ export async function editListingPropertyType(listingId: string, initialState: L
     const structure = formData.get("structure") as string;
     const privacyType = formData.get("privacyType") as string;
 
-    console.log("editListingPropertyType called with:", { listingId, structure, privacyType });
-
     try {
         await chooseStructure(listingId, undefined, structure);
         await choosePrivacyType(listingId, undefined, privacyType);

@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
+import { format, isSameYear, isSameMonth } from 'date-fns';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -17,7 +18,10 @@ export const getCurrencySymbol = (country: string): string => {
     .replace(/\d/g, "").trim();
 }
 
-import { format, isSameYear, isSameMonth } from 'date-fns';
+export const getCurrency = (country: string): string => {
+  const countryCode = countryCodes[country];
+  return countryToCurrency[countryCode as keyof typeof countryToCurrency];
+}
 
 import { countryCodes, countryToCurrency } from "@/constants/regions";
 export function formatDateRange(start: Date, end: Date): string {

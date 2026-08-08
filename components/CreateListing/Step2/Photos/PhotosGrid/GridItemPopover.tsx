@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Ellipsis } from "lucide-react";
+import { ConfirmDeletionDialog } from "./ConfirmDeletionDialog";
 
 const POPOVER_ITEMS = [
     {
@@ -14,21 +15,24 @@ const POPOVER_ITEMS = [
     {
         label: "Make cover photo",
         action: "make-cover-photo"
-    },
-    {
-        label: "Delete",
-        action: "delete"
     }
 ];
 
 interface GridItemPopoverProps {
+    src: string;
     onMoveBackward: () => void;
     onMoveForward: () => void;
     onMakeCoverPhoto: () => void;
     onDelete: () => void;
 }
 
-export const GridItemPopover = ({ onMoveBackward, onMoveForward, onMakeCoverPhoto, onDelete }: GridItemPopoverProps) => {
+export const GridItemPopover = ({ 
+    src, 
+    onMoveBackward, 
+    onMoveForward, 
+    onMakeCoverPhoto, 
+    onDelete 
+}: GridItemPopoverProps) => {
     
     const handleAction = (action: string) => {
         switch (action) {
@@ -68,6 +72,7 @@ export const GridItemPopover = ({ onMoveBackward, onMoveForward, onMakeCoverPhot
                         {item.label}
                     </Button>
                 ))}
+                <ConfirmDeletionDialog src={src} onConfirm={onDelete} />
             </PopoverContent>
         </Popover>
     );

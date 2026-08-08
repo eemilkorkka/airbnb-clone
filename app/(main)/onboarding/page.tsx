@@ -17,5 +17,5 @@ export default async function OnboardingPage() {
         <div className="max-w-xl mx-auto py-16">
             <CreateAccountForm />
         </div>
-    )
+    );
 }

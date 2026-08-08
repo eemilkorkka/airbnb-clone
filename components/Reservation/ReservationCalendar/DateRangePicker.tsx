@@ -35,18 +35,16 @@ export const DateRangePicker = ({ dateRange, children, bookedDates, numberOfMont
                     numberOfMonths={useSingleMonth ? numberOfMonths : 2}
                     disabled={(date) => {
                         const currentDay = startOfDay(date);
+                        const isPastDate = currentDay < startOfToday();
+                        
+                        const isBookedDate = bookedDates?.some((bookedDate) => {
+                            const checkIn = startOfDay(new Date(bookedDate.checkIn));
+                            const checkOut = startOfDay(new Date(bookedDate.checkOut));
 
-                        if (bookedDates) {
+                            return currentDay >= checkIn && currentDay <= checkOut;
+                        }) ?? false;
 
-                            return bookedDates.some((bookedDate) => {
-                                const checkIn = startOfDay(new Date(bookedDate.checkIn));
-                                const checkOut = startOfDay(new Date(bookedDate.checkOut));
-
-                                return date < startOfToday() || currentDay >= checkIn && currentDay <= checkOut;
-                            });
-                        } else {
-                            return date < startOfToday();
-                        }
+                        return isPastDate || isBookedDate;
                     }}
                     className="p-0 w-full"
                 />

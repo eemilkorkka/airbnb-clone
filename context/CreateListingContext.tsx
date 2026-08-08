@@ -38,18 +38,27 @@ export default function CreateListingProvider({
     const listing = use(listingPromise);
     const photos = use(photosPromise);
 
-    const { 
-        existingPhotos, 
-        setExistingPhotos, 
-        newPhotos, 
+    const {
+        existingPhotos,
+        setExistingPhotos,
+        newPhotos,
         setNewPhotos,
-        handleUploadSuccess 
+        handleUploadSuccess
     } = useListingPhotos(photos.filter((p): p is ListingPhoto => !!p));
 
     const [bottomNavButtonsNode, setBottomNavButtonsNode] = useState<HTMLDivElement | null>(null);
 
     return (
-        <CreateListingContext value={{ listing, existingPhotos, setExistingPhotos, newPhotos, setNewPhotos, bottomNavButtonsNode, setBottomNavButtonsNode, handleUploadSuccess }}>
+        <CreateListingContext value={{
+            listing,
+            existingPhotos,
+            setExistingPhotos,
+            newPhotos,
+            setNewPhotos,
+            bottomNavButtonsNode,
+            setBottomNavButtonsNode,
+            handleUploadSuccess
+        }}>
             {children}
         </CreateListingContext>
     );

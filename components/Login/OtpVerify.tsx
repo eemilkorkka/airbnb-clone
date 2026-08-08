@@ -14,6 +14,7 @@ import { createClient } from "@/lib/supabase/browser-client";
 import { useRouter } from "next/navigation";
 import { Spinner } from "../ui/spinner";
 import { getQueryClient } from "@/lib/getQueryClient";
+import { ErrorAlert } from "../ui/custom/ErrorAlert";
 
 interface OtpVerifyProps {
     email: string;
@@ -57,6 +58,20 @@ export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSu
         });
     }
 
+    const handleResendCode = async (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+
+        const { error } = await supabase.auth.signInWithOtp({
+            email
+        });
+
+        if (error) {
+            setError(error.message);
+        } else {
+            setError(null);
+        }
+    }
+
     return (
         <>
             <CardHeader>
@@ -81,7 +96,11 @@ export const OtpVerify = ({ email, accountExists, onStepChange, onVerificationSu
                             <InputOTPSlot index={5} aria-invalid={!!error} />
                         </InputOTPGroup>
                     </InputOTP>
-                    <p className="text-center">Didn&apos;t get it? <span className="underline font-semibold">Send a new code</span></p>
+                    {error && <ErrorAlert error={error} />}
+                    <div className="flex items-center justify-center gap-2">
+                        <p>Didn&apos;t get it?</p>
+                        <button type="button" onClick={handleResendCode} className="underline font-semibold hover:cursor-pointer">Send a new code</button>
+                    </div>
                 </div>
                 <Button disabled={!verificationCode.trim() || isPending} type="submit" className="w-full py-5.5 mt-35">
                     {!isPending && "Continue"}

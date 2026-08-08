@@ -23,9 +23,18 @@ export const useHeaderContext = () => {
     return context;
 }
 
-export const HeaderProvider = ({ children }: { children: React.ReactNode }) => {
-    const params = useParams();
+export const HeaderProviderWrapper = ({ children }: { children: React.ReactNode }) => {
     const pathname = usePathname();
+
+    return (
+        <HeaderProvider key={pathname} pathname={pathname}>
+            {children}
+        </HeaderProvider>
+    );
+}
+
+export const HeaderProvider = ({ children, pathname }: { children: React.ReactNode; pathname: string }) => {
+    const params = useParams();
 
     const isListingPage = pathname === `/rooms/${params.id}`;
     const isSearchPage = pathname.startsWith("/search");

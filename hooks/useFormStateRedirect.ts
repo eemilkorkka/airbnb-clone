@@ -9,9 +9,9 @@ export const useFormStateRedirect = (state: ListingMutationResponse) => {
     const router = useRouter();
 
     useEffect(() => {
-        if (state.success && state.redirectUrl) {
+        if (state?.success && state.redirectUrl) {
             router.push(state.redirectUrl, { transitionTypes: ["nav-forward"] });
-        } else if (state.error) {
+        } else if (state?.error) {
             toastError(state.error);
         }
     }, [state, router]);

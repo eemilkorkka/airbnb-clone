@@ -12,7 +12,7 @@ import { PlusIcon } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useActionState } from "react";
 import { SaveChanges } from "./SaveChanges";
-import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
+import { PageHeader } from "./PageHeader";
 
 export const PhotoTour = ({ photos }: { photos: ListingPhoto[] }) => {
     const params = useParams();
@@ -39,12 +39,7 @@ export const PhotoTour = ({ photos }: { photos: ListingPhoto[] }) => {
         <form action={addPhotosActionTrigger} className="relative">
             <div className="max-w-3xl mx-auto pb-40 px-8">
                 <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                        <div className="lg:hidden">
-                            <ReturnBackButton />
-                        </div>
-                        <h1 className="font-semibold text-3xl">Photo tour</h1>
-                    </div>
+                    <PageHeader title="Photo tour" />
                     <AddPhotos
                         uploadState={state}
                         uploadPending={pending}

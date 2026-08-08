@@ -4,6 +4,8 @@ import { getListingById } from "@/api/listings";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { getCurrencySymbol } from "@/lib/utils";
+import { ALL_AMENITIES } from "@/constants/amenities";
+import ListingMap from "../Map/ListingMap";
 
 export const LeftSidebar = async ({ id }: { id: string }) => {
     const listing = await getListingById(id);
@@ -83,6 +85,40 @@ export const LeftSidebar = async ({ id }: { id: string }) => {
                         text={listing.description}
                         textClassName="h-25 line-clamp-4"
                     />
+
+                    <NavCard
+                        href="/amenities"
+                        title="Amenities"
+                    >
+                        <div className="flex flex-col gap-3 mt-3">
+                            {listing.amenities.slice(0, 3).map((amenity) => (
+                                <div key={amenity} className="flex items-center gap-2">
+                                    {ALL_AMENITIES.find(a => a.title === amenity)?.icon}
+                                    <span className="ml-2 text-base">{amenity}</span>
+                                </div>
+                            ))}
+                            <p className="text-base text-muted-foreground">
+                                + {listing.amenities.length - 3} more
+                            </p>
+                        </div>
+                    </NavCard>
+
+                    <NavCard
+                        href="/location"
+                        title="Location"
+                    >
+                        <div className="mt-6 space-y-4">
+                            <ListingMap
+                                longLat={[listing.location.longitude, listing.location.latitude]}
+                                address={`${listing.location.address}, ${listing.location.city}, ${listing.location.country}`}
+                                showMapControls={false}
+                                className="max-h-40"
+                            />
+                            <p className="text-base text-muted-foreground">
+                                {listing.location.address}, {listing.location.city}, {listing.location.country}
+                            </p>
+                        </div>
+                    </NavCard>
                 </div>
             </nav>
         </aside>

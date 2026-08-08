@@ -14,13 +14,14 @@ interface ListingMapProps {
     longLat: [number, number];
     address?: string;
     className?: string;
+    showMapControls?: boolean;
 }
 
-export default function ListingMap({ longLat, address, className }: ListingMapProps) {
+export default function ListingMap({ longLat, address, className, showMapControls = true }: ListingMapProps) {
     return (
         <Card className={cn("h-120 p-0 overflow-hidden", className)}>
             <Map center={longLat} zoom={longLat[0] !== 0 && longLat[1] !== 0 ? 11 : 1}>
-                <MapControls />
+                {showMapControls && <MapControls />}
                 {longLat[0] !== 0 && longLat[1] !== 0 && (
                     <MapMarker longitude={longLat[0]} latitude={longLat[1]}>
                         <MarkerContent>

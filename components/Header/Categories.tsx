@@ -33,7 +33,7 @@ const CATEGORIES = [
     }
 ];
 
-// Not functional, purely for visual.
+// Not functional, purely for visual purposes.
 
 export const Categories = () => {
     const activeItemRef = useRef<HTMLDivElement | null>(null);

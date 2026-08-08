@@ -22,7 +22,7 @@ export const ListingDialog = ({ listing }: { listing: Listing }) => {
                                 src={coverPhoto}
                                 width={230}
                                 height={230}
-                                alt="wishlist"
+                                alt="Listing cover photo"
                                 className="rounded-3xl aspect-square object-cover w-full h-auto"
                                 sizes="(max-width: 768px) 100vw, 50vw"
                             />
@@ -50,7 +50,7 @@ export const ListingDialog = ({ listing }: { listing: Listing }) => {
                             src={coverPhoto}
                             width={140}
                             height={140}
-                            alt="wishlist"
+                            alt="Listing cover photo"
                             className="rounded-lg aspect-square object-cover"
                             sizes="(max-width: 768px) 100vw, 50vw"
                         />
