@@ -3,19 +3,17 @@ import { Footer } from "@/components/Footer/Footer";
 import { HeaderSearchContainer } from "@/components/Header/HeaderSearch/HeaderSearchContainer";
 
 export default function MainLayout({
-    children,
+	children,
 }: Readonly<{
-    children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-    return (
-        <div>
-            <Header>
-                <HeaderSearchContainer />
-            </Header>
-            <main>
-                {children}
-            </main>
-            <Footer />
-        </div>
-    );
+	return (
+		<div>
+			<Header>
+				<HeaderSearchContainer />
+			</Header>
+			<main>{children}</main>
+			<Footer />
+		</div>
+	);
 }

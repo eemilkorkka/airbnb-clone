@@ -3,18 +3,18 @@ import { redirect } from "next/navigation";
 import { getClaims } from "@/lib/claims";
 
 export default async function LoginPage() {
-    const claimsData = await getClaims();
+	const claimsData = await getClaims();
 
-    if (claimsData?.claims) {
-        redirect("/");
-    }
+	if (claimsData?.claims) {
+		redirect("/");
+	}
 
-    return (
-        <div className="relative flex md:bg-[url('/airbnb/background.avif')] bg-cover h-screen">
-            <div className="absolute inset-0 md:bg-black/40" />
-            <div className="z-10 w-full flex justify-center">
-                <LoginForm />
-            </div>
-        </div>
-    );
+	return (
+		<div className="relative flex md:bg-[url('/airbnb/background.avif')] bg-cover h-screen">
+			<div className="absolute inset-0 md:bg-black/40" />
+			<div className="z-10 w-full flex justify-center">
+				<LoginForm />
+			</div>
+		</div>
+	);
 }

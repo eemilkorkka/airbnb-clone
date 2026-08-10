@@ -7,37 +7,51 @@ import { ListingMutationResponse } from "@/types/Listing";
 import { revalidatePath, revalidateTag } from "next/cache";
 
 export default async function addTitle(
-    listingId: string,
-    initialState: ListingMutationResponse,
-    data: FormData
+	listingId: string,
+	initialState: ListingMutationResponse,
+	data: FormData,
 ): Promise<ListingMutationResponse> {
-    const title = data.get("title") as string;
+	const title = data.get("title") as string;
 
-    const claimsData = await getClaims();
-    const session = await getSession();
+	const claimsData = await getClaims();
+	const session = await getSession();
 
-    if (!claimsData?.claims || !session) {
-        return { success: false, error: "Unauthorized." };
-    }
+	if (!claimsData?.claims || !session) {
+		return { success: false, error: "Unauthorized." };
+	}
 
-    if (!listingId) {
-        return { success: false, error: "Listing ID is required" };
-    }
+	if (!listingId) {
+		return { success: false, error: "Listing ID is required" };
+	}
 
-    const response = await editListing(listingId, [{
-        "op": "replace",
-        "path": "/title",
-        "value": title.trim()
-    }], session.access_token);
+	const response = await editListing(
+		listingId,
+		[
+			{
+				op: "replace",
+				path: "/title",
+				value: title.trim(),
+			},
+		],
+		session.access_token,
+	);
 
-    const result = await response.json();
+	const result = await response.json();
 
-    if (!response.ok) {
-        return { success: false, error: result.title || "An error occurred." };
-    }
+	if (!response.ok) {
+		return {
+			success: false,
+			error:
+				result.errors["Title"][0] ||
+				"An error occurred while updating the title.",
+		};
+	}
 
-    revalidateTag(`listing-${listingId}`, "max");
-    revalidatePath(`/become-a-host/${listingId}/title`);
+	revalidateTag(`listing-${listingId}`, "max");
+	revalidatePath(`/become-a-host/${listingId}/title`);
 
-    return { success: true, redirectUrl: `/become-a-host/${listingId}/description` };
+	return {
+		success: true,
+		redirectUrl: `/become-a-host/${listingId}/description`,
+	};
 }

@@ -7,37 +7,43 @@ import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 
 export default async function addAmenities(
-    listingId: string,
-    initialState: ListingMutationResponse,
-    data: FormData
+	listingId: string,
+	initialState: ListingMutationResponse,
+	data: FormData,
 ): Promise<ListingMutationResponse> {
-    const amenities = data.get("amenities") as string;
+	const amenities = data.get("amenities") as string;
 
-    const claimsData = await getClaims();
-    const session = await getSession();
+	const claimsData = await getClaims();
+	const session = await getSession();
 
-    if (!claimsData?.claims || !session) {
-        return { success: false, error: "Unauthorized." };
-    }
+	if (!claimsData?.claims || !session) {
+		return { success: false, error: "Unauthorized." };
+	}
 
-    if (!listingId) {
-        return { success: false, error: "Listing ID is required" };
-    }
+	if (!listingId) {
+		return { success: false, error: "Listing ID is required" };
+	}
 
-    const response = await editListing(listingId, [{
-        "op": "replace",
-        "path": "/amenities",
-        "value": amenities.split(",")
-    }], session.access_token);
+	const response = await editListing(
+		listingId,
+		[
+			{
+				op: "replace",
+				path: "/amenities",
+				value: amenities.split(","),
+			},
+		],
+		session.access_token,
+	);
 
-    const result = await response.json();
+	const result = await response.json();
 
-    if (!response.ok) {
-        return { success: false, error: result.title || "An error occurred." };
-    }
+	if (!response.ok) {
+		return { success: false, error: result.title || "An error occurred." };
+	}
 
-    revalidateTag(`listing-${listingId}`, "max");
-    revalidatePath(`/become-a-host/${listingId}/amenities`);
+	revalidateTag(`listing-${listingId}`, "max");
+	revalidatePath(`/become-a-host/${listingId}/amenities`);
 
-    return { success: true, redirectUrl: `/become-a-host/${listingId}/photos` };
+	return { success: true, redirectUrl: `/become-a-host/${listingId}/photos` };
 }

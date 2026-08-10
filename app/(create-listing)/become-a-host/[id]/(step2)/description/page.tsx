@@ -1,44 +1,39 @@
 import { ViewTransition } from "react";
-import { getClaims } from "@/lib/claims";
-import { redirect } from "next/navigation";
+import { requireUser } from "@/lib/claims";
 import { Metadata } from "next";
 import { Description } from "@/components/CreateListing/Step2/Description";
 
 export const metadata: Metadata = {
-    title: "Describe your place",
-}
+	title: "Describe your place",
+};
 
 export default async function DescriptionPage() {
-    const claismData = await getClaims();
+	await requireUser();
 
-    if (!claismData?.claims) {
-        redirect("/login");
-    }
-
-    if (!claismData.claims.user_metadata?.has_onboarded) {
-        redirect("/onboarding");
-    }
-
-    return (
-        <ViewTransition
-            enter={{
-                "nav-forward": "nav-forward",
-                "nav-back": "nav-back",
-                default: "none",
-            }}
-            exit={{
-                "nav-forward": "nav-forward",
-                "nav-back": "nav-back",
-                default: "none",
-            }}
-        >
-            <div className="h-full max-w-xl w-full space-y-6">
-                <div className="space-y-2">
-                    <h1 className="text-3xl font-semibold">Create your description</h1>
-                    <p className="text-lg text-muted-foreground">Share what makes your place special.</p>
-                </div>
-                <Description />
-            </div>
-        </ViewTransition>
-    );
+	return (
+		<ViewTransition
+			enter={{
+				"nav-forward": "nav-forward",
+				"nav-back": "nav-back",
+				default: "none",
+			}}
+			exit={{
+				"nav-forward": "nav-forward",
+				"nav-back": "nav-back",
+				default: "none",
+			}}
+		>
+			<div className="h-full max-w-xl w-full space-y-6">
+				<div className="space-y-2">
+					<h1 className="text-3xl font-semibold">
+						Create your description
+					</h1>
+					<p className="text-lg text-muted-foreground">
+						Share what makes your place special.
+					</p>
+				</div>
+				<Description />
+			</div>
+		</ViewTransition>
+	);
 }

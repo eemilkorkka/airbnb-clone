@@ -1,29 +1,24 @@
 import { getListingById } from "@/api/listings";
 import { Pricing } from "@/components/Listing/Editor/Pricing";
-import { getClaims } from "@/lib/claims";
-import { redirect } from "next/navigation";
+import { requireUser } from "@/lib/claims";
 
-export default async function EditPricingPage({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
-    const claimsData = await getClaims();
+export default async function EditPricingPage({
+	params,
+}: {
+	params: Promise<{ id: string }>;
+}) {
+	const { id } = await params;
+	await requireUser();
 
-    if (!claimsData?.claims) {
-        redirect("/login")
-    }
+	const listing = await getListingById(id);
 
-    if (!claimsData.claims.user_metadata?.has_onboarded) {
-        redirect("/onboarding");
-    }
-
-    const listing = await getListingById(id);
-
-    return (
-        <div className="h-full">
-            <Pricing
-                country={listing.location.country}
-                weekdayPrice={listing.priceWeekday}
-                weekendPrice={listing.priceWeekend}
-            />
-        </div>
-    );
+	return (
+		<div className="h-full">
+			<Pricing
+				country={listing.location.country}
+				weekdayPrice={listing.priceWeekday}
+				weekendPrice={listing.priceWeekend}
+			/>
+		</div>
+	);
 }
