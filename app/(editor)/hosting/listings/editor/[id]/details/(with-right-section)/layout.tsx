@@ -1,37 +1,37 @@
 import { Header } from "@/components/Header/Header";
 import { HostingNav } from "@/components/Hosting/HostingNav";
-import { LeftSidebar } from "@/components/Listing/Editor/LeftSidebar";
+import { LeftSidebar } from "@/components/Listing/Editor/pages/LeftSidebar";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: {
-        template: '%s - Listing Editor - Airbnb Clone',
-        default: 'Photo tour',
-    }
-}
+	title: {
+		template: "%s - Listing Editor - Airbnb Clone",
+		default: "Photo tour",
+	},
+};
 
 export default async function ListingEditorLayout({
-    children,
-    params
+	children,
+	params,
 }: Readonly<{
-    children: React.ReactNode;
-    params: Promise<{ id: string }>;
+	children: React.ReactNode;
+	params: Promise<{ id: string }>;
 }>) {
-    const { id } = await params;
+	const { id } = await params;
 
-    return (
-        <>
-            <Header>
-                <HostingNav />
-            </Header>
-            <div className="flex h-[calc(100vh-100px)] overflow-hidden">
-                <div className="hidden lg:flex">
-                    <LeftSidebar id={id} />
-                </div>
-                <section className="w-full overflow-y-auto pt-12">
-                    {children}
-                </section>
-            </div>
-        </>
-    );
+	return (
+		<>
+			<Header>
+				<HostingNav />
+			</Header>
+			<div className="flex h-[calc(100vh-100px)] overflow-hidden">
+				<div className="hidden lg:flex">
+					<LeftSidebar id={id} />
+				</div>
+				<section className="w-full overflow-y-auto pt-12">
+					{children}
+				</section>
+			</div>
+		</>
+	);
 }

@@ -19,7 +19,7 @@ export const Header = async ({ children, className }: HeaderProps) => {
 		<HeaderProviderWrapper>
 			<header
 				className={cn(
-					"sticky top-0 px-6 md:px-12 py-7 bg-neutral-50 shadow-sm z-50 flex flex-col gap-8",
+					"hidden sm:flex flex-col gap-8 sticky top-0 px-6 md:px-12 py-7 bg-neutral-50 shadow-sm z-50",
 					className,
 				)}
 			>

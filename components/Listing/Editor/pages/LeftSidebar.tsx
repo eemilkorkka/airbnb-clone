@@ -1,11 +1,11 @@
 import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
-import { NavCard } from "./NavCard";
+import { NavCard } from "../NavCard";
 import { getListingById } from "@/api/listings";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { getCurrencySymbol } from "@/lib/utils";
 import { ALL_AMENITIES } from "@/constants/amenities";
-import ListingMap from "../Map/ListingMap";
+import ListingMap from "../../Map/ListingMap";
 
 export const LeftSidebar = async ({ id }: { id: string }) => {
 	const listing = await getListingById(id);
@@ -79,7 +79,7 @@ export const LeftSidebar = async ({ id }: { id: string }) => {
 					/>
 
 					<NavCard
-						href="/guests"
+						href="/number-of-guests"
 						title="Number of guests"
 						text={`${listing.guests} guest${listing.guests > 1 ? "s" : ""}`}
 					/>
@@ -88,7 +88,7 @@ export const LeftSidebar = async ({ id }: { id: string }) => {
 						href="/description"
 						title="Description"
 						text={listing.description}
-						textClassName="h-25 line-clamp-4"
+						textClassName="max-h-25 h-fit line-clamp-4"
 					/>
 
 					<NavCard href="/amenities" title="Amenities">

@@ -1,5 +1,5 @@
 import { getListingById } from "@/api/listings";
-import { PhotoTour } from "@/components/Listing/Editor/PhotoTour";
+import { PhotoTour } from "@/components/Listing/Editor/pages/PhotoTour";
 import { requireUser } from "@/lib/claims";
 import { ListingPhoto } from "@/types/Photo";
 import { Metadata } from "next";

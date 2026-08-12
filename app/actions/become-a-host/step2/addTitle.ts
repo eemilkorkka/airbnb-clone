@@ -42,7 +42,7 @@ export default async function addTitle(
 		return {
 			success: false,
 			error:
-				result.errors["Title"][0] ||
+				result.errors?.["Title"]?.[0] ||
 				"An error occurred while updating the title.",
 		};
 	}

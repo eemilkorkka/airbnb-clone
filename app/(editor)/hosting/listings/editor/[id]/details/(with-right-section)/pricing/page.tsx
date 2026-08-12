@@ -1,6 +1,11 @@
 import { getListingById } from "@/api/listings";
-import { Pricing } from "@/components/Listing/Editor/Pricing";
+import { Pricing } from "@/components/Listing/Editor/pages/Pricing";
 import { requireUser } from "@/lib/claims";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+	title: "Pricing",
+};
 
 export default async function EditPricingPage({
 	params,

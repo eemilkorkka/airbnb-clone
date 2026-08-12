@@ -10,9 +10,10 @@ import { initialState } from "@/types/Listing";
 import { ListingPhoto } from "@/types/Photo";
 import { PlusIcon } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useActionState } from "react";
-import { SaveChanges } from "./SaveChanges";
-import { PageHeader } from "./PageHeader";
+import { useActionState, useEffect } from "react";
+import { SaveChanges } from "../SaveChanges";
+import { PageHeader } from "../PageHeader";
+import { toastError } from "@/lib/toast";
 
 export const PhotoTour = ({ photos }: { photos: ListingPhoto[] }) => {
 	const params = useParams();
@@ -35,6 +36,18 @@ export const PhotoTour = ({ photos }: { photos: ListingPhoto[] }) => {
 	const addPhotosAction = addPhotos.bind(null, params.id as string);
 	const [addPhotosState, addPhotosActionTrigger, isAddingPhotos] =
 		useActionState(addPhotosAction, initialState);
+
+	useEffect(() => {
+		if (state?.error) {
+			toastError(state.error);
+		}
+	}, [state]);
+
+	useEffect(() => {
+		if (addPhotosState?.error) {
+			toastError(addPhotosState.error);
+		}
+	}, [addPhotosState]);
 
 	return (
 		<form action={addPhotosActionTrigger} className="relative">

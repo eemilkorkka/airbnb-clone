@@ -3,7 +3,7 @@
 import addTitle from "@/app/actions/become-a-host/step2/addTitle";
 import { useParams } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
-import { SaveChanges } from "./SaveChanges";
+import { SaveChanges } from "../SaveChanges";
 import { toastError } from "@/lib/toast";
 
 export const Title = ({ title }: { title: string }) => {
@@ -18,9 +18,7 @@ export const Title = ({ title }: { title: string }) => {
 
 	useEffect(() => {
 		if (state?.error) {
-			toastError(
-				state?.error || "An error occurred while saving the title.",
-			);
+			toastError(state.error);
 		}
 	}, [state]);
 

@@ -74,7 +74,7 @@ export const Categories = () => {
 							alt={category.label}
 							width={56}
 							height={56}
-							className="w-fit h-fit rounded-full"
+							className="max-w-14 max-h-14 rounded-full"
 							loading="eager"
 						/>
 						<p

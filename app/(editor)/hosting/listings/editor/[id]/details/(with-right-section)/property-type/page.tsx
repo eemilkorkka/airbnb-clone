@@ -1,6 +1,11 @@
 import { getListingById } from "@/api/listings";
-import { PropertyType } from "@/components/Listing/Editor/PropertyType";
+import { PropertyType } from "@/components/Listing/Editor/pages/PropertyType";
 import { requireUser } from "@/lib/claims";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+	title: "Property type",
+};
 
 export default async function EditPropertyTypePage({
 	params,

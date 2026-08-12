@@ -1,7 +1,27 @@
-export default function EditDescriptionPage() {
-    return (
-        <div>
-            hello from edit description
-        </div>
-    );
+import { getListingById } from "@/api/listings";
+import { Description } from "@/components/Listing/Editor/pages/Description";
+import { requireUser } from "@/lib/claims";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+	title: "Description",
+};
+
+export default async function EditDescriptionPage({
+	params,
+}: {
+	params: Promise<{ id: string }>;
+}) {
+	const { id } = await params;
+	await requireUser();
+
+	const description = await getListingById(id).then(
+		(listing) => listing.description,
+	);
+
+	return (
+		<div className="h-full">
+			<Description description={description} />
+		</div>
+	);
 }

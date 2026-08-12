@@ -5,12 +5,19 @@ import { AvatarSizes } from "@/components/ui/avatar";
 import { useUser } from "@/hooks/useUser";
 
 interface OwnAvatarProps {
-    size?: AvatarSizes;
+	size?: AvatarSizes;
+	useLink?: boolean;
 }
 
-export const OwnAvatar = ({ size = "lg" }: OwnAvatarProps) => {
-    const { data } = useUser();
-    if (!data) return null;
+export const OwnAvatar = ({ size = "lg", useLink = true }: OwnAvatarProps) => {
+	const { data } = useUser();
+	if (!data) return null;
 
-    return <Avatar href="/users/profile" user={data} size={size} />;
-}
+	return (
+		<Avatar
+			href={useLink ? "/users/profile" : undefined}
+			user={data}
+			size={size}
+		/>
+	);
+};

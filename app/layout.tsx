@@ -5,39 +5,37 @@ import { Toaster } from "react-hot-toast";
 import { Providers } from "@/components/Providers";
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+	variable: "--font-geist-sans",
+	subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+	variable: "--font-geist-mono",
+	subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: {
-    template: "%s - Airbnb Clone",
-    default: "Airbnb Clone",
-  },
-}
+	title: {
+		template: "%s - Airbnb Clone",
+		default: "Airbnb Clone",
+	},
+};
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-  return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
-    >
-      <body className="overflow-x-hidden">
-        <Providers>
-          {children}
-        </Providers>
-        <Toaster />
-      </body>
-    </html>
-  );
+	return (
+		<html
+			lang="en"
+			data-scroll-behavior="smooth"
+			className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
+		>
+			<body className="overflow-x-hidden">
+				<Providers>{children}</Providers>
+				<Toaster />
+			</body>
+		</html>
+	);
 }

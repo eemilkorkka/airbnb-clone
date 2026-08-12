@@ -10,23 +10,34 @@ const supabase = createClient();
 const queryClient = getQueryClient();
 
 export const LogoutButton = () => {
-    const router = useRouter();
-    const { data: user } = useUser();
+	const router = useRouter();
+	const { data: user } = useUser();
 
-    const logOut = async () => {
-        await supabase.auth.signOut();
-        queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
-        router.refresh();
-        router.push("/login");
-    }
+	const logOut = async () => {
+		await supabase.auth.signOut();
+		queryClient.invalidateQueries({ queryKey: ["authenticated-user"] });
+		router.refresh();
+		router.push("/login");
+	};
 
-    if (!user) return (
-        <Button variant="ghost" className="justify-start rounded-none py-4.5 px-5 w-full" onClick={() => router.push("/login")}>Login or signup</Button>
-    );
+	if (!user)
+		return (
+			<Button
+				variant="ghost"
+				className="justify-start rounded-none py-4.5 px-5 w-full"
+				onClick={() => router.push("/login")}
+			>
+				Login or signup
+			</Button>
+		);
 
-    return (
-        <Button variant="ghost" className="justify-start rounded-none py-4.5 px-5 w-full" onClick={logOut}>
-            Log out
-        </Button>
-    );
-}
+	return (
+		<Button
+			variant="ghost"
+			className="justify-start rounded-none py-4.5 px-5 w-full"
+			onClick={logOut}
+		>
+			Log out
+		</Button>
+	);
+};

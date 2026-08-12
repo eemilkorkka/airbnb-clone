@@ -1,5 +1,5 @@
 import { getListingById } from "@/api/listings";
-import { Title } from "@/components/Listing/Editor/Title";
+import { Title } from "@/components/Listing/Editor/pages/Title";
 import { requireUser } from "@/lib/claims";
 import { Metadata } from "next";
 

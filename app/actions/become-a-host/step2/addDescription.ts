@@ -41,7 +41,7 @@ export default async function addDescription(
 	if (!response.ok) {
 		return {
 			success: false,
-			error: result.errors["Description"][0] || "An error occurred.",
+			error: result.errors?.["Description"]?.[0] || "An error occurred.",
 		};
 	}
 
