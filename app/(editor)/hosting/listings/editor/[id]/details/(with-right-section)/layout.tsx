@@ -24,7 +24,7 @@ export default async function ListingEditorLayout({
 			<Header>
 				<HostingNav />
 			</Header>
-			<div className="flex h-[calc(100vh-100px)] overflow-hidden">
+			<div className="flex h-screen sm:h-[calc(100vh-100px)] overflow-hidden">
 				<div className="hidden lg:flex">
 					<LeftSidebar id={id} />
 				</div>

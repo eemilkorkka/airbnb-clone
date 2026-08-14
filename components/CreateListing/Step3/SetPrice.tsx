@@ -41,7 +41,7 @@ export const SetPrice = ({
 	onChange,
 	onPriceConverted,
 }: PriceDialogProps) => {
-	const size = useWindowSize();
+	const { width } = useWindowSize();
 	const [open, setOpen] = useState(false);
 
 	useEffect(() => {
@@ -109,7 +109,7 @@ export const SetPrice = ({
 		</div>
 	);
 
-	if (size.width && size.width > 743) {
+	if (width && width > 743) {
 		return (
 			<Dialog open={open} onOpenChange={setOpen}>
 				<DialogTrigger
@@ -142,7 +142,7 @@ export const SetPrice = ({
 			</DrawerTrigger>
 			<DrawerContent className="gap-6">
 				<DrawerHeader>
-					<DrawerTitle>{title}</DrawerTitle>
+					<DrawerTitle className="text-xl">{title}</DrawerTitle>
 				</DrawerHeader>
 				{inputJSX}
 				<DrawerFooter>

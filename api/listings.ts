@@ -22,7 +22,7 @@ export async function getOwnListings(bearerToken: string): Promise<Listing[]> {
 		headers: {
 			Authorization: `Bearer ${bearerToken}`,
 		},
-		next: { tags: ["own-listings"] },
+		next: { tags: ["own-listings"], revalidate: 3600 },
 	});
 
 	const result = await response.json();

@@ -3,7 +3,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { createClient } from "./supabase/server-client";
 import { cache } from "react";
-import { redirect } from "next/dist/client/components/navigation";
+import { redirect } from "next/navigation";
 
 export const getClaims = cache(async () => {
 	const cookieStore = await cookies();
