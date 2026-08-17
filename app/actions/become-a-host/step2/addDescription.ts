@@ -13,8 +13,10 @@ export default async function addDescription(
 ): Promise<ListingMutationResponse> {
 	const description = data.get("description") as string;
 
-	const claimsData = await getClaims();
-	const session = await getSession();
+	const [claimsData, session] = await Promise.all([
+		getClaims(),
+		getSession(),
+	]);
 
 	if (!claimsData?.claims || !session) {
 		return { success: false, error: "Unauthorized." };

@@ -36,7 +36,7 @@ const CATEGORIES = [
 // Not functional, purely for visual purposes.
 
 export const Categories = () => {
-	const activeItemRef = useRef<HTMLDivElement | null>(null);
+	const activeItemRef = useRef<HTMLButtonElement | null>(null);
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [underlinePos, setUnderLinePos] = useState({ left: 0, width: 0 });
 	const isMounted = useIsMounted();
@@ -62,7 +62,7 @@ export const Categories = () => {
 				)}
 			>
 				{CATEGORIES.map((category) => (
-					<div
+					<button
 						ref={activeIndex === category.id ? activeItemRef : null}
 						key={category.id}
 						data-header-category="true"
@@ -87,7 +87,7 @@ export const Categories = () => {
 						>
 							{category.label}
 						</p>
-					</div>
+					</button>
 				))}
 				{isMounted && (
 					<div

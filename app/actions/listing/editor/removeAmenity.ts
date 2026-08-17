@@ -11,8 +11,10 @@ export default async function removeAmenity(
 	initialState: ListingMutationResponse,
 	index: number,
 ): Promise<ListingMutationResponse> {
-	const claimsData = await getClaims();
-	const session = await getSession();
+	const [claimsData, session] = await Promise.all([
+		getClaims(),
+		getSession(),
+	]);
 
 	if (!claimsData?.claims || !session) {
 		return { success: false, error: "Unauthorized." };

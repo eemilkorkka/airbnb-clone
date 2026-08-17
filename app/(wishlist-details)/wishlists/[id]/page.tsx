@@ -24,9 +24,13 @@ export default async function WishlistPage({
 }: {
 	params: Promise<{ id: string }>;
 }) {
-	const { id } = await params;
-	await requireUser();
-	const session = await getSession();
+	const [, resolvedParams, session] = await Promise.all([
+		requireUser(),
+		params,
+		getSession(),
+	]);
+
+	const { id } = resolvedParams;
 
 	const wishlist = await getWishlistById(id, session?.access_token ?? "");
 

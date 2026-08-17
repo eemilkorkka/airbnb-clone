@@ -1,7 +1,12 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import {
+	Card,
+	CardContent,
+	CardFooter,
+	CardHeader,
+} from "@/components/ui/card";
 import { getCurrencySymbol } from "@/lib/utils";
 import { BookingConfirmationDTO } from "@/types/Listing";
 import Image from "next/image";
@@ -13,105 +18,155 @@ import { ErrorAlert } from "../ui/custom/ErrorAlert";
 import { useActionState, useEffect } from "react";
 import { reserveListingAction } from "@/app/actions/listing/reserveListing";
 
-export const ConfirmReservation = ({ confirmationDetails }: { confirmationDetails: BookingConfirmationDTO }) => {
-    const params = useParams();
-    const searchParams = useSearchParams();
+export const ConfirmReservation = ({
+	confirmationDetails,
+}: {
+	confirmationDetails: BookingConfirmationDTO;
+}) => {
+	const params = useParams();
+	const searchParams = useSearchParams();
 
-    const reserveListing = reserveListingAction.bind(null, params.id as string);
-    const [state, action, isPending] = useActionState(reserveListing, { success: false, error: "" });
+	const reserveListing = reserveListingAction.bind(null, params.id as string);
+	const [state, action, isPending] = useActionState(reserveListing, {
+		success: false,
+		error: "",
+	});
 
-    const checkIn = searchParams.get("check-in") as string;
-    const checkOut = searchParams.get("check-out") as string;
-    const adultsNumber = parseInt(searchParams.get("adults") as string) || 1;
-    const childrenNumber = parseInt(searchParams.get("children") as string) || 0;
-    const infantsNumber = parseInt(searchParams.get("infants") as string) || 0;
+	const checkIn = searchParams.get("check-in") as string;
+	const checkOut = searchParams.get("check-out") as string;
+	const adultsNumber = parseInt(searchParams.get("adults") as string) || 1;
+	const childrenNumber =
+		parseInt(searchParams.get("children") as string) || 0;
+	const infantsNumber = parseInt(searchParams.get("infants") as string) || 0;
 
-    const checkInDate = new Date(searchParams.get("check-in") as string);
-    const checkOutDate = new Date(searchParams.get("check-out") as string);
-    const numberOfNights = getNumberOfNights(checkInDate, checkOutDate);
+	const checkInDate = new Date(searchParams.get("check-in") as string);
+	const checkOutDate = new Date(searchParams.get("check-out") as string);
+	const numberOfNights = getNumberOfNights(checkInDate, checkOutDate);
 
-    const currency = getCurrencySymbol(confirmationDetails?.country ?? "");
-    const listingPrice = getListingPrice(checkInDate, numberOfNights, confirmationDetails?.priceWeekday ?? 0, confirmationDetails?.priceWeekend ?? 0);
+	const currency = getCurrencySymbol(confirmationDetails?.country ?? "");
+	const listingPrice = getListingPrice(
+		checkInDate,
+		numberOfNights,
+		confirmationDetails?.priceWeekday ?? 0,
+		confirmationDetails?.priceWeekend ?? 0,
+	);
 
-    useEffect(() => {
-        if (state.success) {
-            toastSuccess("Success!");
-        }
-    }, [state]);
+	useEffect(() => {
+		if (state.success) {
+			toastSuccess("Success!");
+		}
+	}, [state]);
 
-    const confirmReservationButton = (
-        <Button disabled={isPending} type="submit" className="w-full py-5">
-            {isPending ? <Spinner /> : "Confirm reservation"}
-        </Button>
-    );
+	const confirmReservationButton = (
+		<Button disabled={isPending} type="submit" className="w-full py-5">
+			{isPending ? <Spinner /> : "Confirm reservation"}
+		</Button>
+	);
 
-    return (
-        <form action={action}>
-            <Card className="max-w-md mx-auto gap-0 p-0 border-none justify-between ring-0 md:border-1 md:ring-1 md:p-6">
-                <CardHeader className="flex gap-4 p-0">
-                    <div className="relative h-28 w-28">
-                        <Image
-                            src={confirmationDetails?.coverPhotoUrl || ""}
-                            alt="Listing cover photo"
-                            fill
-                            className="w-full object-cover rounded-lg"
-                        />
-                    </div>
-                    <div>
-                        <h3 className="text-lg font-semibold">{confirmationDetails?.title}</h3>
-                        <div className="text-base text-muted-foreground">
-                            {confirmationDetails?.country}, {confirmationDetails?.city}
-                        </div>
-                        <div className="test-base text-muted-foreground">
-                            {confirmationDetails?.address}
-                        </div>
-                    </div>
-                </CardHeader>
-                <CardContent className="mt-2 p-0 pb-20 md:pb-0">
-                    <div className="divide-y">
-                        <div className="py-4 space-y-1">
-                            <div className="text-base font-semibold">Dates</div>
-                            <div>{checkIn} - {checkOut}</div>
-                        </div>
-                        <div className="py-4 space-y-1">
-                            <div className="text-base font-semibold">Guests</div>
-                            {adultsNumber !== 0 && <div>{adultsNumber} adult{adultsNumber !== 1 ? 's' : ''}</div>}
-                            {childrenNumber !== 0 && <div>{childrenNumber} child{childrenNumber !== 1 ? 'ren' : ''}</div>}
-                            {infantsNumber !== 0 && <div>{infantsNumber} infant{infantsNumber !== 1 ? 's' : ''}</div>}
-                        </div>
-                        <div className="py-4 space-y-2">
-                            <div className="text-base font-medium">Price details</div>
-                            <div>{numberOfNights} nights</div>
-                            <div className="flex justify-between">
-                                <span>Weekday price</span>
-                                <span className="text-foreground">{currency}{confirmationDetails?.priceWeekday?.toFixed(2)} / night</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span>Weekend price</span>
-                                <span className="text-foreground">{currency}{confirmationDetails?.priceWeekend?.toFixed(2)} / night</span>
-                            </div>
-                        </div>
-                        <div className="py-4 flex justify-between text-sm font-medium">
-                            <span>Total</span>
-                            <span>{currency}{listingPrice.toFixed(2)}</span>
-                        </div>
-                    </div>
-                    {state.error && (
-                        <ErrorAlert error={state.error} />
-                    )}
-                </CardContent>
-                <CardFooter className="hidden md:inline bg-transparent border-none p-0 pb-6 pt-4">
-                    {confirmReservationButton}
-                </CardFooter>
-            </Card>
-            <div className="fixed bottom-0 left-0 right-0 p-4 bg-background border-t md:hidden">
-                {confirmReservationButton}
-            </div>
-            <input type="hidden" name="check-in" value={checkIn} />
-            <input type="hidden" name="check-out" value={checkOut} />
-            <input type="hidden" name="adults" value={adultsNumber} />
-            <input type="hidden" name="children" value={childrenNumber} />
-            <input type="hidden" name="infants" value={infantsNumber} />
-        </form>
-    );
-}
+	return (
+		<form action={action}>
+			<Card className="max-w-md mx-auto gap-0 p-0 border-none justify-between ring-0 md:border md:ring-1 md:p-6">
+				<CardHeader className="flex gap-4 p-0">
+					<div className="relative h-28 w-28">
+						<Image
+							src={confirmationDetails?.coverPhotoUrl || ""}
+							alt="Listing cover photo"
+							fill
+							className="w-full object-cover rounded-lg"
+						/>
+					</div>
+					<div>
+						<h3 className="text-lg font-semibold">
+							{confirmationDetails?.title}
+						</h3>
+						<div className="text-base text-muted-foreground">
+							{confirmationDetails?.country},{" "}
+							{confirmationDetails?.city}
+						</div>
+						<div className="test-base text-muted-foreground">
+							{confirmationDetails?.address}
+						</div>
+					</div>
+				</CardHeader>
+				<CardContent className="mt-2 p-0 pb-20 md:pb-0">
+					<div className="divide-y">
+						<div className="py-4 space-y-1">
+							<div className="text-base font-semibold">Dates</div>
+							<div>
+								{checkIn} - {checkOut}
+							</div>
+						</div>
+						<div className="py-4 space-y-1">
+							<div className="text-base font-semibold">
+								Guests
+							</div>
+							{adultsNumber !== 0 && (
+								<div>
+									{adultsNumber} adult
+									{adultsNumber !== 1 ? "s" : ""}
+								</div>
+							)}
+							{childrenNumber !== 0 && (
+								<div>
+									{childrenNumber} child
+									{childrenNumber !== 1 ? "ren" : ""}
+								</div>
+							)}
+							{infantsNumber !== 0 && (
+								<div>
+									{infantsNumber} infant
+									{infantsNumber !== 1 ? "s" : ""}
+								</div>
+							)}
+						</div>
+						<div className="py-4 space-y-2">
+							<div className="text-base font-medium">
+								Price details
+							</div>
+							<div>{numberOfNights} nights</div>
+							<div className="flex justify-between">
+								<span>Weekday price</span>
+								<span className="text-foreground">
+									{currency}
+									{confirmationDetails?.priceWeekday?.toFixed(
+										2,
+									)}{" "}
+									/ night
+								</span>
+							</div>
+							<div className="flex justify-between">
+								<span>Weekend price</span>
+								<span className="text-foreground">
+									{currency}
+									{confirmationDetails?.priceWeekend?.toFixed(
+										2,
+									)}{" "}
+									/ night
+								</span>
+							</div>
+						</div>
+						<div className="py-4 flex justify-between text-sm font-medium">
+							<span>Total</span>
+							<span>
+								{currency}
+								{listingPrice.toFixed(2)}
+							</span>
+						</div>
+					</div>
+					{state.error && <ErrorAlert error={state.error} />}
+				</CardContent>
+				<CardFooter className="hidden md:inline bg-transparent border-none p-0 pb-6 pt-4">
+					{confirmReservationButton}
+				</CardFooter>
+			</Card>
+			<div className="fixed bottom-0 left-0 right-0 p-4 bg-background border-t md:hidden">
+				{confirmReservationButton}
+			</div>
+			<input type="hidden" name="check-in" value={checkIn} />
+			<input type="hidden" name="check-out" value={checkOut} />
+			<input type="hidden" name="adults" value={adultsNumber} />
+			<input type="hidden" name="children" value={childrenNumber} />
+			<input type="hidden" name="infants" value={infantsNumber} />
+		</form>
+	);
+};

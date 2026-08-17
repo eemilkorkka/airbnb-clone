@@ -79,7 +79,7 @@ export const SetPrice = ({
 		};
 
 		setPrice();
-	}, [currency, basePrice]);
+	}, [onPriceConverted, currency, basePrice]);
 
 	const CardJSX = (
 		<Card className="gap-2">
@@ -122,7 +122,7 @@ export const SetPrice = ({
 						<DialogTitle className="mx-auto">{title}</DialogTitle>
 					</DialogHeader>
 					{inputJSX}
-					<DialogFooter className="!justify-start bg-transparent border-none">
+					<DialogFooter className="justify-start! bg-transparent border-none">
 						<Button
 							className="px-6 py-4.5"
 							onClick={() => setOpen(false)}

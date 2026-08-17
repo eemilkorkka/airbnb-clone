@@ -72,6 +72,12 @@ export async function getPhotosByListingId(
 		next: { tags: [`listing-${listingId}-photos`], revalidate: 3600 },
 	});
 
+	const result = await response.json();
+
+	if (!response.ok) {
+		throw new Error(result.title || "Failed to fetch listing photos.");
+	}
+
 	return response.json();
 }
 

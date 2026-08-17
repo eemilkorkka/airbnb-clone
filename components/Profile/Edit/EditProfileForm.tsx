@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Camera, Plus } from "lucide-react";
 import { InputDialog } from "./InputDialog";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { BUTTONS, DIALOG_ITEMS } from "@/constants/edit-profile-form";
 import { useUser } from "@/hooks/useUser";
 import { OptionalUserInfo } from "@/types/User";
@@ -51,10 +51,23 @@ export const EditProfileForm = () => {
 
 	const [selectedProfilePicture, setSelectedProfilePicture] =
 		useState<File | null>(null);
-	const profilePicturePickerRef = React.useRef<HTMLInputElement>(null);
-	const avatarPreview = selectedProfilePicture
-		? URL.createObjectURL(selectedProfilePicture)
-		: (user?.image ?? DEFAULT_PFP_URL);
+
+	const [avatarPreview, setAvatarPreview] = useState(
+		user?.image ?? DEFAULT_PFP_URL,
+	);
+
+	const profilePicturePickerRef = useRef<HTMLInputElement>(null);
+
+	useEffect(() => {
+		if (!selectedProfilePicture) {
+			setAvatarPreview(user?.image ?? DEFAULT_PFP_URL);
+			return;
+		}
+
+		const objectUrl = URL.createObjectURL(selectedProfilePicture);
+		setAvatarPreview(objectUrl);
+		return () => URL.revokeObjectURL(objectUrl);
+	}, [selectedProfilePicture, user?.image]);
 
 	const handleButtonClick = (button: ButtonItem) => {
 		setActiveDialogItem(

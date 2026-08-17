@@ -7,42 +7,51 @@ import { ListingMutationResponse } from "@/types/Listing";
 import { revalidatePath, revalidateTag } from "next/cache";
 
 export default async function addPrices(
-    listingId: string,
-    initialState: ListingMutationResponse,
-    data: FormData
+	listingId: string,
+	initialState: ListingMutationResponse,
+	data: FormData,
 ): Promise<ListingMutationResponse> {
-    const priceWeekday = data.get("priceWeekday") as string;
-    const priceWeekend = data.get("priceWeekend") as string;
+	const priceWeekday = data.get("priceWeekday") as string;
+	const priceWeekend = data.get("priceWeekend") as string;
 
-    const claimsData = await getClaims();
-    const session = await getSession();
+	const [claimsData, session] = await Promise.all([
+		getClaims(),
+		getSession(),
+	]);
 
-    if (!claimsData?.claims || !session) {
-        return { success: false, error: "Unauthorized." };
-    }
+	if (!claimsData?.claims || !session) {
+		return { success: false, error: "Unauthorized." };
+	}
 
-    if (!listingId) {
-        return { success: false, error: "Listing ID is required" };
-    }
+	if (!listingId) {
+		return { success: false, error: "Listing ID is required" };
+	}
 
-    const response = await editListing(listingId, [{
-        "op": "replace",
-        "path": "/priceWeekday",
-        "value": parseFloat(priceWeekday)
-    }, {
-        "op": "replace",
-        "path": "/priceWeekend",
-        "value": parseFloat(priceWeekend)
-    }], session.access_token);
+	const response = await editListing(
+		listingId,
+		[
+			{
+				op: "replace",
+				path: "/priceWeekday",
+				value: parseFloat(priceWeekday),
+			},
+			{
+				op: "replace",
+				path: "/priceWeekend",
+				value: parseFloat(priceWeekend),
+			},
+		],
+		session.access_token,
+	);
 
-    const result = await response.json();
+	const result = await response.json();
 
-    if (!response.ok) {
-        return { success: false, error: result.title || "An error occurred." };
-    }
+	if (!response.ok) {
+		return { success: false, error: result.title || "An error occurred." };
+	}
 
-    revalidateTag(`listing-${listingId}`, "max");
-    revalidatePath(`/become-a-host/${listingId}/pricing`);
+	revalidateTag(`listing-${listingId}`, "max");
+	revalidatePath(`/become-a-host/${listingId}/pricing`);
 
-    return { success: true, redirectUrl: `/hosting/listings` };
+	return { success: true, redirectUrl: `/hosting/listings` };
 }

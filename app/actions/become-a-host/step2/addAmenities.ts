@@ -13,8 +13,10 @@ export default async function addAmenities(
 ): Promise<ListingMutationResponse> {
 	const amenities = data.get("amenities") as string;
 
-	const claimsData = await getClaims();
-	const session = await getSession();
+	const [claimsData, session] = await Promise.all([
+		getClaims(),
+		getSession(),
+	]);
 
 	if (!claimsData?.claims || !session) {
 		return { success: false, error: "Unauthorized." };

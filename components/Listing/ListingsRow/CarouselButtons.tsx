@@ -3,16 +3,18 @@
 import { CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { createPortal } from "react-dom";
 import { useIsMounted } from "@/hooks/useIsMounted";
+import { usePortalTarget } from "@/hooks/usePortalTarget";
 
 export const CarouselButtons = () => {
 	const isMounted = useIsMounted();
+	const container = usePortalTarget("carousel-buttons");
 
 	if (!isMounted) {
 		return null;
 	}
 
 	return (
-		document.getElementById("carousel-buttons") &&
+		container &&
 		createPortal(
 			<>
 				<CarouselPrevious
