@@ -84,7 +84,7 @@ export const HeaderSearchContainer = () => {
 			className={cn(
 				"hidden sm:flex w-full items-center rounded-full border relative left-1/2 -translate-x-1/2 transition-all duration-400 ease-in-out",
 				isMinimized
-					? "min-w-[400px] max-w-[450px] hover:shadow-lg mt-0 -mt-21 md:-mt-19"
+					? "min-w-100 max-w-112.5 hover:shadow-lg -mt-21 md:-mt-19"
 					: "max-w-3xl",
 				activeTabId ? "bg-neutral-200" : "shadow-md",
 			)}

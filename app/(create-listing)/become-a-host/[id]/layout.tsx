@@ -11,85 +11,103 @@ import { getClaims } from "@/lib/claims";
 import { ListingPhoto } from "@/types/Photo";
 
 export default async function CreateListingLayout({
-    children,
-    params
+	children,
+	params,
 }: Readonly<{
-    children: React.ReactNode;
-    params: Promise<{ id: string }>
+	children: React.ReactNode;
+	params: Promise<{ id: string }>;
 }>) {
-    const { id } = await params;
-    const claimsData = await getClaims();
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
+	const [resolvedParams, claimsData, cookieStore] = await Promise.all([
+		params,
+		getClaims(),
+		cookies(),
+	]);
 
-    const getUploadedPhotosFromStorage = async () => {
-        const { data, error } = await supabase.storage
-            .from("Airbnb")
-            .list(`${claimsData?.claims.sub}/${id}`);
+	const { id } = resolvedParams;
+	const supabase = createClient(cookieStore);
 
-        if (error || !data) {
-            console.error("Error listing photos:", error);
-            return Promise.resolve([]);
-        }
+	const getUploadedPhotosFromStorage = async () => {
+		const { data, error } = await supabase.storage
+			.from("Airbnb")
+			.list(`${claimsData?.claims.sub}/${id}`);
 
-        return await Promise.all(
-            data.filter((file) => file.name !== ".emptyFolderPlaceholder").map(async (file) => {
-                const { data: publicUrlData } = supabase.storage
-                    .from("Airbnb")
-                    .getPublicUrl(`${claimsData?.claims.sub}/${id}/${file.name}`);
+		if (error || !data) {
+			console.error("Error listing photos:", error);
+			return Promise.resolve([]);
+		}
 
-                return { url: publicUrlData.publicUrl, name: file.name };
-            })
-        );
-    }
+		return data.reduce<ListingPhoto[]>((photos, file) => {
+			if (file.name === ".emptyFolderPlaceholder") {
+				return photos;
+			}
 
-    const listingPromise = getListingById(id);
-    const photosPromise = listingPromise.then(async (listing) => {
-        if (!listing) return Promise.resolve([]);
+			const { data: publicUrlData } = supabase.storage
+				.from("Airbnb")
+				.getPublicUrl(`${claimsData?.claims.sub}/${id}/${file.name}`);
+			photos.push({ url: publicUrlData.publicUrl, name: file.name });
+			return photos;
+		}, []);
+	};
 
-        if (listing.photos.length > 0) {
-            const allPhotos: (ListingPhoto | null)[] = [];
+	const listingPromise = getListingById(id);
+	const photosPromise = listingPromise.then(async (listing) => {
+		if (!listing) return Promise.resolve([]);
 
-            listing.photos.map((photo) => (
-                allPhotos.push({
-                    url: photo.url,
-                    name: photo.url.split("/").pop() ?? "",
-                    isCover: photo.isCover,
-                })
-            ));
+		if (listing.photos.length > 0) {
+			const allPhotos: (ListingPhoto | null)[] = [];
 
-            const uploadedPhotos = await getUploadedPhotosFromStorage();
+			listing.photos.map((photo) =>
+				allPhotos.push({
+					url: photo.url,
+					name: photo.url.split("/").pop() ?? "",
+					isCover: photo.isCover,
+				}),
+			);
 
-            allPhotos.push(...uploadedPhotos.filter((p) => !allPhotos.some((existing) => existing?.url === p.url)));
+			const uploadedPhotos = await getUploadedPhotosFromStorage();
 
-            return allPhotos;
+			allPhotos.push(
+				...uploadedPhotos.filter(
+					(p) =>
+						!allPhotos.some((existing) => existing?.url === p.url),
+				),
+			);
 
-        } else {
-            return getUploadedPhotosFromStorage();
-        }
-    });
+			return allPhotos;
+		} else {
+			return getUploadedPhotosFromStorage();
+		}
+	});
 
-    return (
-        <div className="min-h-screen flex flex-col justify-between">
-            <header className="flex justify-between px-10 py-6">
-                <Link href="/">
-                    <Image
-                        src={airBnbSymbol}
-                        alt="Airbnb Symbol"
-                        width={35}
-                        height={35}
-                    />
-                </Link>
-                <Link href="/">
-                    <Button variant="outline" className="rounded-full px-4 py-4.5 hover:bg-transparent hover:border-primary">Exit to home</Button>
-                </Link>
-            </header>
-            <CreateListingProvider listingPromise={listingPromise} photosPromise={photosPromise}>
-                <div className="flex-1 px-8 md:px-20 flex flex-col items-center justify-center pb-40">
-                    {children}
-                </div>
-                <BottomNavigation />
-            </CreateListingProvider>
-        </div>
-    );
+	return (
+		<div className="min-h-screen flex flex-col justify-between">
+			<header className="flex justify-between px-10 py-6">
+				<Link href="/">
+					<Image
+						src={airBnbSymbol}
+						alt="Airbnb Symbol"
+						width={35}
+						height={35}
+					/>
+				</Link>
+				<Link href="/">
+					<Button
+						variant="outline"
+						className="rounded-full px-4 py-4.5 hover:bg-transparent hover:border-primary"
+					>
+						Exit to home
+					</Button>
+				</Link>
+			</header>
+			<CreateListingProvider
+				listingPromise={listingPromise}
+				photosPromise={photosPromise}
+			>
+				<div className="flex-1 px-8 md:px-20 flex flex-col items-center justify-center pb-40">
+					{children}
+				</div>
+				<BottomNavigation />
+			</CreateListingProvider>
+		</div>
+	);
 }

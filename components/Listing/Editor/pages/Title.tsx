@@ -8,7 +8,7 @@ import { toastError } from "@/lib/toast";
 
 export const Title = ({ title }: { title: string }) => {
 	const params = useParams();
-	const [titleValue, setTitleValue] = useState(title);
+	const [titleValue, setTitleValue] = useState(title ?? "");
 
 	const addTitleAction = addTitle.bind(null, params.id as string);
 	const [state, action, pending] = useActionState(addTitleAction, {

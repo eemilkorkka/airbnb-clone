@@ -18,6 +18,7 @@ import { ReservationCalendar } from "@/components/Reservation/ReservationCalenda
 import { ReservationCard } from "@/components/Reservation/ReservationCard/ReservationCard";
 import { MobileListingBottomBar } from "@/components/Reservation/MobileListingBottomBar";
 import dynamic from "next/dynamic";
+import { Suspense } from "react";
 
 export async function generateMetadata({
 	params,
@@ -56,6 +57,8 @@ export default async function ListingPage({
 		listing.structure === "Apartment"
 			? "rental unit"
 			: listing.structure.toLowerCase();
+
+	const hostingDuration = formatDistance(new Date(), listing.host.createdAt);
 
 	return (
 		<>
@@ -108,11 +111,7 @@ export default async function ListingPage({
 								<div className="font-semibold">
 									Hosted by {listing.host.firstName}
 									<p className="font-normal text-sm text-muted-foreground">
-										{formatDistance(
-											new Date(),
-											listing.host.createdAt,
-										)}{" "}
-										hosting
+										{hostingDuration} hosting
 									</p>
 								</div>
 							</div>
@@ -163,9 +162,13 @@ export default async function ListingPage({
 						</div>
 					</div>
 					<div className="flex-1 hidden md:inline ml-25 mt-4">
-						<ReservationCard />
+						<Suspense>
+							<ReservationCard />
+						</Suspense>
 					</div>
-					<MobileListingBottomBar />
+					<Suspense>
+						<MobileListingBottomBar />
+					</Suspense>
 				</div>
 			</ListingReservationProvider>
 			<div className="px-6 md:px-0">

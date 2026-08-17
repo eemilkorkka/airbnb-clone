@@ -7,49 +7,60 @@ import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
 
 export default async function addFloorPlan(
-    listingId: string,
-    initialState: ListingMutationResponse,
-    data: FormData
+	listingId: string,
+	initialState: ListingMutationResponse,
+	data: FormData,
 ): Promise<ListingMutationResponse> {
-    const guests = data.get("guests") as string;
-    const beds = data.get("beds") as string;
-    const bathrooms = data.get("bathrooms") as string;
+	const guests = data.get("guests") as string;
+	const beds = data.get("beds") as string;
+	const bathrooms = data.get("bathrooms") as string;
 
-    const claimsData = await getClaims();
-    const session = await getSession();
+	const [claimsData, session] = await Promise.all([
+		getClaims(),
+		getSession(),
+	]);
 
-    if (!claimsData?.claims || !session) {
-        return { success: false, error: "Unauthorized." };
-    }
+	if (!claimsData?.claims || !session) {
+		return { success: false, error: "Unauthorized." };
+	}
 
-    if (!listingId) {
-        return { success: false, error: "Listing ID is required" };
-    }
+	if (!listingId) {
+		return { success: false, error: "Listing ID is required" };
+	}
 
-    const response = await editListing(listingId, [
-        {
-            "op": "replace",
-            "path": "/guests",
-            "value": guests
-        }, {
-            "op": "replace",
-            "path": "/beds",
-            "value": beds
-        }, {
-            "op": "replace",
-            "path": "/bathrooms",
-            "value": bathrooms
-        }
-    ], session?.access_token);
-    
-    const result = await response.json();
+	const response = await editListing(
+		listingId,
+		[
+			{
+				op: "replace",
+				path: "/guests",
+				value: guests,
+			},
+			{
+				op: "replace",
+				path: "/beds",
+				value: beds,
+			},
+			{
+				op: "replace",
+				path: "/bathrooms",
+				value: bathrooms,
+			},
+		],
+		session?.access_token,
+	);
 
-    if (!response.ok) {
-        return { success: false, error: result.title || "An error occurred." };
-    }
+	const result = await response.json();
 
-    revalidateTag(`listing-${listingId}`, "max");
-    revalidatePath(`/become-a-host/${listingId}/floor-plan`);
+	if (!response.ok) {
+		return { success: false, error: result.title || "An error occurred." };
+	}
 
-    return { success: true, redirectUrl: `/become-a-host/${listingId}/stand-out` };
+	revalidateTag(`listing-${listingId}`, "max");
+	revalidatePath(`/become-a-host/${listingId}/floor-plan`);
+
+	return {
+		success: true,
+		redirectUrl: `/become-a-host/${listingId}/stand-out`,
+	};
 }

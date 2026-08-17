@@ -4,6 +4,7 @@ import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
 import { requireUser } from "@/lib/claims";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
 	title: "Confirm reservation",
@@ -33,7 +34,9 @@ export default async function ConfirmReservationPage({
 					Confirm reservation
 				</h1>
 			</div>
-			<ConfirmReservation confirmationDetails={confirmationDetails} />
+			<Suspense>
+				<ConfirmReservation confirmationDetails={confirmationDetails} />
+			</Suspense>
 		</div>
 	);
 }

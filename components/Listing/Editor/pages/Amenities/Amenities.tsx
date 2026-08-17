@@ -13,7 +13,7 @@ import { toastError } from "@/lib/toast";
 
 export const Amenities = ({ amenities }: { amenities: string[] }) => {
 	const params = useParams();
-	const [selectedAmenities, setSelectedAmenities] = useState(amenities);
+	const [selectedAmenities, setSelectedAmenities] = useState(amenities ?? []);
 	const [isEditing, setIsEditing] = useState(false);
 
 	const addAmenitiesAction = addAmenities.bind(null, params.id as string);

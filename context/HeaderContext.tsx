@@ -39,7 +39,7 @@ export const HeaderProviderWrapper = ({
 	);
 };
 
-export const HeaderProvider = ({
+const HeaderProvider = ({
 	children,
 	pathname,
 }: {

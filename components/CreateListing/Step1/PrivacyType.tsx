@@ -9,39 +9,53 @@ import choosePrivacyType from "@/app/actions/become-a-host/step1/choosePrivacyTy
 import { initialState } from "@/types/Listing";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 import { NextStepButton } from "../NextStepButton";
-import { CREATE_LISTING_FORM_ID } from "@/constants/general";
+import { CREATE_LISTING_FORM_ID } from "@/constants/create-listing";
 import { placeTypes } from "@/constants/place-types";
 
 export const PrivacyType = () => {
-    const { listing } = useCreateListing();
-    const params = useParams();
+	const { listing } = useCreateListing();
+	const params = useParams();
 
-    const [privacyType, setPrivacyType] = useState(listing?.privacyType);
-    const boundAction = choosePrivacyType.bind(null, params.id as string);
-    const [state, action, pending] = useActionState(boundAction, initialState);
-    useFormStateRedirect(state);
+	const [privacyType, setPrivacyType] = useState(listing?.privacyType);
+	const boundAction = choosePrivacyType.bind(null, params.id as string);
+	const [state, action, pending] = useActionState(boundAction, initialState);
+	useFormStateRedirect(state);
 
-    return (
-        <form id={CREATE_LISTING_FORM_ID} action={action} className="w-full md:w-fit mt-8 space-y-4">
-            <input
-                type="hidden"
-                name="privacyType"
-                defaultValue={privacyType}
-            />
-            {placeTypes.map((place) => (
-                <Card key={place.title} className={cn("w-full p-5 rounded-lg hover:cursor-pointer", privacyType === place.title && "border-2 border-primary bg-muted-foreground/5")} onClick={() => setPrivacyType(place.title)}>
-                    <div className="flex gap-4 justify-between items-center">
-                        <div>
-                            <CardTitle className="text-lg">{place.title}</CardTitle>
-                            <CardDescription className="max-w-md">{place.description}</CardDescription>
-                        </div>
-                        <div>
-                            {place.icon}
-                        </div>
-                    </div>
-                </Card>
-            ))}
-            <NextStepButton pending={pending} />
-        </form>
-    );
-}
+	return (
+		<form
+			id={CREATE_LISTING_FORM_ID}
+			action={action}
+			className="w-full md:w-fit mt-8 space-y-4"
+		>
+			<input
+				type="hidden"
+				name="privacyType"
+				defaultValue={privacyType}
+			/>
+			{placeTypes.map((place) => (
+				<Card
+					key={place.title}
+					className={cn(
+						"w-full p-5 rounded-lg hover:cursor-pointer",
+						privacyType === place.title &&
+							"border-2 border-primary bg-muted-foreground/5",
+					)}
+					onClick={() => setPrivacyType(place.title)}
+				>
+					<div className="flex gap-4 justify-between items-center">
+						<div>
+							<CardTitle className="text-lg">
+								{place.title}
+							</CardTitle>
+							<CardDescription className="max-w-md">
+								{place.description}
+							</CardDescription>
+						</div>
+						<div>{place.icon}</div>
+					</div>
+				</Card>
+			))}
+			<NextStepButton pending={pending} />
+		</form>
+	);
+};

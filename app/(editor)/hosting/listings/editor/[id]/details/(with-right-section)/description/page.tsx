@@ -12,8 +12,8 @@ export default async function EditDescriptionPage({
 }: {
 	params: Promise<{ id: string }>;
 }) {
-	const { id } = await params;
-	await requireUser();
+	const [, resolvedParams] = await Promise.all([requireUser(), params]);
+	const { id } = resolvedParams;
 
 	const description = await getListingById(id).then(
 		(listing) => listing.description,

@@ -6,18 +6,20 @@ import { getSession } from "@/lib/session";
 import { updateTag } from "next/cache";
 
 export async function createWishlistAction(title: string, listingId: string) {
-    const claimsData = await getClaims();
-    const session = await getSession();
+	const [claimsData, session] = await Promise.all([
+		getClaims(),
+		getSession(),
+	]);
 
-    if (!claimsData?.claims || !session) {
-        throw new Error("Unauthorized");
-    }
+	if (!claimsData?.claims || !session) {
+		throw new Error("Unauthorized");
+	}
 
-    try {
-        await createWishlist({ title, listingId }, session.access_token);
-        updateTag("wishlists");
-    } catch (error) {
-        console.error("Error creating wishlist:", error);
-        throw new Error("Failed to create wishlist");
-    }
+	try {
+		await createWishlist({ title, listingId }, session.access_token);
+		updateTag("wishlists");
+	} catch (error) {
+		console.error("Error creating wishlist:", error);
+		throw new Error("Failed to create wishlist");
+	}
 }

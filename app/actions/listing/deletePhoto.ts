@@ -8,32 +8,40 @@ import { updateTag } from "next/cache";
 import { cookies } from "next/headers";
 
 export async function deletePhoto(listingId: string, photoURL: string) {
-    const claimsData = await getClaims();
-    const session = await getSession();
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
+	const [claimsData, session, cookieStore] = await Promise.all([
+		getClaims(),
+		getSession(),
+		cookies(),
+	]);
 
-    if (!claimsData?.claims || !session) {
-        return { success: false, error: "Unauthorized." };
-    }
+	const supabase = createClient(cookieStore);
 
-    try {
-        const { error } = await supabase.storage
-            .from("Airbnb")
-            .remove([`${claimsData?.claims.sub}/${listingId}/${photoURL.split("/").pop()}`]);
+	if (!claimsData?.claims || !session) {
+		return { success: false, error: "Unauthorized." };
+	}
 
-        if (error) {
-            console.error("Error deleting photo from Supabase storage:", error);
-            return { success: false, error: error.message };
-        }
-        
-        await deletePhotoByURL(photoURL, session.access_token);
-        updateTag(`listing-${listingId}`);
-        updateTag(`listing-${listingId}-photos`);
+	try {
+		const { error } = await supabase.storage
+			.from("Airbnb")
+			.remove([
+				`${claimsData?.claims.sub}/${listingId}/${photoURL.split("/").pop()}`,
+			]);
 
-        return { success: true };
-    } catch (error) {
-        console.error("Error deleting photo:", error);
-        return { success: false, error: error instanceof Error ? error.message : "Unknown error" };
-    }
+		if (error) {
+			console.error("Error deleting photo from Supabase storage:", error);
+			return { success: false, error: error.message };
+		}
+
+		await deletePhotoByURL(photoURL, session.access_token);
+		updateTag(`listing-${listingId}`);
+		updateTag(`listing-${listingId}-photos`);
+
+		return { success: true };
+	} catch (error) {
+		console.error("Error deleting photo:", error);
+		return {
+			success: false,
+			error: error instanceof Error ? error.message : "Unknown error",
+		};
+	}
 }

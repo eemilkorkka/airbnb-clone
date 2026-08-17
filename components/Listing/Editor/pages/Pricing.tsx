@@ -21,8 +21,8 @@ export const Pricing = ({
 	weekendPrice,
 }: PricingProps) => {
 	const params = useParams();
-	const [priceWeekday, setPriceWeekday] = useState(weekdayPrice);
-	const [priceWeekend, setPriceWeekend] = useState(weekendPrice);
+	const [priceWeekday, setPriceWeekday] = useState(weekdayPrice ?? 0);
+	const [priceWeekend, setPriceWeekend] = useState(weekendPrice ?? 0);
 
 	const addPricesAction = addPrices.bind(null, params.id as string);
 	const [state, action, pending] = useActionState(addPricesAction, {

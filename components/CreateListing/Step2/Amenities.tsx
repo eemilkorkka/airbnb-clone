@@ -9,7 +9,7 @@ import { initialState } from "@/types/Listing";
 import { useParams } from "next/navigation";
 import { useActionState, useState } from "react";
 import { NextStepButton } from "../NextStepButton";
-import { CREATE_LISTING_FORM_ID } from "@/constants/general";
+import { CREATE_LISTING_FORM_ID } from "@/constants/create-listing";
 import addAmenities from "@/app/actions/become-a-host/step2/addAmenities";
 
 export const Amenities = () => {
