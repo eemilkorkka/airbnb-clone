@@ -24,10 +24,11 @@ export const SaveButtonWrapper = async ({
 	iconClassName,
 }: SaveButtonWrapperProps) => {
 	const session = await getSession();
-	const wishlists = await getOwnWishlists(session?.access_token ?? "");
-	const savedListingIds = await savedListingIdsSet(
-		session?.access_token ?? "",
-	);
+
+	const [wishlists, savedListingIds] = await Promise.all([
+		getOwnWishlists(session?.access_token ?? ""),
+		savedListingIdsSet(session?.access_token ?? ""),
+	]);
 
 	return (
 		<SaveButton

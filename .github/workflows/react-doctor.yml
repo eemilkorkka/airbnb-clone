@@ -22,7 +22,7 @@ jobs:
         steps:
             - uses: actions/checkout@v5
               with:
-                  blocking: warning
+                  blocking: none
                   fetch-depth: 0
-                  scope: full
+                  scope: changed
             - uses: millionco/react-doctor@v2

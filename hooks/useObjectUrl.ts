@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-type UseObjectUrl = (object: Blob | MediaSource) => string | undefined;
+type UseObjectUrl = (object: Blob | MediaSource | null) => string | undefined;
 
 export const useObjectUrl: UseObjectUrl = (
-	object: Blob | MediaSource,
+	object: Blob | MediaSource | null,
 ): string | undefined => {
 	const [url, setUrl] = useState<string | undefined>();
 
