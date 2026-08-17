@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { useActionState, useState } from "react";
 import { initialState } from "@/types/Listing";
 import { NextStepButton } from "../NextStepButton";
-import { CREATE_LISTING_FORM_ID } from "@/constants/general";
+import { CREATE_LISTING_FORM_ID } from "@/constants/create-listing";
 import { useCreateListing } from "@/context/CreateListingContext";
 import { getCurrency } from "@/lib/utils";
 

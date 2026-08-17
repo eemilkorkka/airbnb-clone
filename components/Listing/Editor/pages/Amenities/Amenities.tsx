@@ -11,14 +11,9 @@ import { RemoveAmenity } from "./RemoveAmenity";
 import { SaveChanges } from "../../SaveChanges";
 import { toastError } from "@/lib/toast";
 
-export const Amenities = ({
-	initialAmenities,
-}: {
-	initialAmenities: string[];
-}) => {
+export const Amenities = ({ amenities }: { amenities: string[] }) => {
 	const params = useParams();
-	const amenities = [...initialAmenities];
-	const [selectedAmenities, setSelectedAmenities] = useState(amenities);
+	const [selectedAmenities, setSelectedAmenities] = useState(amenities ?? []);
 	const [isEditing, setIsEditing] = useState(false);
 
 	const addAmenitiesAction = addAmenities.bind(null, params.id as string);

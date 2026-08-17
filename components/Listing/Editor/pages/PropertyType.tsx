@@ -19,8 +19,8 @@ interface PropertyTypeProps {
 
 export const PropertyType = ({ structure, privacyType }: PropertyTypeProps) => {
 	const params = useParams();
-	const [structureState, setStructureState] = useState(structure);
-	const [privacyTypeState, setPrivacyTypeState] = useState(privacyType);
+	const [structureState, setStructureState] = useState(structure ?? "");
+	const [privacyTypeState, setPrivacyTypeState] = useState(privacyType ?? "");
 	const [isPending, startTransition] = useTransition();
 
 	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -28,17 +28,12 @@ export const PropertyType = ({ structure, privacyType }: PropertyTypeProps) => {
 		const formData = new FormData(e.currentTarget);
 
 		startTransition(async () => {
-			const chooseStructureRes = await chooseStructure(
-				params.id as string,
-				undefined,
-				formData,
-			);
+			const id = params.id as string;
 
-			const choosePrivacyRes = await choosePrivacyType(
-				params.id as string,
-				undefined,
-				formData,
-			);
+			const [chooseStructureRes, choosePrivacyRes] = await Promise.all([
+				chooseStructure(id, undefined, formData),
+				choosePrivacyType(id, undefined, formData),
+			]);
 
 			const error = chooseStructureRes?.error || choosePrivacyRes?.error;
 

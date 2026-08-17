@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from "react";
 
-export const useIsMounted = () =>
-	useSyncExternalStore(
+export const useIsMounted = () => {
+	return useSyncExternalStore(
 		() => () => {},
 		() => true,
 		() => false,
 	);
+};

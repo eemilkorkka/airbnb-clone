@@ -87,9 +87,7 @@ export const ReservationCard = () => {
 							onClick={() => setReservationPopoverOpen(true)}
 						/>
 					</div>,
-					document.getElementById(
-						"sticky-listing-header",
-					) as HTMLElement,
+					container as HTMLElement,
 				)}
 		</>
 	);

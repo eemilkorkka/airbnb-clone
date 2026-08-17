@@ -1,12 +1,14 @@
 import { getListingById } from "@/api/listings";
 import { Amenities } from "@/components/Listing/Editor/pages/Amenities/Amenities";
+import { requireUser } from "@/lib/claims";
 
 export default async function EditAmenitiesPage({
 	params,
 }: {
 	params: Promise<{ id: string }>;
 }) {
-	const { id } = await params;
+	const [, resolvedParams] = await Promise.all([requireUser(), params]);
+	const { id } = resolvedParams;
 
 	const amenities = await getListingById(id).then(
 		(listing) => listing.amenities,

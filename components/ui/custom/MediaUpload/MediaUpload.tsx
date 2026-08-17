@@ -1,8 +1,8 @@
-import { Images, TrashIcon } from "lucide-react";
+import { Images } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useMemo, useState, useEffect } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
+import { MediaPreview } from "./MediaPreview";
 
 interface FileUploadProps {
 	inputRef: React.RefObject<HTMLInputElement | null>;
@@ -22,21 +22,6 @@ export const MediaUpload = ({
 	onDrop,
 }: FileUploadProps) => {
 	const [isDragging, setIsDragging] = useState(false);
-
-	const photoUrls = useMemo(
-		() =>
-			uploadedPhotos.map((file) => ({
-				file,
-				url: URL.createObjectURL(file),
-			})),
-		[uploadedPhotos],
-	);
-
-	useEffect(() => {
-		return () => {
-			photoUrls.forEach(({ url }) => URL.revokeObjectURL(url));
-		};
-	}, [photoUrls]);
 
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const files = Array.from(e.target.files ?? []);
@@ -96,28 +81,13 @@ export const MediaUpload = ({
 					</>
 				) : (
 					<div className="grid grid-cols-2 gap-4 h-full">
-						{photoUrls.map(({ file, url }, index) => (
-							<div
-								className="relative"
-								key={`${file.name}-${index}`}
-							>
-								<Image
-									src={url}
-									alt={`Preview ${index}`}
-									width={252}
-									height={252}
-									sizes="(max-width: 768px) 100vw, 33vw"
-									draggable={false}
-									className="object-cover h-full rounded-md max-h-[252px]"
-								/>
-								<Button
-									size="icon-lg"
-									className="absolute top-2 right-2 rounded-full"
-									onClick={() => handlePhotoRemove(file)}
-								>
-									<TrashIcon />
-								</Button>
-							</div>
+						{uploadedPhotos.map((photo, index) => (
+							<MediaPreview
+								key={`${photo.name}-${index}`}
+								index={index}
+								file={photo}
+								onPhotoRemove={handlePhotoRemove}
+							/>
 						))}
 					</div>
 				)}

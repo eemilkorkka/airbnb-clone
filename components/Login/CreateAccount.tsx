@@ -70,7 +70,9 @@ export const CreateAccountForm = ({ id, email }: CreateAccountFormProps) => {
 					data: { has_onboarded: true },
 				});
 
-				if (error) throw error;
+				if (error) {
+					throw new Error(error.message);
+				}
 
 				toastSuccess("Account created successfully!");
 				queryClient.invalidateQueries({

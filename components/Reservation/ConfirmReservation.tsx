@@ -72,6 +72,7 @@ export const ConfirmReservation = ({
 							src={confirmationDetails?.coverPhotoUrl || ""}
 							alt="Listing cover photo"
 							fill
+							sizes="(max-width: 768px) 100vw, 33vw"
 							className="w-full object-cover rounded-lg"
 						/>
 					</div>

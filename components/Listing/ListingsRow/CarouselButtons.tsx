@@ -26,7 +26,7 @@ export const CarouselButtons = () => {
 					className="relative left-0 right-0"
 				/>
 			</>,
-			document.getElementById("carousel-buttons") as HTMLElement,
+			container as HTMLElement,
 		)
 	);
 };

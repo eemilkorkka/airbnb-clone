@@ -39,9 +39,6 @@ export default async function uploadPhotos(
 					);
 
 				if (error) {
-					console.log(
-						"error happened whilst uploading photos: " + error,
-					);
 					throw new Error(error.message);
 				}
 

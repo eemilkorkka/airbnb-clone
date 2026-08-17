@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Camera, Plus } from "lucide-react";
 import { InputDialog } from "./InputDialog";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { BUTTONS, DIALOG_ITEMS } from "@/constants/edit-profile-form";
 import { useUser } from "@/hooks/useUser";
 import { OptionalUserInfo } from "@/types/User";
@@ -21,6 +21,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { patch } from "@/api/users";
 import { useRouter } from "next/navigation";
 import { PatchDocument } from "@/types/PatchDocument";
+import { useObjectUrl } from "@/hooks/useObjectUrl";
 
 export type Item = {
 	id: number;
@@ -52,22 +53,9 @@ export const EditProfileForm = () => {
 	const [selectedProfilePicture, setSelectedProfilePicture] =
 		useState<File | null>(null);
 
-	const [avatarPreview, setAvatarPreview] = useState(
-		user?.image ?? DEFAULT_PFP_URL,
-	);
-
+	const avatarPreview =
+		useObjectUrl(selectedProfilePicture) || user?.image || DEFAULT_PFP_URL;
 	const profilePicturePickerRef = useRef<HTMLInputElement>(null);
-
-	useEffect(() => {
-		if (!selectedProfilePicture) {
-			setAvatarPreview(user?.image ?? DEFAULT_PFP_URL);
-			return;
-		}
-
-		const objectUrl = URL.createObjectURL(selectedProfilePicture);
-		setAvatarPreview(objectUrl);
-		return () => URL.revokeObjectURL(objectUrl);
-	}, [selectedProfilePicture, user?.image]);
 
 	const handleButtonClick = (button: ButtonItem) => {
 		setActiveDialogItem(
@@ -218,7 +206,7 @@ export const EditProfileForm = () => {
 									<Button
 										key={button.id}
 										variant="ghost"
-										className="flex justify-start gap-4 py-8 border-border border-b-1 border-t-0 border-x-0 hover:border-b-0 rounded-none hover:rounded-md font-normal text-base"
+										className="flex justify-start gap-4 py-8 border-border border-b border-t-0 border-x-0 hover:border-b-0 rounded-none hover:rounded-md font-normal text-base"
 										onClick={() =>
 											handleButtonClick(button)
 										}

@@ -17,6 +17,7 @@ import {
 import { useState } from "react";
 import { DateRange } from "react-day-picker";
 import { format } from "date-fns";
+import { useWindowScroll } from "@uidotdev/usehooks";
 
 interface HeaderSearchProps {
 	firstRef: React.RefObject<HTMLDivElement | null>;
@@ -45,6 +46,7 @@ export const HeaderSearch = ({
 	const params = useParams();
 	const searchParams = useSearchParams();
 	const router = useRouter();
+	const [{ y: windowScrollY }] = useWindowScroll();
 
 	const destinationParam = decodeURIComponent(
 		params.destination as string,
@@ -85,6 +87,17 @@ export const HeaderSearch = ({
 
 		const relevantId = activeTabId ?? hoveredOption;
 		return !relevantId || (relevantId !== a && relevantId !== b);
+	};
+
+	const showOverlay = () => {
+		if (!activeTabId || !windowScrollY) return;
+
+		if (windowScrollY > 0 || isListingPage) {
+			return createPortal(
+				<div className="fixed inset-0 bg-black/20 z-20" />,
+				document.body,
+			);
+		}
 	};
 
 	const handleSearch = () => {
@@ -220,12 +233,7 @@ export const HeaderSearch = ({
 
 			{activeTabEl && <ActiveIndicator activeTab={activeTabEl} />}
 
-			{activeTabId &&
-				(window.scrollY > 0 || isListingPage) &&
-				createPortal(
-					<div className="fixed inset-0 bg-black/20 z-20" />,
-					document.body,
-				)}
+			{showOverlay()}
 
 			<HeaderSearchPopover
 				activeTab={activeTabEl}

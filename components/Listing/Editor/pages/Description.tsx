@@ -9,7 +9,7 @@ import { toastError } from "@/lib/toast";
 
 export const Description = ({ description }: { description: string }) => {
 	const params = useParams();
-	const [descriptionValue, setDescriptionValue] = useState(description);
+	const [descriptionValue, setDescriptionValue] = useState(description ?? "");
 
 	const addDescriptionAction = addDescription.bind(null, params.id as string);
 	const [state, action, pending] = useActionState(addDescriptionAction, {
