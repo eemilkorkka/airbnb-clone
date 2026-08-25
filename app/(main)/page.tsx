@@ -9,6 +9,8 @@ import {
 	ListingsRowSkeleton,
 } from "@/components/Listing/ListingsRow/ListingsRow";
 
+import { ListingsContainer } from "@/components/Listing/ListingsContainer";
+
 export const metadata: Metadata = {
 	description:
 		"Welcome to Airbnb Clone, your go-to platform for booking unique accommodations around the world.",
@@ -17,11 +19,13 @@ export const metadata: Metadata = {
 export default function Home() {
 	return (
 		<div className="page-container">
-			<div className="space-y-4">
-				<Suspense fallback={<ListingsRowSkeleton />}>
-					<AvailableListingsForSimilarDates />
-				</Suspense>
-			</div>
+			<ListingsContainer>
+				<div className="space-y-4">
+					<Suspense fallback={<ListingsRowSkeleton />}>
+						<AvailableListingsForSimilarDates />
+					</Suspense>
+				</div>
+			</ListingsContainer>
 		</div>
 	);
 }

@@ -1,5 +1,7 @@
+import { getOwnWishlists } from "@/api/wishlists";
 import { Listing } from "@/types/Listing";
 import { isWeekend } from "date-fns";
+import { cache } from "react";
 
 export const getListingPrice = (
 	checkInDate: Date,
@@ -55,3 +57,10 @@ export const getListingCreationStep = (listing: Listing) => {
 
 	if (!listing.priceWeekday || !listing.priceWeekend) return "pricing";
 };
+
+export const savedListingIdsSet = cache(async (accessToken: string) => {
+	const wishlists = await getOwnWishlists(accessToken);
+	const set = new Set<string>();
+	wishlists?.forEach((w) => w.listings.map((l) => set.add(l.id)));
+	return set;
+});
