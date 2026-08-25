@@ -7,7 +7,6 @@ import { NativeSelect } from "@/components/ui/custom/NativeSelect";
 import { ISO_COUNTRIES } from "@/constants/regions";
 import { useActionState, useState } from "react";
 import { Separator } from "@/components/ui/separator";
-import useDebounce from "@/hooks/useDebounce";
 import { useParams } from "next/navigation";
 import { useCreateListing } from "@/context/CreateListingContext";
 import addLocation from "@/app/actions/become-a-host/step1/addLocation";
@@ -15,8 +14,8 @@ import { initialState } from "@/types/Listing";
 import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 import { NextStepButton } from "../NextStepButton";
 import { CREATE_LISTING_FORM_ID } from "@/constants/create-listing";
-import { useQuery } from "@tanstack/react-query";
 import ListingMap from "@/components/Listing/Map/ListingMap";
+import { useLocationSearch } from "@/hooks/useLocationSearch";
 
 export const Location = () => {
 	const { listing } = useCreateListing();
@@ -32,18 +31,7 @@ export const Location = () => {
 	const [country, setCountry] = useState(listing?.location?.country ?? "");
 	const [address, setAddress] = useState(listing?.location?.address ?? "");
 	const [city, setCity] = useState(listing?.location?.city ?? "");
-	const debouncedAddress = useDebounce(address, 500);
-	const debouncedCity = useDebounce(city, 500);
-
-	const { data } = useQuery({
-		queryFn: async () => {
-			const response = await fetch(
-				`/api/location/search?street=${debouncedAddress}&city=${debouncedCity}&country=${country}`,
-			);
-			return await response.json();
-		},
-		queryKey: ["location", debouncedAddress, debouncedCity, country],
-	});
+	const data = useLocationSearch(country, address, city);
 
 	const longitude = data?.[0]?.lon
 		? parseFloat(data[0].lon)

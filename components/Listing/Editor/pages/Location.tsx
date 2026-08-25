@@ -10,27 +10,15 @@ import { NativeSelectOption } from "@/components/ui/native-select";
 import { ISO_COUNTRIES } from "@/constants/regions";
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/custom/Input";
-import useDebounce from "@/hooks/useDebounce";
-import { useQuery } from "@tanstack/react-query";
 import addLocation from "@/app/actions/become-a-host/step1/addLocation";
 import { toastError } from "@/lib/toast";
+import { useLocationSearch } from "@/hooks/useLocationSearch";
 
 export const Location = ({ locationData }: { locationData: LocationType }) => {
 	const [country, setCountry] = useState(locationData.country ?? "");
 	const [address, setAddress] = useState(locationData.address ?? "");
 	const [city, setCity] = useState(locationData.city ?? "");
-	const debouncedAddress = useDebounce(address, 500);
-	const debouncedCity = useDebounce(city, 500);
-
-	const { data } = useQuery({
-		queryFn: async () => {
-			const response = await fetch(
-				`/api/location/search?street=${debouncedAddress}&city=${debouncedCity}&country=${country}`,
-			);
-			return await response.json();
-		},
-		queryKey: ["location", debouncedAddress, debouncedCity, country],
-	});
+	const data = useLocationSearch(address, city, country);
 
 	const longitude = data?.[0]?.lon
 		? parseFloat(data[0].lon)
