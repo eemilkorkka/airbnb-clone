@@ -98,7 +98,7 @@ export const Location = () => {
 				key={`${longitude},${latitude}`}
 				longLat={[longitude, latitude]}
 				address={address}
-				className="h-[320px]"
+				className="h-80"
 			/>
 			<input type="hidden" name="country" defaultValue={country} />
 			<input

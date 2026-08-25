@@ -6,16 +6,17 @@ import { SaveChanges } from "../SaveChanges";
 import { useParams } from "next/navigation";
 import addDescription from "@/app/actions/become-a-host/step2/addDescription";
 import { toastError } from "@/lib/toast";
+import { initialState } from "@/types/Listing";
 
 export const Description = ({ description }: { description: string }) => {
 	const params = useParams();
 	const [descriptionValue, setDescriptionValue] = useState(description ?? "");
 
 	const addDescriptionAction = addDescription.bind(null, params.id as string);
-	const [state, action, pending] = useActionState(addDescriptionAction, {
-		success: false,
-		error: "",
-	});
+	const [state, action, pending] = useActionState(
+		addDescriptionAction,
+		initialState,
+	);
 
 	useEffect(() => {
 		if (state?.error) {

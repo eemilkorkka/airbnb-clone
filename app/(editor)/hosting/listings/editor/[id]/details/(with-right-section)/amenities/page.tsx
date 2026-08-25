@@ -1,6 +1,11 @@
 import { getListingById } from "@/api/listings";
 import { Amenities } from "@/components/Listing/Editor/pages/Amenities/Amenities";
 import { requireUser } from "@/lib/claims";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+	title: "Amenities",
+};
 
 export default async function EditAmenitiesPage({
 	params,

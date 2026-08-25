@@ -8,6 +8,7 @@ import { useParams } from "next/navigation";
 import addPrices from "@/app/actions/become-a-host/step3/addPrices";
 import { getCurrency } from "@/lib/utils";
 import { toastError } from "@/lib/toast";
+import { initialState } from "@/types/Listing";
 
 interface PricingProps {
 	country: string;
@@ -25,10 +26,10 @@ export const Pricing = ({
 	const [priceWeekend, setPriceWeekend] = useState(weekendPrice ?? 0);
 
 	const addPricesAction = addPrices.bind(null, params.id as string);
-	const [state, action, pending] = useActionState(addPricesAction, {
-		success: false,
-		error: "",
-	});
+	const [state, action, pending] = useActionState(
+		addPricesAction,
+		initialState,
+	);
 
 	const currency = getCurrency(country);
 
@@ -45,7 +46,7 @@ export const Pricing = ({
 					title="Pricing"
 					description="Modify the price of your listing based on if it's a weekday or weekend."
 				/>
-				<div className="mt-14 space-y-6">
+				<div className="mt-12 space-y-6">
 					<SetPrice
 						title="Weekday"
 						price={priceWeekday}

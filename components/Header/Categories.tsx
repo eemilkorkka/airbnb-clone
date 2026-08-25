@@ -43,7 +43,6 @@ export const Categories = () => {
 	const { isMinimized, isListingPage, pathname } = useHeaderContext();
 
 	const show = isListingPage || pathname === "/";
-	console.log(isMounted);
 
 	useEffect(() => {
 		if (activeItemRef.current) {

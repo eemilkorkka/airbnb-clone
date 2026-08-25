@@ -5,19 +5,19 @@ import { ActiveIndicator } from "./ActiveIndicator";
 import { HeaderSearchSeparator } from "./HeaderSearchSeparator";
 import Image from "next/image";
 import HouseIcon from "../../../public/airbnb/house.avif";
-import { createPortal } from "react-dom";
 import { HeaderSearchPopover } from "./Popover/HeaderSearchPopover";
 import { TabId } from "./HeaderSearchContainer";
+
 import {
 	useParams,
 	usePathname,
 	useRouter,
 	useSearchParams,
 } from "next/navigation";
+
 import { useState } from "react";
 import { DateRange } from "react-day-picker";
 import { format } from "date-fns";
-import { useWindowScroll } from "@uidotdev/usehooks";
 
 interface HeaderSearchProps {
 	firstRef: React.RefObject<HTMLDivElement | null>;
@@ -46,7 +46,6 @@ export const HeaderSearch = ({
 	const params = useParams();
 	const searchParams = useSearchParams();
 	const router = useRouter();
-	const [{ y: windowScrollY }] = useWindowScroll();
 
 	const destinationParam = decodeURIComponent(
 		params.destination as string,
@@ -79,7 +78,6 @@ export const HeaderSearch = ({
 		guestsCount > 0
 			? `${guestsCount} guest${guestsCount > 1 ? "s" : ""}`
 			: "Add guests";
-	const isListingPage = pathname === `/rooms/${params.id}`;
 	const isSearchPage = pathname.startsWith("/search");
 
 	const shouldShowSeparator = (a: TabId, b: TabId) => {
@@ -87,17 +85,6 @@ export const HeaderSearch = ({
 
 		const relevantId = activeTabId ?? hoveredOption;
 		return !relevantId || (relevantId !== a && relevantId !== b);
-	};
-
-	const showOverlay = () => {
-		if (!activeTabId || !windowScrollY) return;
-
-		if (windowScrollY > 0 || isListingPage) {
-			return createPortal(
-				<div className="fixed inset-0 bg-black/20 z-20" />,
-				document.body,
-			);
-		}
 	};
 
 	const handleSearch = () => {
@@ -232,8 +219,6 @@ export const HeaderSearch = ({
 			</HeaderSearchOption>
 
 			{activeTabEl && <ActiveIndicator activeTab={activeTabEl} />}
-
-			{showOverlay()}
 
 			<HeaderSearchPopover
 				activeTab={activeTabEl}

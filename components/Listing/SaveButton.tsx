@@ -32,6 +32,7 @@ export const SaveButton = ({
 		useState(false);
 	const [saveToWishlistDialogOpen, setSaveToWishlistDialogOpen] =
 		useState(false);
+
 	const { data: user } = useUser();
 	const router = useRouter();
 

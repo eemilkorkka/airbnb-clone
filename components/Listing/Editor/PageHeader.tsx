@@ -17,7 +17,7 @@ export const PageHeader = ({
 				<div className="lg:hidden">
 					<ReturnBackButton />
 				</div>
-				<h1 className="font-semibold text-3xl">{title}</h1>
+				<h1 className="font-semibold text-xl sm:text-3xl">{title}</h1>
 				{children}
 			</div>
 			{description && (

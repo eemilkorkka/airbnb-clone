@@ -1,11 +1,13 @@
 "use client";
 
+import { useWindowScroll } from "@uidotdev/usehooks";
 import { useParams, usePathname } from "next/navigation";
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 interface HeaderContextType {
 	isMinimized: boolean;
 	setIsMinimized: React.Dispatch<React.SetStateAction<boolean>>;
+	scrollY: number;
 	isListingPage?: boolean;
 	isSearchPage?: boolean;
 	pathname: string;
@@ -50,6 +52,8 @@ const HeaderProvider = ({
 
 	const isListingPage = pathname === `/rooms/${params.id}`;
 	const isSearchPage = pathname.startsWith("/search");
+	const [{ y: windowScrollY }] = useWindowScroll();
+	const scrollY = windowScrollY ?? 0;
 	const [isMinimized, setIsMinimized] = useState(
 		isListingPage || isSearchPage,
 	);
@@ -62,6 +66,7 @@ const HeaderProvider = ({
 				isListingPage,
 				isSearchPage,
 				pathname,
+				scrollY,
 			}}
 		>
 			{children}
