@@ -3,7 +3,7 @@ import { Star } from "lucide-react";
 import Link from "next/link";
 import { Listing as ListingType } from "@/types/Listing";
 import { cn, getCurrencySymbol } from "@/lib/utils";
-import { SaveButtonWrapper } from "./SaveButtonWrapper";
+import { SaveButton } from "./SaveButton";
 
 interface ListingProps {
 	listing: ListingType;
@@ -28,7 +28,7 @@ export const Listing = ({ listing, rating }: ListingProps) => {
 						sizes="(max-width: 768px) 100vw, 50vw"
 						className="rounded-3xl aspect-square object-cover"
 					/>
-					<SaveButtonWrapper
+					<SaveButton
 						listingId={listing.id}
 						location={`${listing.location.city}, ${listing.location.country}`}
 						iconOnly={true}

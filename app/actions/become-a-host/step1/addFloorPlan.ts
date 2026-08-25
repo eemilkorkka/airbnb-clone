@@ -5,6 +5,7 @@ import { getSession } from "@/lib/session";
 import { getClaims } from "@/lib/claims";
 import { ListingMutationResponse } from "@/types/Listing";
 import { revalidateTag, revalidatePath } from "next/cache";
+import { PatchDocument } from "@/types/PatchDocument";
 
 export default async function addFloorPlan(
 	listingId: string,
@@ -14,6 +15,8 @@ export default async function addFloorPlan(
 	const guests = data.get("guests") as string;
 	const beds = data.get("beds") as string;
 	const bathrooms = data.get("bathrooms") as string;
+
+	const guestsNumber = Number(guests.replace("+", ""));
 
 	const [claimsData, session] = await Promise.all([
 		getClaims(),
@@ -28,32 +31,38 @@ export default async function addFloorPlan(
 		return { success: false, error: "Listing ID is required" };
 	}
 
-	const response = await editListing(
-		listingId,
-		[
-			{
-				op: "replace",
-				path: "/guests",
-				value: guests,
-			},
-			{
-				op: "replace",
-				path: "/beds",
-				value: beds,
-			},
-			{
-				op: "replace",
-				path: "/bathrooms",
-				value: bathrooms,
-			},
-		],
-		session?.access_token,
-	);
+	const ops = [];
+
+	if (guests)
+		ops.push({
+			op: "replace",
+			path: "/guests",
+			value: guestsNumber,
+		} as PatchDocument);
+
+	if (beds)
+		ops.push({
+			op: "replace",
+			path: "/beds",
+			value: beds,
+		} as PatchDocument);
+
+	if (bathrooms)
+		ops.push({
+			op: "replace",
+			path: "/bathrooms",
+			value: bathrooms,
+		} as PatchDocument);
+
+	const response = await editListing(listingId, ops, session?.access_token);
 
 	const result = await response.json();
 
 	if (!response.ok) {
-		return { success: false, error: result.title || "An error occurred." };
+		return {
+			success: false,
+			error: result.errors?.["Listing"]?.[0] || "An error occurred.",
+		};
 	}
 
 	revalidateTag(`listing-${listingId}`, "max");

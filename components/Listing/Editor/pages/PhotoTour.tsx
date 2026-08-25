@@ -6,7 +6,7 @@ import { AddPhotos } from "@/components/CreateListing/Step2/Photos/AddPhotos";
 import { PhotosGrid } from "@/components/CreateListing/Step2/Photos/PhotosGrid/PhotosGrid";
 import { Button } from "@/components/ui/button";
 import { useListingPhotos } from "@/hooks/useListingPhotos";
-import { initialState } from "@/types/Listing";
+import { initialState, uploadPhotosInitialState } from "@/types/Listing";
 import { ListingPhoto } from "@/types/Photo";
 import { PlusIcon } from "lucide-react";
 import { useParams } from "next/navigation";
@@ -27,11 +27,10 @@ export const PhotoTour = ({ photos }: { photos: ListingPhoto[] }) => {
 		handleUploadSuccess,
 	} = useListingPhotos(photos.filter((p): p is ListingPhoto => !!p));
 
-	const [state, action, pending] = useActionState(uploadPhotosAction, {
-		success: false,
-		error: "",
-		photoUrls: [],
-	});
+	const [state, action, pending] = useActionState(
+		uploadPhotosAction,
+		uploadPhotosInitialState,
+	);
 
 	const addPhotosAction = addPhotos.bind(null, params.id as string);
 	const [addPhotosState, addPhotosActionTrigger, isAddingPhotos] =

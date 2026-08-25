@@ -5,10 +5,11 @@ import { SaveChanges } from "../SaveChanges";
 import { Button } from "@/components/ui/button";
 import { Minus, Plus } from "lucide-react";
 import { useParams } from "next/navigation";
-import { editGuestsCount } from "@/app/actions/listing/editor/editGuestsCount";
 import { toastError } from "@/lib/toast";
 import Image from "next/image";
 import { PERSON_IMAGES } from "@/constants/person-images";
+import { initialState } from "@/types/Listing";
+import addFloorPlan from "@/app/actions/become-a-host/step1/addFloorPlan";
 
 export const Guests = ({ guestsCount }: { guestsCount: number }) => {
 	const params = useParams();
@@ -16,19 +17,16 @@ export const Guests = ({ guestsCount }: { guestsCount: number }) => {
 		String(guestsCount) ?? "1",
 	);
 
-	const editGuestsCountAction = editGuestsCount.bind(
-		null,
-		params.id as string,
+	const addFloorPlanAction = addFloorPlan.bind(null, params.id as string);
+	const [state, action, pending] = useActionState(
+		addFloorPlanAction,
+		initialState,
 	);
-	const [state, action, pending] = useActionState(editGuestsCountAction, {
-		success: false,
-		error: "",
-	});
 
 	const guestsCountNumber = Number(guestsCountValue);
 
 	useEffect(() => {
-		if (state.error) {
+		if (state?.error) {
 			toastError(state.error);
 		}
 	}, [state]);
@@ -41,8 +39,9 @@ export const Guests = ({ guestsCount }: { guestsCount: number }) => {
 			return;
 		}
 
-		if (isNaN(Number(value)) || Number(value) >= 17 || Number(value) < 1)
-			return;
+		const number = Number(value);
+
+		if (isNaN(number) || number >= 17 || number < 1) return;
 
 		setGuestsCountValue(value);
 	};
@@ -85,7 +84,7 @@ export const Guests = ({ guestsCount }: { guestsCount: number }) => {
 					</Button>
 					<input
 						type="text"
-						name="guestsCount"
+						name="guests"
 						value={`${guestsCountValue}${guestsCountValue === "16" ? "+" : ""}`}
 						onChange={handleInputChange}
 						className="text-7xl font-semibold text-center px-4 max-w-40 focus:border"

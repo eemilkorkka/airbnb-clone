@@ -21,112 +21,125 @@ import { getUserByEmail } from "@/api/users";
 const supabase = createClient();
 
 export const LoginForm = () => {
+	const [email, setEmail] = useState("");
+	const [error, setError] = useState<string | null>(null);
+	const [isPending, startTransition] = useTransition();
+	const [accountExists, setAccountExists] = useState<boolean | null>(null);
+	const [authUserId, setAuthUserId] = useState<string | undefined>(undefined);
+	const [step, setStep] = useState(0);
 
-    const [email, setEmail] = useState("");
-    const [error, setError] = useState<string | null>(null);
-    const [isPending, startTransition] = useTransition();
-    const [accountExists, setAccountExists] = useState<boolean | null>(null);
-    const [authUserId, setAuthUserId] = useState<string | undefined>(undefined);
-    const [step, setStep] = useState(0);
+	const checkIfAccountExists = async (): Promise<boolean | null> => {
+		if (!email) {
+			setError("Please enter an email address.");
+			return null;
+		} else if (!EMAIL_REGEX.test(email)) {
+			setError("Please enter a valid email address.");
+			return null;
+		}
 
-    const checkIfAccountExists = async (): Promise<boolean | null> => {
-        if (!email) {
-            setError("Please enter an email address.");
-            return null;
-        } else if (!EMAIL_REGEX.test(email)) {
-            setError("Please enter a valid email address.");
-            return null;
-        }
+		try {
+			const response = await getUserByEmail(email);
+			const exists = response.status !== 404;
+			setAccountExists(exists);
+			return exists;
+		} catch (error) {
+			setError(
+				error instanceof Error
+					? error.message
+					: "An unexpected error occurred.",
+			);
+			return null;
+		}
+	};
 
-        try {
-            const response = await getUserByEmail(email);
-            const exists = response.status !== 404;
-            setAccountExists(exists);
-            return exists;
-        } catch (error) {
-            setError(error instanceof Error ? error.message : "An unexpected error occurred.");
-            return null;
-        }
-    }
+	const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+		e.preventDefault();
 
-    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
-        e.preventDefault();
+		startTransition(async () => {
+			const exists = await checkIfAccountExists();
+			if (exists === null) return;
 
-        startTransition(async () => {         
-            const exists = await checkIfAccountExists();
-            if (exists === null) return;      
+			const { error } = await supabase.auth.signInWithOtp({
+				email,
+				options: { shouldCreateUser: !exists },
+			});
 
-            const { error } = await supabase.auth.signInWithOtp({
-                email,
-                options: { shouldCreateUser: !exists },
-            });
+			if (!error) setStep(1);
+			else setError(error.message);
+		});
+	};
 
-            if (!error) setStep(1);
-            else setError(error.message);
-        });                                    
-    }
+	const handleStepChange = (index: number) => {
+		setStep(index);
+	};
 
-    const handleStepChange = (index: number) => {
-        setStep(index);
-    }
+	return (
+		<Card
+			className={cn(
+				"justify-center item-center w-full max-w-lg h-fit mt-20 bg-white rounded-3xl ring-0",
+				step === 2 && "mt-5",
+			)}
+		>
+			{step === 0 && (
+				<form
+					onSubmit={handleSubmit}
+					className="flex flex-col gap-8 p-4 md:p-12 py-20"
+				>
+					<CardHeader className="justify-center items-center gap-2.5">
+						<Image
+							src={AirbnbSymbol}
+							alt="airbnb"
+							width={40}
+							height={40}
+							className="mx-auto"
+						/>
+						<h1 className="text-2xl font-semibold text-center">
+							Login or sign up
+						</h1>
+					</CardHeader>
+					<CardContent className="flex flex-col gap-4">
+						<div className="group space-y-2">
+							<Input
+								name="email"
+								value={email}
+								error={error}
+								label="Email"
+								onChange={(e) => setEmail(e.target.value)}
+							/>
+							<p className="hidden group-focus-within:inline text-muted-foreground text-sm">
+								We&apos;ll send a confirmation code by email.
+							</p>
+						</div>
+						<Button
+							disabled={isPending}
+							type="submit"
+							className="w-full py-5.5 bg-airbnb"
+						>
+							{isPending ? (
+								<Spinner className="w-5 h-5" />
+							) : (
+								"Continue"
+							)}
+						</Button>
+						<Separator />
+						<div className="flex items-center justify-center gap-3">
+							<SocialLoginIcon src={google} />
+							<SocialLoginIcon src={apple} />
+						</div>
+					</CardContent>
+				</form>
+			)}
 
-    return (
-        <Card className={cn("justify-center item-center w-full max-w-lg h-fit mt-20 bg-white rounded-3xl ring-0",
-            step === 2 && "mt-5"
-        )}>
-            {step === 0 && (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-8 p-4 md:p-12 py-20">
-                    <CardHeader className="justify-center items-center gap-2.5">
-                        <Image
-                            src={AirbnbSymbol}
-                            alt="airbnb"
-                            width={40}
-                            height={40}
-                            className="mx-auto"
-                        />
-                        <h1 className="text-2xl font-semibold text-center">Login or sign up</h1>
-                    </CardHeader>
-                    <CardContent className="flex flex-col gap-4">
-                        <div className="group space-y-2">
-                            <Input
-                                name="email"
-                                value={email}
-                                error={error}
-                                label="Email"
-                                onChange={(e) => setEmail(e.target.value)}
-                            />
-                            <p className="hidden group-focus-within:inline text-muted-foreground text-sm">
-                                We&apos;ll send a confirmation code by email.
-                            </p>
-                        </div>
-                        <Button disabled={isPending} type="submit" className="w-full py-5.5 bg-airbnb">
-                            {isPending ? (
-                                <Spinner className="w-5 h-5" />
-                            ) : (
-                                "Continue"
-                            )}
-                        </Button>
-                        <Separator />
-                        <div className="flex items-center justify-center gap-3">
-                            <SocialLoginIcon src={google} />
-                            <SocialLoginIcon src={apple} />
-                        </div>
-                    </CardContent>
-                </form>
-            )}
+			{step === 1 && (
+				<OtpVerify
+					email={email}
+					accountExists={accountExists}
+					onStepChange={handleStepChange}
+					onVerificationSuccess={(userId) => setAuthUserId(userId)}
+				/>
+			)}
 
-            {step === 1 && (
-                <OtpVerify
-                    email={email}
-                    accountExists={accountExists}
-                    onStepChange={handleStepChange}
-                    onVerificationSuccess={(userId) => setAuthUserId(userId)}
-                />
-            )}
-
-            {step === 2 && (
-                <CreateAccountForm id={authUserId} email={email} />
-            )}
-        </Card>
-    );
-}
+			{step === 2 && <CreateAccountForm id={authUserId} email={email} />}
+		</Card>
+	);
+};

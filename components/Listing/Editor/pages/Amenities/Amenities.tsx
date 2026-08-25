@@ -10,6 +10,7 @@ import addAmenities from "@/app/actions/become-a-host/step2/addAmenities";
 import { RemoveAmenity } from "./RemoveAmenity";
 import { SaveChanges } from "../../SaveChanges";
 import { toastError } from "@/lib/toast";
+import { initialState } from "@/types/Listing";
 
 export const Amenities = ({ amenities }: { amenities: string[] }) => {
 	const params = useParams();
@@ -18,10 +19,10 @@ export const Amenities = ({ amenities }: { amenities: string[] }) => {
 
 	const addAmenitiesAction = addAmenities.bind(null, params.id as string);
 
-	const [state, action, pending] = useActionState(addAmenitiesAction, {
-		success: false,
-		error: "",
-	});
+	const [state, action, pending] = useActionState(
+		addAmenitiesAction,
+		initialState,
+	);
 
 	const handleAmenityAdd = (amenity: string) => {
 		setSelectedAmenities((prev) => [...prev, amenity]);
@@ -46,12 +47,14 @@ export const Amenities = ({ amenities }: { amenities: string[] }) => {
 							className="rounded-full p-5"
 							onClick={() => setIsEditing((prev) => !prev)}
 						>
-							Edit
+							{isEditing ? "Done" : "Edit"}
 						</Button>
-						<AddAmenities
-							selectedAmenities={selectedAmenities}
-							onAmenityAdd={handleAmenityAdd}
-						/>
+						{!isEditing && (
+							<AddAmenities
+								selectedAmenities={selectedAmenities}
+								onAmenityAdd={handleAmenityAdd}
+							/>
+						)}
 					</div>
 				</PageHeader>
 				<div className="mt-8">

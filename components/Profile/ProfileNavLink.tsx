@@ -23,7 +23,8 @@ export const ProfileNavLink = ({
 	const isActive = activePaths.some((path) => pathname.endsWith(path));
 
 	return (
-		<a
+		<div
+			role="link"
 			className={cn(
 				"flex gap-6 font-semibold items-center px-4 py-3 hover:cursor-pointer rounded-xl hover:bg-neutral-100 transition-colors w-70",
 				isActive && "bg-neutral-100",
@@ -33,6 +34,6 @@ export const ProfileNavLink = ({
 		>
 			{icon}
 			{text}
-		</a>
+		</div>
 	);
 };

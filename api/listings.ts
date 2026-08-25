@@ -78,7 +78,7 @@ export async function getPhotosByListingId(
 		throw new Error(result.title || "Failed to fetch listing photos.");
 	}
 
-	return response.json();
+	return result;
 }
 
 export async function getBookingConfirmationByListingId(

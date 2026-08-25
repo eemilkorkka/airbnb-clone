@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { HeaderSearch } from "./HeaderSearch";
 import { cn } from "@/lib/utils";
 import { useHeaderContext } from "@/context/HeaderContext";
+import { HeaderOverlay } from "./HeaderOverlay";
 
 export type TabId = "first" | "second" | "third" | null;
+
+// TODO: fix scroll jankiness
 
 export const HeaderSearchContainer = () => {
 	const [activeTabId, setActiveTabId] = useState<TabId>(null);
@@ -15,6 +18,7 @@ export const HeaderSearchContainer = () => {
 	const {
 		isMinimized,
 		setIsMinimized,
+		scrollY,
 		isListingPage,
 		isSearchPage,
 		pathname,
@@ -58,23 +62,18 @@ export const HeaderSearchContainer = () => {
 			activeTabIdRef.current = null;
 			setActiveTabId(null);
 			setActiveTabEl(null);
-			setIsMinimized(isListingPage || isSearchPage || window.scrollY > 0);
+			setIsMinimized(isListingPage || isSearchPage || scrollY > 0);
 		};
 
 		document.addEventListener("mousedown", handleOutsideClick);
 		return () =>
 			document.removeEventListener("mousedown", handleOutsideClick);
-	}, [isListingPage, isSearchPage, setIsMinimized]);
+	}, [isListingPage, isSearchPage, setIsMinimized, scrollY]);
 
 	useEffect(() => {
-		const handleScroll = () => {
-			if (isListingPage || isSearchPage) return;
-			setIsMinimized(window.scrollY > 0 && !activeTabIdRef.current);
-		};
-
-		window.addEventListener("scroll", handleScroll, { passive: true });
-		return () => window.removeEventListener("scroll", handleScroll);
-	}, [isListingPage, isSearchPage, setIsMinimized]);
+		if (isListingPage || isSearchPage) return;
+		setIsMinimized(scrollY > 0 && !activeTabIdRef.current);
+	}, [isListingPage, isSearchPage, setIsMinimized, scrollY]);
 
 	if (pathname !== "/" && !isSearchPage && !isListingPage) return null;
 
@@ -100,6 +99,8 @@ export const HeaderSearchContainer = () => {
 				onSearchOptionHover={(id) => handleOptionHover(id)}
 				hoveredOption={hoveredOption}
 			/>
+
+			<HeaderOverlay activeTabId={activeTabId} />
 		</div>
 	);
 };

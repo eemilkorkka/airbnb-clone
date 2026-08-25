@@ -66,7 +66,7 @@ export const AddAmenities = ({
 	});
 
 	const triggerButton = (
-		<Button variant="secondary" size="icon-lg" className="rounded-full">
+		<Button variant="secondary" className="rounded-full size-10">
 			<Plus />
 		</Button>
 	);

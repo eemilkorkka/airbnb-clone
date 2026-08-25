@@ -5,16 +5,17 @@ import { useParams } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { SaveChanges } from "../SaveChanges";
 import { toastError } from "@/lib/toast";
+import { initialState } from "@/types/Listing";
 
 export const Title = ({ title }: { title: string }) => {
 	const params = useParams();
 	const [titleValue, setTitleValue] = useState(title ?? "");
 
 	const addTitleAction = addTitle.bind(null, params.id as string);
-	const [state, action, pending] = useActionState(addTitleAction, {
-		success: false,
-		error: "",
-	});
+	const [state, action, pending] = useActionState(
+		addTitleAction,
+		initialState,
+	);
 
 	useEffect(() => {
 		if (state?.error) {

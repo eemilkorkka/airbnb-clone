@@ -19,7 +19,7 @@ export default async function WishlistsPage() {
 						<Link
 							key={wishlist.id}
 							href={`/wishlists/${wishlist.id}`}
-							className="inline-block w-fit w-full max-w-[300px]"
+							className="inline-block w-full max-w-75"
 						>
 							<WishlistCard wishlist={wishlist} />
 						</Link>

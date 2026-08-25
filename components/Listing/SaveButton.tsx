@@ -3,18 +3,16 @@
 import { Heart } from "lucide-react";
 import { Button } from "../ui/button";
 import { CreateWishlistDialog } from "../Wishlist/CreateWishlistDialog";
-import { startTransition, useOptimistic, useState } from "react";
+import { startTransition, useState } from "react";
 import { useUser } from "@/hooks/useUser";
 import { useRouter } from "next/navigation";
-import { Wishlist } from "@/types/Wishlist";
 import { cn } from "@/lib/utils";
 import { SaveToWishlistDialog } from "../Wishlist/SaveToWishlistDialog";
 import { unsaveListing } from "@/app/actions/wishlist/unsaveListing";
+import { useSavedListings } from "@/context/SavedListingsContext";
 
 interface SaveButtonProps {
 	listingId: string;
-	savedListingIds?: Set<string>;
-	wishlists: Wishlist[] | undefined;
 	iconOnly?: boolean;
 	location?: string;
 	iconClassName?: string;
@@ -22,8 +20,6 @@ interface SaveButtonProps {
 
 export const SaveButton = ({
 	listingId,
-	savedListingIds,
-	wishlists,
 	iconOnly,
 	location,
 	iconClassName,
@@ -32,11 +28,13 @@ export const SaveButton = ({
 		useState(false);
 	const [saveToWishlistDialogOpen, setSaveToWishlistDialogOpen] =
 		useState(false);
+
 	const { data: user } = useUser();
 	const router = useRouter();
+	const { savedListingIds, wishlists, optimisticSave, optimisticUnsave } =
+		useSavedListings();
 
-	const isSaved = savedListingIds?.has(listingId) ?? false;
-	const [optimisticSave, setOptimisticSave] = useOptimistic(isSaved);
+	const isSaved = savedListingIds?.has(listingId);
 
 	const handleSaveClick = async (event: React.MouseEvent) => {
 		event.preventDefault();
@@ -48,7 +46,7 @@ export const SaveButton = ({
 
 		if (isSaved) {
 			startTransition(async () => {
-				setOptimisticSave(!isSaved);
+				optimisticUnsave(listingId);
 				await unsaveListing(listingId);
 			});
 		} else if (!savedListingIds?.size) {
@@ -64,23 +62,21 @@ export const SaveButton = ({
 				<Heart
 					className={cn(
 						"absolute right-3 top-3 size-6 text-white hover:cursor-pointer",
-						optimisticSave && "fill-red-500",
+						isSaved && "fill-red-500",
 						iconClassName,
 					)}
 					strokeWidth="1.5"
 					fill="black"
-					fillOpacity={optimisticSave ? 1 : 0.5}
+					fillOpacity={isSaved ? 1 : 0.5}
 					onClick={handleSaveClick}
 				/>
 			) : (
 				<Button variant="ghost" onClick={handleSaveClick}>
 					<Heart
-						className={cn(
-							optimisticSave && "fill-red-500 text-red-500",
-						)}
+						className={cn(isSaved && "fill-red-500 text-red-500")}
 					/>
 					<span className="underline">
-						{optimisticSave ? "Saved" : "Save"}
+						{isSaved ? "Saved" : "Save"}
 					</span>
 				</Button>
 			)}
@@ -90,8 +86,7 @@ export const SaveButton = ({
 						listingId={listingId}
 						open={createWishlistDialogOpen}
 						onOpenChange={setCreateWishlistDialogOpen}
-						onSubmit={setOptimisticSave}
-						hasSaved={optimisticSave}
+						onSubmit={optimisticSave}
 						location={location}
 					/>
 					<SaveToWishlistDialog
@@ -99,8 +94,7 @@ export const SaveButton = ({
 						open={saveToWishlistDialogOpen}
 						wishlists={wishlists ?? []}
 						onOpenChange={setSaveToWishlistDialogOpen}
-						onSubmit={setOptimisticSave}
-						hasSaved={optimisticSave}
+						onSubmit={optimisticSave}
 						onCreateNewWishlist={() => {
 							setSaveToWishlistDialogOpen(false);
 							setCreateWishlistDialogOpen(true);

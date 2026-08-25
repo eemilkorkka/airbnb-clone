@@ -12,13 +12,17 @@ import { ShareButton } from "@/components/Listing/ShareButton";
 import { getBookedDatesByListingId } from "@/api/reservations";
 import { ListingReservationProvider } from "@/context/ListingReservationContext";
 import { notFound } from "next/navigation";
-import { SaveButtonWrapper } from "@/components/Listing/SaveButtonWrapper";
 import { StickyListingHeader } from "@/components/Listing/StickyListingHeader";
 import { ReservationCalendar } from "@/components/Reservation/ReservationCalendar/ReservationCalendar";
 import { ReservationCard } from "@/components/Reservation/ReservationCard/ReservationCard";
 import { MobileListingBottomBar } from "@/components/Reservation/MobileListingBottomBar";
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
+import { SaveButton } from "@/components/Listing/SaveButton";
+import { SavedListingsProvider } from "@/context/SavedListingsContext";
+import { getOwnWishlists } from "@/api/wishlists";
+import { savedListingIdsSet } from "@/lib/listing";
+import { getSession } from "@/lib/session";
 
 export async function generateMetadata({
 	params,
@@ -43,11 +47,15 @@ export default async function ListingPage({
 }: {
 	params: Promise<{ id: string }>;
 }) {
-	const { id } = await params;
-	const [listing, bookedDates] = await Promise.all([
-		getListingById(id),
-		getBookedDatesByListingId(id),
-	]);
+	const [resolvedParams, session] = await Promise.all([params, getSession()]);
+
+	const [listing, bookedDates, savedListingIds, wishlists] =
+		await Promise.all([
+			getListingById(resolvedParams.id),
+			getBookedDatesByListingId(resolvedParams.id),
+			savedListingIdsSet(session?.access_token ?? ""),
+			getOwnWishlists(session?.access_token ?? ""),
+		]);
 
 	if (!listing) {
 		notFound();
@@ -66,10 +74,12 @@ export default async function ListingPage({
 				<h1 className="text-2xl font-semibold">{listing.title}</h1>
 				<div>
 					<ShareButton />
-					<SaveButtonWrapper
-						listingId={listing.id}
-						location={`${listing.location.city}, ${listing.location.country}`}
-					/>
+					<SavedListingsProvider
+						savedListingIds={savedListingIds}
+						wishlists={wishlists}
+					>
+						<SaveButton listingId={listing.id} />
+					</SavedListingsProvider>
 				</div>
 			</div>
 			<StickyListingHeader>
