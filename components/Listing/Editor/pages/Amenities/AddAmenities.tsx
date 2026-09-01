@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import { Toggle } from "@/components/ui/toggle";
 import { ALL_AMENITIES } from "@/constants/amenities";
-import { cn } from "@/lib/utils";
 import { useWindowSize } from "@uidotdev/usehooks";
 import { Plus } from "lucide-react";
 import { useState } from "react";
@@ -44,18 +43,12 @@ export const AddAmenities = ({
 	const isOpen = open && ADDABLE_AMENITIES.length > 0;
 
 	const amenitiesJSX = ADDABLE_AMENITIES.map((amenity) => {
-		const isSelected = selectedAmenities.includes(amenity.title as string);
-
 		return (
 			<Toggle
 				key={amenity.title}
 				variant="outline"
-				pressed={isSelected}
 				onPressedChange={() => onAmenityAdd(amenity.title)}
-				className={cn(
-					"rounded-md sm:rounded-full p-5 bg-transparent hover:bg-transparent hover:border-primary aria-pressed:bg-transparent",
-					isSelected && "border-primary bg-transparent",
-				)}
+				className="rounded-md sm:rounded-full p-5 bg-transparent hover:bg-transparent hover:border-primary aria-pressed:bg-transparent"
 			>
 				<div className="flex items-center gap-2">
 					{amenity.icon}

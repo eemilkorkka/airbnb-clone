@@ -23,6 +23,8 @@ import { SavedListingsProvider } from "@/context/SavedListingsContext";
 import { getOwnWishlists } from "@/api/wishlists";
 import { savedListingIdsSet } from "@/lib/listing";
 import { getSession } from "@/lib/session";
+import { ListingDescriptionSheet } from "@/components/Listing/ListingDescriptionSheet";
+import { AmenitiesDialog } from "@/components/Listing/AmenitiesDialog";
 
 export async function generateMetadata({
 	params,
@@ -132,12 +134,9 @@ export default async function ListingPage({
 								>
 									{listing.description}
 								</p>
-								<Button
-									variant="secondary"
-									className="md:hidden w-full p-5.5 text-md"
-								>
-									Show more
-								</Button>
+								<ListingDescriptionSheet
+									description={listing.description}
+								/>
 							</div>
 							<div className="py-6 space-y-4">
 								<h2 className="text-xl font-semibold">
@@ -145,7 +144,7 @@ export default async function ListingPage({
 								</h2>
 								<div className="grid lg:grid-cols-2">
 									{listing.amenities
-										.slice(0, 10)
+										.slice(0, 8)
 										.map((amenity) => (
 											<div
 												key={amenity}
@@ -164,13 +163,9 @@ export default async function ListingPage({
 											</div>
 										))}
 									{listing.amenities.length > 10 && (
-										<Button
-											variant="secondary"
-											className="mt-4 w-fit p-5"
-										>
-											Show all {listing.amenities.length}{" "}
-											amenities
-										</Button>
+										<AmenitiesDialog
+											amenities={listing.amenities}
+										/>
 									)}
 								</div>
 							</div>

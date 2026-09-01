@@ -22,7 +22,7 @@ export const ListingDialog = ({ listing }: { listing: Listing }) => {
 			<DialogTrigger
 				nativeButton={true}
 				render={
-					<button className="space-y-4 w-full max-w-[380px] hover:cursor-pointer">
+					<button className="space-y-4 w-full max-w-95 hover:cursor-pointer">
 						<div className="relative">
 							{coverPhoto ? (
 								<Image
