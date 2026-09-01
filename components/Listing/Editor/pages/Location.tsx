@@ -41,8 +41,11 @@ export const Location = ({ locationData }: { locationData: LocationType }) => {
 
 	return (
 		<form action={action} className="relative min-h-screen">
-			<div className="max-w-3xl mx-auto px-8">
-				<PageHeader title="Location" />
+			<div className="max-w-3xl mx-auto px-4 sm:px-8">
+				<PageHeader
+					title="Location"
+					listingId={locationData.listingId}
+				/>
 				<div className="mt-12 space-y-4">
 					<ListingMap
 						key={`${longitude},${latitude}`}

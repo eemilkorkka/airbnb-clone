@@ -57,7 +57,7 @@ export const RemoveAmenity = ({
 			<AlertDialogTrigger>
 				<CircleMinus className="size-7 hover:cursor-pointer" />
 			</AlertDialogTrigger>
-			<AlertDialogContent className="ring-0 pb-4 pt-14 min-w-lg rounded-4xl">
+			<AlertDialogContent className="ring-0 pb-4 pt-14 rounded-4xl">
 				<AlertDialogTitle className="text-xl text-center mb-6">
 					<div className="flex justify-center mb-4">{icon}</div>
 					This amenity will be removed from your listing: {amenity}

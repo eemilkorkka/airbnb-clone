@@ -101,3 +101,21 @@ export async function getBookingConfirmationByListingId(
 
 	return result;
 }
+
+export async function deleteListingById(
+	listingId: string,
+	bearerToken: string,
+): Promise<Response> {
+	const response = await fetch(`${API_URL}/listings/${listingId}`, {
+		method: "DELETE",
+		headers: {
+			Authorization: `Bearer ${bearerToken}`,
+		},
+	});
+
+	if (!response.ok) {
+		throw new Error("Failed to delete listing");
+	}
+
+	return response;
+}

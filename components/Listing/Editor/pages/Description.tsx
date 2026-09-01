@@ -26,10 +26,11 @@ export const Description = ({ description }: { description: string }) => {
 
 	return (
 		<form action={action} className="relative h-full">
-			<div className="max-w-3xl mx-auto px-8">
+			<div className="max-w-3xl mx-auto px-4 sm:px-8">
 				<PageHeader
 					title="Description"
 					description="Let guests know why they'll love staying at your place."
+					listingId={params.id as string}
 				/>
 				<div className="mt-8 space-y-1">
 					<p className="text-sm text-muted-foreground">

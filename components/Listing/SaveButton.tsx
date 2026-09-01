@@ -11,18 +11,23 @@ import { SaveToWishlistDialog } from "../Wishlist/SaveToWishlistDialog";
 import { unsaveListing } from "@/app/actions/wishlist/unsaveListing";
 import { useSavedListings } from "@/context/SavedListingsContext";
 
+interface IconProps {
+	fill?: string | undefined;
+	className?: string | undefined;
+}
+
 interface SaveButtonProps {
 	listingId: string;
 	iconOnly?: boolean;
 	location?: string;
-	iconClassName?: string;
+	iconProps?: IconProps;
 }
 
 export const SaveButton = ({
 	listingId,
 	iconOnly,
 	location,
-	iconClassName,
+	iconProps,
 }: SaveButtonProps) => {
 	const [createWishlistDialogOpen, setCreateWishlistDialogOpen] =
 		useState(false);
@@ -59,17 +64,21 @@ export const SaveButton = ({
 	return (
 		<>
 			{iconOnly ? (
-				<Heart
+				<button
 					className={cn(
-						"absolute right-3 top-3 size-6 text-white hover:cursor-pointer",
-						isSaved && "fill-red-500",
-						iconClassName,
+						"absolute right-3 top-3 text-white hover:cursor-pointer flex justify-center items-center p-1",
+						iconProps?.className,
 					)}
-					strokeWidth="1.5"
-					fill="black"
-					fillOpacity={isSaved ? 1 : 0.5}
 					onClick={handleSaveClick}
-				/>
+				>
+					<Heart
+						className={cn(isSaved && "fill-red-500")}
+						strokeWidth="1.5"
+						fill={iconProps?.fill}
+						fillOpacity={isSaved ? 1 : 0.5}
+						onClick={handleSaveClick}
+					/>
+				</button>
 			) : (
 				<Button variant="ghost" onClick={handleSaveClick}>
 					<Heart

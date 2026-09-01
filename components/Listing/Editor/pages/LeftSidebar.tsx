@@ -14,13 +14,13 @@ export const LeftSidebar = async ({ id }: { id: string }) => {
 	return (
 		<aside className="ml-0 lg:ml-8 2xl:ml-20 lg:w-120 2xl:w-140 shrink-0 border-r h-full overflow-hidden">
 			<nav className="pt-9 space-y-12 h-full flex flex-col">
-				<div className="hidden lg:flex items-center gap-8">
+				<div className="hidden sm:flex items-center gap-8 px-8 lg:px-0">
 					<ReturnBackButton href="/hosting/listings" />
 					<span className="text-3xl font-semibold text-nowrap w-full pr-18">
 						Listing editor
 					</span>
 				</div>
-				<div className="flex flex-col gap-4 px-18 pb-9 flex-1 overflow-y-auto">
+				<div className="flex flex-col gap-4 px-4 sm:px-18 pb-9 flex-1 overflow-y-auto">
 					<NavCard
 						href="/photo-tour"
 						title="Photo tour"
@@ -33,7 +33,7 @@ export const LeftSidebar = async ({ id }: { id: string }) => {
 									height={150}
 									width={150}
 									alt="Listing photo"
-									className="rounded-2xl object-cover max-h-37.5 max-w-37.5 w-full h-full"
+									className="rounded-2xl object-cover aspect-square max-h-37.5 max-w-37.5 w-full h-full"
 								/>
 								<Badge
 									variant="secondary"
@@ -47,14 +47,14 @@ export const LeftSidebar = async ({ id }: { id: string }) => {
 								height={120}
 								width={120}
 								alt="Listing photo"
-								className="absolute left-8 top-4 -rotate-5 rounded-2xl object-cover max-h-30 max-w-30 w-full h-full"
+								className="absolute left-8 top-4 -rotate-5 rounded-2xl object-cover aspect-square max-h-30 max-w-30 w-full h-full"
 							/>
 							<Image
 								src={listing.photos[2].url}
 								height={120}
 								width={120}
 								alt="Listing photo"
-								className="absolute right-8 top-4 rotate-5 rounded-2xl object-cover max-h-30 max-w-30 w-full h-full"
+								className="absolute right-8 top-4 rotate-5 rounded-2xl object-cover aspect-square max-h-30 max-w-30 w-full h-full"
 							/>
 						</div>
 					</NavCard>

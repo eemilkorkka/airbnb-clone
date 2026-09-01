@@ -50,9 +50,12 @@ export const PhotoTour = ({ photos }: { photos: ListingPhoto[] }) => {
 
 	return (
 		<form action={addPhotosActionTrigger} className="relative">
-			<div className="max-w-3xl mx-auto pb-40 px-8">
+			<div className="max-w-3xl mx-auto pb-8 sm:pb-30 px-4 sm:px-8">
 				<div className="flex items-center justify-between">
-					<PageHeader title="Photo tour" />
+					<PageHeader
+						title="Photo tour"
+						listingId={params.id as string}
+					/>
 					<AddPhotos
 						uploadState={state}
 						uploadPending={pending}

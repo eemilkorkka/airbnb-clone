@@ -2,6 +2,8 @@ import { Header } from "@/components/Header/Header";
 import { HostingNav } from "@/components/Hosting/HostingNav";
 import { DetailsPageWrapper } from "@/components/Listing/Editor/DetailsPageWrapper";
 import { LeftSidebar } from "@/components/Listing/Editor/pages/LeftSidebar";
+import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
+import { DeleteListingButton } from "@/components/Listing/Editor/DeleteListingButton";
 
 export default async function DetailsPage({
 	params,
@@ -16,7 +18,14 @@ export default async function DetailsPage({
 				<Header>
 					<HostingNav />
 				</Header>
-				<div className="flex h-[calc(100vh-100px)] overflow-hidden">
+				<div className="flex flex-col sm:h-[calc(100vh-100px)] overflow-hidden">
+					<div className="px-4 py-8 flex sm:hidden items-center justify-between">
+						<ReturnBackButton href="/hosting/listings" />
+						<h1 className="text-lg font-semibold">
+							Listing editor
+						</h1>
+						<DeleteListingButton listingId={id} />
+					</div>
 					<section className="w-full overflow-y-auto">
 						<LeftSidebar id={id} />
 					</section>

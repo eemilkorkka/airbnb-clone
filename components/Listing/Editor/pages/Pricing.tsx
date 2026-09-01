@@ -41,10 +41,11 @@ export const Pricing = ({
 
 	return (
 		<form action={action} className="relative h-full">
-			<div className="max-w-3xl mx-auto px-8">
+			<div className="max-w-3xl mx-auto px-4 sm:px-8">
 				<PageHeader
 					title="Pricing"
 					description="Modify the price of your listing based on if it's a weekday or weekend."
+					listingId={params.id as string}
 				/>
 				<div className="mt-12 space-y-6">
 					<SetPrice

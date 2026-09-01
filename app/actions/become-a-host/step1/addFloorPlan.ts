@@ -16,7 +16,7 @@ export default async function addFloorPlan(
 	const beds = data.get("beds") as string;
 	const bathrooms = data.get("bathrooms") as string;
 
-	const guestsNumber = Number(guests.replace("+", ""));
+	const guestsNumber = Number(guests?.replace("+", "") ?? 0);
 
 	const [claimsData, session] = await Promise.all([
 		getClaims(),

@@ -109,7 +109,6 @@ export default async function WishlistPage({
 											closeButton={true}
 										>
 											<ListingMapPopup
-												wishlistId={wishlist.id}
 												listing={listing}
 											/>
 										</MarkerPopup>

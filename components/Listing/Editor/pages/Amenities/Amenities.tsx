@@ -36,10 +36,11 @@ export const Amenities = ({ amenities }: { amenities: string[] }) => {
 
 	return (
 		<form className="relative min-h-screen" action={action}>
-			<div className="max-w-3xl mx-auto px-8 pb-30">
+			<div className="max-w-3xl mx-auto px-4 sm:px-8 pb-8 sm:pb-30">
 				<PageHeader
 					title="Amenities"
 					description="You’ve added these to your listing so far."
+					listingId={params.id as string}
 				>
 					<div className="flex items-center gap-2 ml-auto">
 						<Button

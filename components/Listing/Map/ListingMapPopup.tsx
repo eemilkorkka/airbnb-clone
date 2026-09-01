@@ -1,7 +1,5 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-
 import {
 	Carousel,
 	CarouselContent,
@@ -10,42 +8,19 @@ import {
 	CarouselPrevious,
 } from "@/components/ui/carousel";
 
+import { Listing } from "@/types/Listing";
+import Image from "next/image";
+import { SaveButton } from "../SaveButton";
+import { cn } from "@/lib/utils";
 import { useSavedListings } from "@/context/SavedListingsContext";
 
-import { Listing } from "@/types/Listing";
-import { Heart } from "lucide-react";
-import Image from "next/image";
-import { cn } from "@/lib/utils";
-import { startTransition } from "react";
-import { unsaveListing } from "@/app/actions/wishlist/unsaveListing";
-import { saveListing } from "@/app/actions/wishlist/saveListing";
-
 interface ListingMapPopupProps {
-	wishlistId: string;
 	listing: Listing;
 }
 
-export const ListingMapPopup = ({
-	wishlistId,
-	listing,
-}: ListingMapPopupProps) => {
-	const { savedListingIds, optimisticSave, optimisticUnsave } =
-		useSavedListings();
+export const ListingMapPopup = ({ listing }: ListingMapPopupProps) => {
+	const { savedListingIds } = useSavedListings();
 	const isSaved = savedListingIds?.has(listing.id);
-
-	const handleSaveClick = async () => {
-		if (isSaved) {
-			startTransition(async () => {
-				optimisticUnsave(listing.id);
-				await unsaveListing(listing.id);
-			});
-		} else {
-			startTransition(async () => {
-				optimisticSave(listing.id);
-				await saveListing(wishlistId, listing.id);
-			});
-		}
-	};
 
 	return (
 		<div className="relative">
@@ -63,20 +38,18 @@ export const ListingMapPopup = ({
 							/>
 						</CarouselItem>
 					))}
-					<Button
-						variant="secondary"
-						size="icon-lg"
-						className="absolute top-2.5 right-14 rounded-full hover:bg-background"
-						onClick={handleSaveClick}
-					>
-						<Heart
-							className={cn(
-								"size-4.5",
-								isSaved && "fill-current text-red-500",
-							)}
-						/>
-					</Button>
 				</CarouselContent>
+				<SaveButton
+					listingId={listing.id}
+					iconOnly={true}
+					iconProps={{
+						className: cn(
+							"right-14 bg-background rounded-full",
+							isSaved ? "" : "text-black",
+						),
+						fill: "none",
+					}}
+				/>
 				<CarouselNext className="right-4" />
 				<CarouselPrevious className="left-4" />
 			</Carousel>

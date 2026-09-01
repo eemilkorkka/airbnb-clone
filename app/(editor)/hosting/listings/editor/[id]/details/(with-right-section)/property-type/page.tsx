@@ -23,6 +23,8 @@ export default async function EditPropertyTypePage({
 				key={`${listing.structure}-${listing.privacyType}`}
 				structure={listing.structure}
 				privacyType={listing.privacyType}
+				beds={listing.beds}
+				bathrooms={listing.bathrooms}
 			/>
 		</div>
 	);

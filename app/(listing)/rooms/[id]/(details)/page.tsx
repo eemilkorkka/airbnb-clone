@@ -93,7 +93,7 @@ export default async function ListingPage({
 					<div className="md:flex-2">
 						<div className="divide-y">
 							<div className="flex flex-col items-center md:items-start py-6 md:pt-0">
-								<h1 className="md:hidden text-2xl font-semibold">
+								<h1 className="md:hidden text-center  text-2xl font-semibold">
 									{listing.title}
 								</h1>
 								<div className="flex flex-col items-center mt-2 md:items-start">
@@ -125,12 +125,20 @@ export default async function ListingPage({
 									</p>
 								</div>
 							</div>
-							<p
-								id="amenities-section"
-								className="py-6 whitespace-pre-line"
-							>
-								{listing.description}
-							</p>
+							<div className="py-6 space-y-4">
+								<p
+									id="amenities-section"
+									className="whitespace-pre-line line-clamp-8 md:line-clamp-none"
+								>
+									{listing.description}
+								</p>
+								<Button
+									variant="secondary"
+									className="md:hidden w-full p-5.5 text-md"
+								>
+									Show more
+								</Button>
+							</div>
 							<div className="py-6 space-y-4">
 								<h2 className="text-xl font-semibold">
 									What this place offers

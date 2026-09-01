@@ -55,7 +55,7 @@ export const PhotosGrid = ({ photos, setExistingPhotos }: PhotosGridProps) => {
 		};
 
 	return (
-		<div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+		<div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-x-4 mt-8">
 			{photos.map((photo, index) => (
 				<PhotosGridItem
 					key={photo.url}

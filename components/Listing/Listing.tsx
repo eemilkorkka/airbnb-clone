@@ -32,6 +32,7 @@ export const Listing = ({ listing, rating }: ListingProps) => {
 						listingId={listing.id}
 						location={`${listing.location.city}, ${listing.location.country}`}
 						iconOnly={true}
+						iconProps={{ fill: "black" }}
 					/>
 				</div>
 				<div>
