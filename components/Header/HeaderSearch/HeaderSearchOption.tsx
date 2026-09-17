@@ -33,7 +33,7 @@ export const HeaderSearchOption = ({
 		<div
 			ref={ref}
 			className={cn(
-				"relative rounded-full py-2.5 hover:cursor-pointer flex-1 grow z-20",
+				"relative rounded-full py-2.5 hover:cursor-pointer flex-1 z-20",
 				isMinimized
 					? "flex justify-center items-center px-2 h-11"
 					: "px-8",

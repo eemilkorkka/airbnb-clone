@@ -1,6 +1,6 @@
 "use client";
 
-import { useWindowScroll } from "@uidotdev/usehooks";
+import { Params } from "next/dist/server/request/params";
 import { useParams, usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 
@@ -8,9 +8,8 @@ interface HeaderContextType {
 	isMinimized: boolean;
 	setIsMinimized: React.Dispatch<React.SetStateAction<boolean>>;
 	scrollY: number;
-	isListingPage?: boolean;
-	isSearchPage?: boolean;
 	pathname: string;
+	params: Params;
 }
 
 const HeaderContext = createContext<HeaderContextType | undefined>(undefined);
@@ -27,45 +26,43 @@ export const useHeaderContext = () => {
 	return context;
 };
 
-export const HeaderProviderWrapper = ({
-	children,
-}: {
-	children: React.ReactNode;
-}) => {
+export const HeaderProvider = ({ children }: { children: React.ReactNode }) => {
+	const params = useParams();
 	const pathname = usePathname();
 
-	return (
-		<HeaderProvider key={pathname} pathname={pathname}>
-			{children}
-		</HeaderProvider>
-	);
-};
+	// const isListingPage = pathname === `/rooms/${params.id}`;
+	// const isSearchPage = pathname.startsWith("/search");
+	const [windowScrollY, setWindowScrollY] = useState(0);
 
-const HeaderProvider = ({
-	children,
-	pathname,
-}: {
-	children: React.ReactNode;
-	pathname: string;
-}) => {
-	const params = useParams();
+	useEffect(() => {
+		let ticking = false;
 
-	const isListingPage = pathname === `/rooms/${params.id}`;
-	const isSearchPage = pathname.startsWith("/search");
-	const [{ y: windowScrollY }] = useWindowScroll();
+		const handleScroll = () => {
+			if (ticking) return;
+
+			ticking = true;
+
+			requestAnimationFrame(() => {
+				setWindowScrollY(window.scrollY);
+				ticking = false;
+			});
+		};
+
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		handleScroll();
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, []);
+
 	const scrollY = windowScrollY ?? 0;
-	const [isMinimized, setIsMinimized] = useState(
-		isListingPage || isSearchPage,
-	);
+	const [isMinimized, setIsMinimized] = useState(pathname !== "/");
 
 	return (
 		<HeaderContext.Provider
 			value={{
 				isMinimized,
 				setIsMinimized,
-				isListingPage,
-				isSearchPage,
 				pathname,
+				params,
 				scrollY,
 			}}
 		>

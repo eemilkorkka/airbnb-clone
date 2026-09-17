@@ -8,21 +8,17 @@ import { HeaderOverlay } from "./HeaderOverlay";
 
 export type TabId = "first" | "second" | "third" | null;
 
-// TODO: fix scroll jankiness
-
 export const HeaderSearchContainer = () => {
 	const [activeTabId, setActiveTabId] = useState<TabId>(null);
 	const [activeTabEl, setActiveTabEl] = useState<HTMLDivElement | null>(null);
 	const [hoveredOption, setHoveredOption] = useState<TabId>(null);
 
-	const {
-		isMinimized,
-		setIsMinimized,
-		scrollY,
-		isListingPage,
-		isSearchPage,
-		pathname,
-	} = useHeaderContext();
+	const { isMinimized, setIsMinimized, pathname, params, scrollY } =
+		useHeaderContext();
+
+	const isListingPage = pathname === `/rooms/${params.id}`;
+	const isSearchPage = pathname.startsWith("/search");
+	const isUserPage = pathname.startsWith("/users");
 
 	const activeTabIdRef = useRef<TabId>(null);
 	const containerRef = useRef<HTMLDivElement>(null);
@@ -62,18 +58,26 @@ export const HeaderSearchContainer = () => {
 			activeTabIdRef.current = null;
 			setActiveTabId(null);
 			setActiveTabEl(null);
-			setIsMinimized(isListingPage || isSearchPage || scrollY > 0);
 		};
 
 		document.addEventListener("mousedown", handleOutsideClick);
 		return () =>
 			document.removeEventListener("mousedown", handleOutsideClick);
-	}, [isListingPage, isSearchPage, setIsMinimized, scrollY]);
+	}, [isListingPage, isSearchPage]);
 
 	useEffect(() => {
-		if (isListingPage || isSearchPage) return;
-		setIsMinimized(scrollY > 0 && !activeTabIdRef.current);
-	}, [isListingPage, isSearchPage, setIsMinimized, scrollY]);
+		const MINIMIZE_AT = 30; // px scrolled down before minimizing
+		const EXPAND_AT = 8; // px scrolled up before expanding again
+
+		if (isListingPage || isSearchPage || isUserPage) return;
+
+		setIsMinimized((prev) => {
+			if (activeTabIdRef.current) return false;
+			if (!prev && scrollY > MINIMIZE_AT) return true;
+			if (prev && scrollY < EXPAND_AT) return false;
+			return prev;
+		});
+	}, [isListingPage, isSearchPage, isUserPage, scrollY]);
 
 	if (pathname !== "/" && !isSearchPage && !isListingPage) return null;
 
@@ -83,7 +87,7 @@ export const HeaderSearchContainer = () => {
 			className={cn(
 				"hidden sm:flex w-full items-center rounded-full border relative left-1/2 -translate-x-1/2 transition-all duration-400 ease-in-out",
 				isMinimized
-					? "min-w-100 max-w-112.5 hover:shadow-lg -mt-21 md:-mt-19"
+					? "min-w-100 max-w-112.5 hover:shadow-lg -translate-y-21 md:-translate-y-19"
 					: "max-w-3xl",
 				activeTabId ? "bg-neutral-200" : "shadow-md",
 			)}
