@@ -3,9 +3,8 @@ import { Logo } from "./Logo";
 import { HamburgerPopover } from "./HamburgerPopover";
 import { HostingToggle } from "./HostingToggle";
 import { getClaims } from "@/lib/claims";
-import { cn } from "@/lib/utils";
 import { Categories } from "./Categories";
-import { HeaderProviderWrapper } from "@/context/HeaderContext";
+import { HeaderContainer } from "./HeaderWrapper";
 
 interface HeaderProps {
 	children?: React.ReactNode;
@@ -16,24 +15,17 @@ export const Header = async ({ children, className }: HeaderProps) => {
 	const claimsData = await getClaims();
 
 	return (
-		<HeaderProviderWrapper>
-			<header
-				className={cn(
-					"hidden sm:flex flex-col gap-8 sticky top-0 px-6 md:px-12 py-7 bg-neutral-50 shadow-sm z-50",
-					className,
-				)}
-			>
-				<div className="flex items-center justify-between">
-					<Logo />
-					<Categories />
-					<div className="flex gap-2 items-center">
-						<HostingToggle isLoggedIn={!!claimsData?.claims} />
-						{claimsData?.claims && <OwnAvatar />}
-						<HamburgerPopover isLoggedIn={!!claimsData?.claims} />
-					</div>
+		<HeaderContainer className={className}>
+			<div className="flex items-center justify-between">
+				<Logo />
+				<Categories />
+				<div className="flex gap-2 items-center">
+					<HostingToggle isLoggedIn={!!claimsData?.claims} />
+					{claimsData?.claims && <OwnAvatar />}
+					<HamburgerPopover isLoggedIn={!!claimsData?.claims} />
 				</div>
-				{children}
-			</header>
-		</HeaderProviderWrapper>
+			</div>
+			{children}
+		</HeaderContainer>
 	);
 };
