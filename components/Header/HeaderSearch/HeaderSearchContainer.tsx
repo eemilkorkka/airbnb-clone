@@ -5,17 +5,15 @@ import { HeaderSearch } from "./HeaderSearch";
 import { cn } from "@/lib/utils";
 import { useHeaderContext } from "@/context/HeaderContext";
 import { HeaderOverlay } from "./HeaderOverlay";
-import { useParams } from "next/navigation";
 
 export type TabId = "first" | "second" | "third" | null;
 
 export const HeaderSearchContainer = () => {
-	const params = useParams();
 	const [activeTabId, setActiveTabId] = useState<TabId>(null);
 	const [activeTabEl, setActiveTabEl] = useState<HTMLDivElement | null>(null);
 	const [hoveredOption, setHoveredOption] = useState<TabId>(null);
 
-	const { isMinimized, setIsMinimized, pathname, scrollY } =
+	const { isMinimized, setIsMinimized, pathname, params, scrollY } =
 		useHeaderContext();
 
 	const isListingPage = pathname === `/rooms/${params.id}`;

@@ -1,5 +1,6 @@
 "use client";
 
+import { Params } from "next/dist/server/request/params";
 import { useParams, usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 
@@ -8,6 +9,7 @@ interface HeaderContextType {
 	setIsMinimized: React.Dispatch<React.SetStateAction<boolean>>;
 	scrollY: number;
 	pathname: string;
+	params: Params;
 }
 
 const HeaderContext = createContext<HeaderContextType | undefined>(undefined);
@@ -60,6 +62,7 @@ export const HeaderProvider = ({ children }: { children: React.ReactNode }) => {
 				isMinimized,
 				setIsMinimized,
 				pathname,
+				params,
 				scrollY,
 			}}
 		>

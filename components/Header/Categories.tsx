@@ -40,8 +40,9 @@ export const Categories = () => {
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [underlinePos, setUnderLinePos] = useState({ left: 0, width: 0 });
 	const isMounted = useIsMounted();
-	const { isMinimized, isListingPage, pathname } = useHeaderContext();
+	const { isMinimized, pathname, params } = useHeaderContext();
 
+	const isListingPage = pathname === `/rooms/${params.id}`;
 	const show = isListingPage || pathname === "/";
 
 	useEffect(() => {
