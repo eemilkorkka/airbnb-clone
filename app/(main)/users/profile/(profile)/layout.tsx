@@ -3,6 +3,11 @@ import { OwnAvatar } from "@/components/User/OwnAvatar";
 import Image from "next/image";
 import briefcase from "../../../../../public/airbnb/briefcase.avif";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 export default function OwnProfileLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {

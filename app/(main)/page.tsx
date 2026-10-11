@@ -1,12 +1,17 @@
 import { getListings } from "@/api/listings";
-import { Metadata } from "next";
 import { Suspense } from "react";
+import { Metadata } from "next";
 import { ListingsContainer } from "@/components/Listing/ListingsContainer";
 import { addDays } from "date-fns";
 import {
 	ListingsRow,
 	ListingsRowSkeleton,
 } from "@/components/Listing/ListingsRow/ListingsRow";
+
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
 
 export const metadata: Metadata = {
 	description:
