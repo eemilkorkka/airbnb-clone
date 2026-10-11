@@ -10,9 +10,7 @@ import { createClient } from "@/lib/supabase/server-client";
 import { getClaims } from "@/lib/claims";
 import { ListingPhoto } from "@/types/Photo";
 
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+// instant = false: kept intentionally because this layout reads authenticated session and storage data.
 export const instant = false;
 
 export default async function CreateListingLayout({

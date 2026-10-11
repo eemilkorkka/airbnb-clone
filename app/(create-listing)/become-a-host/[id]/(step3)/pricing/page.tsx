@@ -2,9 +2,7 @@ import { PricingForm } from "@/components/CreateListing/Step3/PricingForm";
 import { requireUser } from "@/lib/claims";
 import { ViewTransition } from "react";
 
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+// instant = false: kept intentionally because this route requires authentication before rendering.
 export const instant = false;
 
 export default async function PricingPage() {
