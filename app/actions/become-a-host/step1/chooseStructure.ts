@@ -54,6 +54,7 @@ export default async function chooseStructure(
 
 	revalidateTag(`listing-${listingId}`, "max");
 	revalidatePath(`/become-a-host/${listingId}/structure`);
+	revalidateTag("own-listings", "max");
 
 	return {
 		success: true,

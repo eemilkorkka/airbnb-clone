@@ -52,6 +52,7 @@ export default async function addPrices(
 
 	revalidateTag(`listing-${listingId}`, "max");
 	revalidatePath(`/become-a-host/${listingId}/pricing`);
+	revalidateTag("own-listings", "max");
 
 	return { success: true, redirectUrl: `/hosting/listings` };
 }

@@ -16,6 +16,7 @@ import { useFormStateRedirect } from "@/hooks/useFormStateRedirect";
 import { NextStepButton } from "../../NextStepButton";
 import { CREATE_LISTING_FORM_ID } from "@/constants/create-listing";
 import { PhotosGrid } from "./PhotosGrid/PhotosGrid";
+import { useCallback } from "react";
 
 export const Photos = () => {
 	const {
@@ -41,6 +42,11 @@ export const Photos = () => {
 		useActionState(addPhotosAction, initialState);
 	useFormStateRedirect(addPhotosState);
 
+	const onUploadSuccess = useCallback(
+		() => handleUploadSuccess(state),
+		[handleUploadSuccess, state],
+	);
+
 	return existingPhotos.length === 0 ? (
 		<>
 			<div className="space-y-2">
@@ -61,6 +67,7 @@ export const Photos = () => {
 						newPhotos={newPhotos}
 						setNewPhotos={setNewPhotos}
 						uploadAction={action}
+						onSuccess={onUploadSuccess}
 					/>
 				</CardContent>
 			</Card>
@@ -83,7 +90,7 @@ export const Photos = () => {
 					uploadAction={action}
 					newPhotos={newPhotos}
 					setNewPhotos={setNewPhotos}
-					onSuccess={() => handleUploadSuccess(state)}
+					onSuccess={onUploadSuccess}
 				>
 					<Button className="bg-muted-foreground/10 rounded-full size-10">
 						<PlusIcon color="black" className="size-5" />
@@ -92,7 +99,6 @@ export const Photos = () => {
 			</div>
 			<form action={addPhotosActionTrigger} id={CREATE_LISTING_FORM_ID}>
 				<PhotosGrid
-					key={existingPhotos.map((p) => p.url).join()}
 					photos={existingPhotos}
 					setExistingPhotos={setExistingPhotos}
 				/>

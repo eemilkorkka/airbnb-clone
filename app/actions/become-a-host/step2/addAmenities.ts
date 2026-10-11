@@ -46,6 +46,7 @@ export default async function addAmenities(
 
 	revalidateTag(`listing-${listingId}`, "max");
 	revalidatePath(`/become-a-host/${listingId}/amenities`);
+	revalidateTag("own-listings", "max");
 
 	return { success: true, redirectUrl: `/become-a-host/${listingId}/photos` };
 }

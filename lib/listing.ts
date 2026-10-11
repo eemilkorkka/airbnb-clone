@@ -49,9 +49,9 @@ export const getListingCreationStep = (listing: Listing) => {
 
 	if (!listing.amenities || !listing.amenities.length) return "amenities";
 
-	if (!listing.description) return "description";
+	if (!listing.photos || !listing.photos.length) return "photos";
 
-	if (!listing.photos || !listing.photos.length) return "photo-tour";
+	if (!listing.description) return "description";
 
 	if (!listing.title) return "title";
 

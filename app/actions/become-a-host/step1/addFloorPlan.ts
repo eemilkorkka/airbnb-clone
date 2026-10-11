@@ -67,6 +67,7 @@ export default async function addFloorPlan(
 
 	revalidateTag(`listing-${listingId}`, "max");
 	revalidatePath(`/become-a-host/${listingId}/floor-plan`);
+	revalidateTag("own-listings", "max");
 
 	return {
 		success: true,

@@ -25,6 +25,8 @@ export default async function uploadPhotos(
 	const supabase = createClient(cookieStore);
 	const photos = data.getAll("photos-upload") as File[];
 
+	console.log(photos.length);
+
 	try {
 		const uploadedPhotoUrls = await Promise.allSettled(
 			photos.map(async (photo) => {

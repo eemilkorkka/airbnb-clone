@@ -1,15 +1,12 @@
-import { Listing } from "@/components/Listing/Listing";
 import { getListings } from "@/api/listings";
-import { CarouselItem } from "@/components/ui/carousel";
 import { Metadata } from "next";
 import { Suspense } from "react";
-
+import { ListingsContainer } from "@/components/Listing/ListingsContainer";
+import { addDays } from "date-fns";
 import {
 	ListingsRow,
 	ListingsRowSkeleton,
 } from "@/components/Listing/ListingsRow/ListingsRow";
-
-import { ListingsContainer } from "@/components/Listing/ListingsContainer";
 
 export const metadata: Metadata = {
 	description:
@@ -18,12 +15,14 @@ export const metadata: Metadata = {
 
 export default function Home() {
 	return (
-		<div className="page-container">
+		<div className="page-container sm:mt-45">
 			<ListingsContainer>
-				<div className="space-y-4">
-					<Suspense fallback={<ListingsRowSkeleton />}>
-						<AvailableListingsForSimilarDates />
-					</Suspense>
+				<div className="space-y-6">
+					<div className="space-y-4">
+						<Suspense fallback={<ListingsRowSkeleton />}>
+							<AvailableListingsForSimilarDates />
+						</Suspense>
+					</div>
 				</div>
 			</ListingsContainer>
 		</div>
@@ -31,18 +30,13 @@ export default function Home() {
 }
 
 async function AvailableListingsForSimilarDates() {
-	const listings = await getListings();
+	const listings = await getListings(
+		`checkIn=${new Date().toISOString().split("T")[0]}
+		&checkOut=${addDays(new Date(), 3).toISOString().split("T")[0]}
+		&limit=7`,
+	);
 
 	return (
-		<ListingsRow title="Available for similar dates">
-			{listings.map((listing) => (
-				<CarouselItem
-					key={`${listing.id}`}
-					className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6 2xl:basis-1/7"
-				>
-					<Listing listing={listing} rating="4.76" />
-				</CarouselItem>
-			))}
-		</ListingsRow>
+		<ListingsRow title="Available for similar dates" listings={listings} />
 	);
 }

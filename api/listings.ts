@@ -3,8 +3,8 @@ import { BookingConfirmationDTO, Listing } from "@/types/Listing";
 import { PatchDocument } from "@/types/PatchDocument";
 import { ListingPhoto } from "@/types/Photo";
 
-export async function getListings(): Promise<Listing[]> {
-	const response = await fetch(`${API_URL}/listings`, {
+export async function getListings(query?: string): Promise<Listing[]> {
+	const response = await fetch(`${API_URL}/listings?${query}`, {
 		next: { tags: ["listings"] },
 	});
 

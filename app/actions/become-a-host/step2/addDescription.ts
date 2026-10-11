@@ -49,6 +49,7 @@ export default async function addDescription(
 
 	revalidateTag(`listing-${listingId}`, "max");
 	revalidatePath(`/become-a-host/${listingId}/description`);
+	revalidateTag("own-listings", "max");
 
 	return {
 		success: true,

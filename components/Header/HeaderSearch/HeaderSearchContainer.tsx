@@ -18,7 +18,6 @@ export const HeaderSearchContainer = () => {
 
 	const isListingPage = pathname === `/rooms/${params.id}`;
 	const isSearchPage = pathname.startsWith("/search");
-	const isUserPage = pathname.startsWith("/users");
 
 	const activeTabIdRef = useRef<TabId>(null);
 	const containerRef = useRef<HTMLDivElement>(null);
@@ -69,7 +68,7 @@ export const HeaderSearchContainer = () => {
 		const MINIMIZE_AT = 30; // px scrolled down before minimizing
 		const EXPAND_AT = 8; // px scrolled up before expanding again
 
-		if (isListingPage || isSearchPage || isUserPage) return;
+		if (pathname !== "/") return;
 
 		setIsMinimized((prev) => {
 			if (activeTabIdRef.current) return false;
@@ -77,7 +76,7 @@ export const HeaderSearchContainer = () => {
 			if (prev && scrollY < EXPAND_AT) return false;
 			return prev;
 		});
-	}, [isListingPage, isSearchPage, isUserPage, scrollY]);
+	}, [pathname, isListingPage, isSearchPage, scrollY]);
 
 	if (pathname !== "/" && !isSearchPage && !isListingPage) return null;
 

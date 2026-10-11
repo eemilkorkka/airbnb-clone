@@ -6,14 +6,17 @@ import { OwnAvatar } from "@/components/User/OwnAvatar";
 import { Heart, Search } from "lucide-react";
 import { LogoIcon } from "@/components/Header/Logo";
 import { Tab } from "@/components/ui/custom/Mobile/Tab";
+import { getClaims } from "@/lib/claims";
 
-export default function MainLayout({
+export default async function MainLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+	const claimsData = await getClaims();
+
 	return (
-		<div>
+		<div className="sm:mt-25">
 			<Header>
 				<HeaderSearchContainer />
 			</Header>
@@ -30,13 +33,23 @@ export default function MainLayout({
 					href="/wishlists"
 					icon={<Heart className="size-6" />}
 				/>
-				<Tab title="Trips" href="/trips" icon={<LogoIcon />} />
-				<Tab
-					title="Profile"
-					href="/users/profile"
-					icon={<OwnAvatar size="sm" useLink={false} />}
-					activeIconClassName="ring-2 ring-rose-600 rounded-full p-px"
-				/>
+				{claimsData?.claims && (
+					<Tab title="Trips" href="/trips" icon={<LogoIcon />} />
+				)}
+				{claimsData?.claims ? (
+					<Tab
+						title="Profile"
+						href="/users/profile"
+						icon={<OwnAvatar size="sm" useLink={false} />}
+						activeIconClassName="ring-2 ring-rose-600 rounded-full p-px"
+					/>
+				) : (
+					<Tab
+						title="Log in"
+						href="/login"
+						icon={<OwnAvatar size="sm" useLink={false} />}
+					/>
+				)}
 			</MobileTabs>
 		</div>
 	);

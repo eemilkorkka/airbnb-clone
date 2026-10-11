@@ -54,6 +54,7 @@ export default async function choosePrivacyType(
 
 	revalidateTag(`listing-${listingId}`, "max");
 	revalidatePath(`/become-a-host/${listingId}/privacy-type`);
+	revalidateTag("own-listings", "max");
 
 	return {
 		success: true,

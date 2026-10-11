@@ -1,7 +1,5 @@
-import { TabProps } from "./Tab";
-
 interface MobileTabsProps {
-	children: Array<React.ReactElement<TabProps>>;
+	children: React.ReactNode;
 }
 
 export const MobileTabs = ({ children }: MobileTabsProps) => {

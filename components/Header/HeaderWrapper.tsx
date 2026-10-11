@@ -2,9 +2,11 @@
 
 import { HeaderProvider, useHeaderContext } from "@/context/HeaderContext";
 import { cn } from "@/lib/utils";
+import { usePathname } from "next/navigation";
 
 const HeaderWrapper = ({ children }: { children: React.ReactNode }) => {
-	return <HeaderProvider>{children}</HeaderProvider>;
+	const pathname = usePathname();
+	return <HeaderProvider key={pathname}>{children}</HeaderProvider>;
 };
 
 export const HeaderContainer = ({

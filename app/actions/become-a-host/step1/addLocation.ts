@@ -54,6 +54,7 @@ export default async function addLocation(
 
 	revalidateTag(`listing-${listingId}`, "max");
 	revalidatePath(`/become-a-host/${listingId}/location`);
+	revalidateTag("own-listings", "max");
 
 	return {
 		success: true,
