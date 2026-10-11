@@ -11,6 +11,7 @@ import { Metadata } from "next";
 import { ShareButton } from "@/components/Listing/ShareButton";
 import { getBookedDatesByListingId } from "@/api/reservations";
 import { ListingReservationProvider } from "@/context/ListingReservationContext";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { notFound } from "next/navigation";
 import { StickyListingHeader } from "@/components/Listing/StickyListingHeader";
 import { ReservationCalendar } from "@/components/Reservation/ReservationCalendar/ReservationCalendar";
@@ -92,10 +93,11 @@ export default async function ListingPage({
 			<StickyListingHeader>
 				<PhotoGrid photos={listing.photos} />
 			</StickyListingHeader>
-			<ListingReservationProvider
-				listing={listing}
-				bookedDates={bookedDates}
-			>
+			<NuqsAdapter>
+				<ListingReservationProvider
+					listing={listing}
+					bookedDates={bookedDates}
+				>
 				<div className="relative z-50 flex px-6 md:z-0 md:px-0 -mt-20 md:mt-0 bg-background rounded-t-3xl md:rounded-none md:bg-transparent">
 					<div className="md:flex-2">
 						<div className="divide-y">
@@ -188,7 +190,8 @@ export default async function ListingPage({
 						<MobileListingBottomBar />
 					</Suspense>
 				</div>
-			</ListingReservationProvider>
+				</ListingReservationProvider>
+			</NuqsAdapter>
 			<div className="px-6 md:px-0">
 				<Separator className="my-2" />
 			</div>

@@ -8,11 +8,6 @@ import {
 	ListingsRowSkeleton,
 } from "@/components/Listing/ListingsRow/ListingsRow";
 
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
-
 export const metadata: Metadata = {
 	description:
 		"Welcome to Airbnb Clone, your go-to platform for booking unique accommodations around the world.",
@@ -21,15 +16,17 @@ export const metadata: Metadata = {
 export default function Home() {
 	return (
 		<div className="page-container sm:mt-45">
-			<ListingsContainer>
-				<div className="space-y-6">
-					<div className="space-y-4">
-						<Suspense fallback={<ListingsRowSkeleton />}>
-							<AvailableListingsForSimilarDates />
-						</Suspense>
+			<Suspense fallback={<ListingsRowSkeleton />}>
+				<ListingsContainer>
+					<div className="space-y-6">
+						<div className="space-y-4">
+							<Suspense fallback={<ListingsRowSkeleton />}>
+								<AvailableListingsForSimilarDates />
+							</Suspense>
+						</div>
 					</div>
-				</div>
-			</ListingsContainer>
+				</ListingsContainer>
+			</Suspense>
 		</div>
 	);
 }
