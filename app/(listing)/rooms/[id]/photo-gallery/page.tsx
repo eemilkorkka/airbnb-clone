@@ -3,11 +3,7 @@ import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
 import { GalleryPhotoBlur } from "@/components/Listing/Gallery/GalleryPhotoBlur";
 import { Metadata } from "next";
 import { ListingPhoto } from "@/types/Photo";
-
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
+import { Suspense } from "react";
 
 export async function generateMetadata({
 	params,
@@ -23,7 +19,19 @@ export async function generateMetadata({
 	};
 }
 
-export default async function PhotoGalleryPage({
+export default function PhotoGalleryPage({
+	params,
+}: {
+	params: Promise<{ id: string }>;
+}) {
+	return (
+		<Suspense fallback={null}>
+			<PhotoGalleryContent params={params} />
+		</Suspense>
+	);
+}
+
+async function PhotoGalleryContent({
 	params,
 }: {
 	params: Promise<{ id: string }>;
