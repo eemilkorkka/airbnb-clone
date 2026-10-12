@@ -1,6 +1,6 @@
 import { getListings } from "@/api/listings";
-import { Metadata } from "next";
 import { Suspense } from "react";
+import { Metadata } from "next";
 import { ListingsContainer } from "@/components/Listing/ListingsContainer";
 import { addDays } from "date-fns";
 import {
@@ -16,15 +16,15 @@ export const metadata: Metadata = {
 export default function Home() {
 	return (
 		<div className="page-container sm:mt-45">
-			<ListingsContainer>
-				<div className="space-y-6">
-					<div className="space-y-4">
-						<Suspense fallback={<ListingsRowSkeleton />}>
+			<Suspense fallback={<ListingsRowSkeleton />}>
+				<ListingsContainer>
+					<div className="space-y-6">
+						<div className="space-y-4">
 							<AvailableListingsForSimilarDates />
-						</Suspense>
+						</div>
 					</div>
-				</div>
-			</ListingsContainer>
+				</ListingsContainer>
+			</Suspense>
 		</div>
 	);
 }

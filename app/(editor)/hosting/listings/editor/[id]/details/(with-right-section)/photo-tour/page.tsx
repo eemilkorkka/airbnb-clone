@@ -4,6 +4,9 @@ import { requireUser } from "@/lib/claims";
 import { ListingPhoto } from "@/types/Photo";
 import { Metadata } from "next";
 
+// instant = false: kept intentionally because this route requires authentication before rendering.
+export const instant = false;
+
 export const metadata: Metadata = {
 	title: "Photo tour",
 };

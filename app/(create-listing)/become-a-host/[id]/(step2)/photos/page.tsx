@@ -3,6 +3,9 @@ import { Metadata } from "next";
 import { Photos } from "@/components/CreateListing/Step2/Photos/Photos";
 import { requireUser } from "@/lib/claims";
 
+// instant = false: kept intentionally because this route requires authentication before rendering.
+export const instant = false;
+
 export const metadata: Metadata = {
 	title: "Add photos of your place",
 };

@@ -10,6 +10,9 @@ import { createClient } from "@/lib/supabase/server-client";
 import { getClaims } from "@/lib/claims";
 import { ListingPhoto } from "@/types/Photo";
 
+// instant = false: kept intentionally because this layout reads authenticated session and storage data.
+export const instant = false;
+
 export default async function CreateListingLayout({
 	children,
 	params,

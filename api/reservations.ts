@@ -1,4 +1,5 @@
 import { API_URL } from "@/constants/general";
+import { cacheLife, cacheTag } from "next/cache";
 import { Reservation } from "@/types/Reservation";
 
 export async function reserveListing(listingId: string, formData: FormData, bearerToken: string): Promise<Reservation> {
@@ -22,7 +23,8 @@ export async function reserveListing(listingId: string, formData: FormData, bear
             children,
             infants,
             guests: adults + children + infants
-        })
+        }),
+        cache: "no-store",
     });
 
     const result = await response.json();
@@ -35,9 +37,11 @@ export async function reserveListing(listingId: string, formData: FormData, bear
 }
 
 export async function getBookedDatesByListingId(listingId: string): Promise<{ checkIn: Date; checkOut: Date }[]> {
-    const response = await fetch(`${API_URL}/reservations/listing/${listingId}`, {
-        next: { tags: [`listing-${listingId}-booked-dates`] },
-    });
+    "use cache";
+    cacheLife("hours");
+    cacheTag(`listing-${listingId}-booked-dates`);
+
+    const response = await fetch(`${API_URL}/reservations/listing/${listingId}`);
 
     const result = await response.json();
 

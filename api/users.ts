@@ -23,6 +23,7 @@ export async function createUser(
 			lastName,
 			dateOfBirth,
 		}),
+		cache: "no-store",
 	});
 
 	const result = await response.json();
@@ -35,7 +36,9 @@ export async function createUser(
 }
 
 export async function getUserByEmail(email: string): Promise<Response> {
-	const response = await fetch(`${API_URL}/users/${email}`);
+	const response = await fetch(`${API_URL}/users/${email}`, {
+		cache: "no-store",
+	});
 
 	if (!response.ok && response.status !== 404) {
 		throw new Error("Failed to fetch user by email");
@@ -61,6 +64,7 @@ export async function patch(
 				Authorization: `Bearer ${access_token}`,
 			},
 			body: JSON.stringify(patchDocument),
+			cache: "no-store",
 		},
 	);
 

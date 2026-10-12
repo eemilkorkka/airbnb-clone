@@ -3,6 +3,7 @@ import { ReturnBackButton } from "@/components/ui/custom/ReturnBackButton";
 import { GalleryPhotoBlur } from "@/components/Listing/Gallery/GalleryPhotoBlur";
 import { Metadata } from "next";
 import { ListingPhoto } from "@/types/Photo";
+import { Suspense } from "react";
 
 export async function generateMetadata({
 	params,
@@ -18,7 +19,19 @@ export async function generateMetadata({
 	};
 }
 
-export default async function PhotoGalleryPage({
+export default function PhotoGalleryPage({
+	params,
+}: {
+	params: Promise<{ id: string }>;
+}) {
+	return (
+		<Suspense fallback={null}>
+			<PhotoGalleryContent params={params} />
+		</Suspense>
+	);
+}
+
+async function PhotoGalleryContent({
 	params,
 }: {
 	params: Promise<{ id: string }>;

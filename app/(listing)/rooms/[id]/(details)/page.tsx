@@ -1,7 +1,6 @@
 import { getListingById } from "@/api/listings";
 import { PhotoGrid } from "@/components/Listing/PhotoGrid/PhotoGrid";
 import { Avatar } from "@/components/User/Avatar";
-import { Button } from "@/components/ui/button";
 import { Globe, Languages } from "lucide-react";
 import { formatDistance } from "date-fns";
 import { ALL_AMENITIES } from "@/constants/amenities";
@@ -11,6 +10,7 @@ import { Metadata } from "next";
 import { ShareButton } from "@/components/Listing/ShareButton";
 import { getBookedDatesByListingId } from "@/api/reservations";
 import { ListingReservationProvider } from "@/context/ListingReservationContext";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { notFound } from "next/navigation";
 import { StickyListingHeader } from "@/components/Listing/StickyListingHeader";
 import { ReservationCalendar } from "@/components/Reservation/ReservationCalendar/ReservationCalendar";
@@ -87,103 +87,108 @@ export default async function ListingPage({
 			<StickyListingHeader>
 				<PhotoGrid photos={listing.photos} />
 			</StickyListingHeader>
-			<ListingReservationProvider
-				listing={listing}
-				bookedDates={bookedDates}
-			>
-				<div className="relative z-50 flex px-6 md:z-0 md:px-0 -mt-20 md:mt-0 bg-background rounded-t-3xl md:rounded-none md:bg-transparent">
-					<div className="md:flex-2">
-						<div className="divide-y">
-							<div className="flex flex-col items-center md:items-start py-6 md:pt-0">
-								<h1 className="md:hidden text-center  text-2xl font-semibold">
-									{listing.title}
-								</h1>
-								<div className="flex flex-col items-center mt-2 md:items-start">
-									<h2 className="text-sm text-muted-foreground md:text-xl md:text-foreground md:font-semibold">
-										Entire {structureType} in{" "}
-										{listing.location.city},{" "}
-										{listing.location.country}
+			<NuqsAdapter>
+				<ListingReservationProvider
+					listing={listing}
+					bookedDates={bookedDates}
+				>
+					<div className="relative z-50 flex px-6 md:z-0 md:px-0 -mt-20 md:mt-0 bg-background rounded-t-3xl md:rounded-none md:bg-transparent">
+						<div className="md:flex-2">
+							<div className="divide-y">
+								<div className="flex flex-col items-center md:items-start py-6 md:pt-0">
+									<h1 className="md:hidden text-center  text-2xl font-semibold">
+										{listing.title}
+									</h1>
+									<div className="flex flex-col items-center mt-2 md:items-start">
+										<h2 className="text-sm text-muted-foreground md:text-xl md:text-foreground md:font-semibold">
+											Entire {structureType} in{" "}
+											{listing.location.city},{" "}
+											{listing.location.country}
+										</h2>
+										<p className="text-sm md:text-base text-muted-foreground md:text-foreground">
+											{listing.guests} guest
+											{listing.guests === 1
+												? ""
+												: "s"} · {listing.beds} bed
+											{listing.beds === 1
+												? ""
+												: "s"} · {listing.bathrooms}{" "}
+											bathroom
+											{listing.bathrooms === 1 ? "" : "s"}
+										</p>
+									</div>
+								</div>
+								<div className="py-6 flex gap-6 items-center">
+									<Avatar
+										href={`/users/${listing.host.id}`}
+										user={listing.host}
+										size="lg"
+									/>
+									<div className="font-semibold">
+										Hosted by {listing.host.firstName}
+										<p className="font-normal text-sm text-muted-foreground">
+											{hostingDuration} hosting
+										</p>
+									</div>
+								</div>
+								<div className="py-6 space-y-4">
+									<p
+										id="amenities-section"
+										className="whitespace-pre-line line-clamp-8 md:line-clamp-none"
+									>
+										{listing.description}
+									</p>
+									<ListingDescriptionSheet
+										description={listing.description}
+									/>
+								</div>
+								<div className="py-6 space-y-4">
+									<h2 className="text-xl font-semibold">
+										What this place offers
 									</h2>
-									<p className="text-sm md:text-base text-muted-foreground md:text-foreground">
-										{listing.guests} guest
-										{listing.guests === 1 ? "" : "s"} ·{" "}
-										{listing.beds} bed
-										{listing.beds === 1 ? "" : "s"} ·{" "}
-										{listing.bathrooms} bathroom
-										{listing.bathrooms === 1 ? "" : "s"}
-									</p>
-								</div>
-							</div>
-							<div className="py-6 flex gap-6 items-center">
-								<Avatar
-									href={`/users/${listing.host.id}`}
-									user={listing.host}
-									size="lg"
-								/>
-								<div className="font-semibold">
-									Hosted by {listing.host.firstName}
-									<p className="font-normal text-sm text-muted-foreground">
-										{hostingDuration} hosting
-									</p>
-								</div>
-							</div>
-							<div className="py-6 space-y-4">
-								<p
-									id="amenities-section"
-									className="whitespace-pre-line line-clamp-8 md:line-clamp-none"
-								>
-									{listing.description}
-								</p>
-								<ListingDescriptionSheet
-									description={listing.description}
-								/>
-							</div>
-							<div className="py-6 space-y-4">
-								<h2 className="text-xl font-semibold">
-									What this place offers
-								</h2>
-								<div className="grid lg:grid-cols-2">
-									{listing.amenities
-										.slice(0, 8)
-										.map((amenity) => (
-											<div
-												key={amenity}
-												className="flex gap-4 w-1/2 py-2 whitespace-nowrap"
-											>
-												<div>
-													{
-														ALL_AMENITIES.find(
-															(a) =>
-																a.title ===
-																amenity,
-														)?.icon
-													}
+									<div className="grid lg:grid-cols-2">
+										{listing.amenities
+											.slice(0, 8)
+											.map((amenity) => (
+												<div
+													key={amenity}
+													className="flex gap-4 w-1/2 py-2 whitespace-nowrap"
+												>
+													<div>
+														{
+															ALL_AMENITIES.find(
+																(a) =>
+																	a.title ===
+																	amenity,
+															)?.icon
+														}
+													</div>
+													{amenity}
 												</div>
-												{amenity}
-											</div>
-										))}
-									{listing.amenities.length > 10 && (
-										<AmenitiesDialog
-											amenities={listing.amenities}
-										/>
-									)}
+											))}
+										{listing.amenities.length > 10 && (
+											<AmenitiesDialog
+												amenities={listing.amenities}
+											/>
+										)}
+									</div>
 								</div>
-							</div>
-							<div className="py-6 space-y-4">
-								<ReservationCalendar />
+								<div className="py-6 space-y-4">
+									<ReservationCalendar />
+								</div>
 							</div>
 						</div>
-					</div>
-					<div className="flex-1 hidden md:inline ml-25 mt-4">
+						<div className="flex-1 hidden md:inline ml-25 mt-4">
+							<Suspense>
+								<ReservationCard />
+							</Suspense>
+						</div>
 						<Suspense>
-							<ReservationCard />
+							<MobileListingBottomBar />
 						</Suspense>
 					</div>
-					<Suspense>
-						<MobileListingBottomBar />
-					</Suspense>
-				</div>
-			</ListingReservationProvider>
+				</ListingReservationProvider>
+			</NuqsAdapter>
 			<div className="px-6 md:px-0">
 				<Separator className="my-2" />
 			</div>

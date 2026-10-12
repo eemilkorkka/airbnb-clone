@@ -5,7 +5,8 @@ export async function deletePhotoByURL(photoURL: string, bearerToken: string): P
         method: "DELETE",
         headers: {
             "Authorization": `Bearer ${bearerToken}`
-        }
+        },
+        cache: "no-store"
     });
 
     if (!response.ok) {

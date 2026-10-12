@@ -3,6 +3,9 @@ import { requireUser } from "@/lib/claims";
 import { Metadata } from "next";
 import { Description } from "@/components/CreateListing/Step2/Description";
 
+// instant = false: kept intentionally because this route requires authentication before rendering.
+export const instant = false;
+
 export const metadata: Metadata = {
 	title: "Describe your place",
 };

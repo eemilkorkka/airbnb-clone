@@ -2,6 +2,9 @@ import { LoginForm } from "@/components/Login/LoginForm";
 import { redirect } from "next/navigation";
 import { getClaims } from "@/lib/claims";
 
+// instant = false: kept intentionally because the route redirects authenticated users.
+export const instant = false;
+
 export default async function LoginPage() {
 	const claimsData = await getClaims();
 

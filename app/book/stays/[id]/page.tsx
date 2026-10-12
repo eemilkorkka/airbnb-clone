@@ -6,6 +6,9 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+// instant = false: kept intentionally because this route requires authentication before rendering.
+export const instant = false;
+
 export const metadata: Metadata = {
 	title: "Confirm reservation",
 	description:

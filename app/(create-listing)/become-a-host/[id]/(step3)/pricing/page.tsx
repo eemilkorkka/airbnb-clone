@@ -2,6 +2,9 @@ import { PricingForm } from "@/components/CreateListing/Step3/PricingForm";
 import { requireUser } from "@/lib/claims";
 import { ViewTransition } from "react";
 
+// instant = false: kept intentionally because this route requires authentication before rendering.
+export const instant = false;
+
 export default async function PricingPage() {
 	await requireUser();
 

@@ -15,7 +15,7 @@ export async function getOwnWishlists(
 		headers: {
 			Authorization: `Bearer ${accessToken}`,
 		},
-		next: { tags: ["wishlists"] },
+		cache: "no-store",
 	});
 
 	const result = await response.json();
@@ -35,7 +35,7 @@ export async function getWishlistById(
 		headers: {
 			Authorization: `Bearer ${accessToken}`,
 		},
-		next: { tags: [`wishlist-${id}`] },
+		cache: "no-store",
 	});
 
 	const result = await response.json();
@@ -58,6 +58,7 @@ export async function createWishlist(
 			Authorization: `Bearer ${accessToken}`,
 		},
 		body: JSON.stringify(wishList),
+		cache: "no-store",
 	});
 
 	const result = await response.json();
@@ -82,6 +83,7 @@ export async function saveListingToWishlist(
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${accessToken}`,
 			},
+			cache: "no-store",
 		},
 	);
 
@@ -103,6 +105,7 @@ export async function unsaveListingFromWishlist(
 		headers: {
 			Authorization: `Bearer ${accessToken}`,
 		},
+		cache: "no-store",
 	});
 
 	if (!response.ok) {

@@ -20,6 +20,9 @@ import Link from "next/link";
 import { requireUser } from "@/lib/claims";
 import { ListingsContainer } from "@/components/Listing/ListingsContainer";
 
+// instant = false: kept intentionally because this route requires authentication before rendering.
+export const instant = false;
+
 export default async function WishlistPage({
 	params,
 }: {

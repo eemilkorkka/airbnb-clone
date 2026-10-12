@@ -3,6 +3,9 @@ import { requireUser } from "@/lib/claims";
 import { Metadata } from "next";
 import { ViewTransition } from "react";
 
+// instant = false: kept intentionally because this route requires authentication before rendering.
+export const instant = false;
+
 export const metadata: Metadata = {
 	title: "Step 2: Make your place stand out",
 	description:
