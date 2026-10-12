@@ -1,12 +1,15 @@
 import { API_URL } from "@/constants/general";
+import { cacheLife, cacheTag } from "next/cache";
 import { BookingConfirmationDTO, Listing } from "@/types/Listing";
 import { PatchDocument } from "@/types/PatchDocument";
 import { ListingPhoto } from "@/types/Photo";
 
 export async function getListings(query?: string): Promise<Listing[]> {
-	const response = await fetch(`${API_URL}/listings?${query}`, {
-		next: { tags: ["listings"] },
-	});
+	"use cache";
+	cacheLife("hours");
+	cacheTag("listings");
+
+	const response = await fetch(`${API_URL}/listings?${query}`);
 
 	const result = await response.json();
 
@@ -22,7 +25,7 @@ export async function getOwnListings(bearerToken: string): Promise<Listing[]> {
 		headers: {
 			Authorization: `Bearer ${bearerToken}`,
 		},
-		next: { tags: ["own-listings"], revalidate: 3600 },
+		cache: "no-store",
 	});
 
 	const result = await response.json();
@@ -35,9 +38,11 @@ export async function getOwnListings(bearerToken: string): Promise<Listing[]> {
 }
 
 export async function getListingById(listingId: string): Promise<Listing> {
-	const response = await fetch(`${API_URL}/listings/${listingId}`, {
-		next: { tags: [`listing-${listingId}`], revalidate: 3600 },
-	});
+	"use cache";
+	cacheLife("hours");
+	cacheTag(`listing-${listingId}`);
+
+	const response = await fetch(`${API_URL}/listings/${listingId}`);
 
 	const result = await response.json();
 
@@ -60,6 +65,7 @@ export function editListing(
 			Authorization: `Bearer ${bearerToken}`,
 		},
 		body: JSON.stringify(patchDocument),
+		cache: "no-store",
 	});
 
 	return response;
@@ -68,9 +74,11 @@ export function editListing(
 export async function getPhotosByListingId(
 	listingId: string,
 ): Promise<ListingPhoto[]> {
-	const response = await fetch(`${API_URL}/listings/${listingId}/photos`, {
-		next: { tags: [`listing-${listingId}-photos`], revalidate: 3600 },
-	});
+	"use cache";
+	cacheLife("hours");
+	cacheTag(`listing-${listingId}-photos`);
+
+	const response = await fetch(`${API_URL}/listings/${listingId}/photos`);
 
 	const result = await response.json();
 
@@ -84,11 +92,12 @@ export async function getPhotosByListingId(
 export async function getBookingConfirmationByListingId(
 	listingId: string,
 ): Promise<BookingConfirmationDTO> {
+	"use cache";
+	cacheLife("hours");
+	cacheTag(`listing-${listingId}-booking-confirmation`);
+
 	const response = await fetch(
 		`${API_URL}/listings/${listingId}/book/confirmation`,
-		{
-			next: { tags: [`listing-${listingId}-booking-confirmation`] },
-		},
 	);
 
 	const result = await response.json();
@@ -111,6 +120,7 @@ export async function deleteListingById(
 		headers: {
 			Authorization: `Bearer ${bearerToken}`,
 		},
+		cache: "no-store",
 	});
 
 	if (!response.ok) {
